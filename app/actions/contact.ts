@@ -26,7 +26,7 @@ export async function sendContactEmail(
 
   try {
     await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: "Portfolio Contact <noreply@send.aihamalrawashdeh.com>",
       to: "[email]",
       replyTo: email,
       subject: `New message from ${name}`,

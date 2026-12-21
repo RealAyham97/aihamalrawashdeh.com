@@ -16,17 +16,27 @@ export function KpiTile({ value, prefix = "", suffix = "", label, className }: P
   const { ref, inView } = useInViewOnce<HTMLDivElement>();
   const reducedMotion = useReducedMotion();
   const mv = useMotionValue(0);
-  const [display, setDisplay] = useState(0);
+  // Start at the real number so the server HTML (crawlers, previews, no-JS) is right.
+  const [display, setDisplay] = useState(value);
+  const [countUp, setCountUp] = useState(false);
+
+  // Count up only for tiles still off screen at load, so no one sees the number drop to 0.
+  useEffect(() => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (reducedMotion || !rect || (rect.top < window.innerHeight && rect.bottom > 0)) return;
+    setDisplay(0);
+    setCountUp(true);
+  }, [ref, reducedMotion]);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || !countUp) return;
     const controls = animate(mv, value, {
       duration: reducedMotion ? 0 : 1.2,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, value, mv, reducedMotion]);
+  }, [inView, countUp, value, mv, reducedMotion]);
 
   return (
     <div ref={ref} className={cn("px-5 py-8 lg:px-10", className)}>

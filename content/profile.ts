@@ -12,6 +12,6 @@ export const profile = {
     "Open to freelance projects and full-time roles in full-stack, BI, AI, and marketing tech. In Amman, remote, or with relocation.",
   resumeUrl: "/Ayham_AlRawashdeh_CV.pdf",
   socials: {
-    linkedin: "https://www.linkedin.com/in/ayham-alrawashdeh",
+    linkedin: "https://www.linkedin.com/in/aiham-alrawashdeh",
   },
 } as const;

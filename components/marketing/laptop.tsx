@@ -4,6 +4,7 @@ type Props = {
   width: number;
   height: number;
   baseVisible?: boolean;
+  fontPx: number;
   children: React.ReactNode;
 };
 
@@ -14,7 +15,7 @@ type Props = {
  * The rim ring uses color-mix with the theme's text color so the outline
  * stays visible on both light and dark page backgrounds.
  */
-export function Laptop({ width, height, baseVisible = true, children }: Props) {
+export function Laptop({ width, height, baseVisible = true, fontPx, children }: Props) {
   const bezel = "#1a1b1e";
   const screenBg = "#0f1011";
   const baseH = height * 0.04;
@@ -61,7 +62,7 @@ export function Laptop({ width, height, baseVisible = true, children }: Props) {
             background: screenBg,
             borderRadius: Math.max(2, width * 0.008),
             overflow: "hidden",
-            fontSize: `${Math.max(8, width * 0.022)}px`,
+            fontSize: `${fontPx}px`,
           }}
         >
           {children}

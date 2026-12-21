@@ -108,14 +108,17 @@ export function SeoLaptopMockup({ active }: Props) {
   const [scrollPx, setScrollPx] = useState(0);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const [reduced, setReduced] = useState(false);
+  // Reduce-motion visitors get a still frame, and can press Play to watch the demo.
+  const [played, setPlayed] = useState(false);
+  const still = reduced && !played;
   const [inView, setInView] = useState(false);
   // Once the animation has run, keep the home-page iframe mounted (hidden
   // between cycles) so the final frame never shows a loading blank.
   const [warm, setWarm] = useState(false);
 
   useEffect(() => {
-    if (active && inView && !reduced) setWarm(true);
-  }, [active, inView, reduced]);
+    if (active && inView && !still) setWarm(true);
+  }, [active, inView, still]);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -171,7 +174,7 @@ export function SeoLaptopMockup({ active }: Props) {
   // Reduced-motion fallback: skip straight to the payoff frame — the SERP
   // scrolled to my result, highlighted as the top organic hit.
   useEffect(() => {
-    if (!reduced) return;
+    if (!still) return;
     setTyped(QUERY);
     setPhase("serp");
     setCursor(null);
@@ -179,13 +182,13 @@ export function SeoLaptopMockup({ active }: Props) {
       applyScroll(measureScrollTarget());
     });
     return () => cancelAnimationFrame(raf);
-  }, [reduced, applyScroll, measureScrollTarget]);
+  }, [still, applyScroll, measureScrollTarget]);
 
   // Sequence runner. Plays once the laptop is zoomed in and in view, then loops
   // so the story is always catchable instead of being a one-shot that's usually
   // already over. Resets to the opening frame whenever it's not running.
   useEffect(() => {
-    if (reduced) return;
+    if (still) return;
 
     if (!(active && inView)) {
       setPhase("homepage");
@@ -279,7 +282,7 @@ export function SeoLaptopMockup({ active }: Props) {
       cancelled = true;
       for (const t of timers) clearTimeout(t);
     };
-  }, [active, inView, reduced, aimAt, applyScroll, measureScrollTarget]);
+  }, [active, inView, still, aimAt, applyScroll, measureScrollTarget]);
 
   const onHomepage =
     phase === "homepage" ||
@@ -298,61 +301,74 @@ export function SeoLaptopMockup({ active }: Props) {
   const onFlash = phase === "flash-white";
 
   return (
-    <div
-      ref={rootRef}
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        inset: 0,
-        background: BG,
-        color: TEXT,
-        fontFamily: 'Roboto, Arial, "Helvetica Neue", sans-serif',
-        overflow: "hidden",
-      }}
-    >
-      {onHomepage && (
-        <HomepageView
-          typed={typed}
-          caretBlink={phase === "homepage" || phase === "type-done"}
-          showAutocomplete={phase !== "homepage"}
-          firstSuggestionRef={firstSuggestionRef}
-          suggestionHover={phase === "hover-suggestion" || phase === "clicking-suggestion"}
-          suggestionPressed={phase === "clicking-suggestion"}
-        />
-      )}
-      {onSerp && (
-        <SerpView
-          query={SUGGESTIONS[0]}
-          resultHover={phase === "hover-result" || phase === "clicking-result" || reduced}
-          resultPressed={phase === "clicking-result"}
-          scrollPx={scrollPx}
-          reduced={reduced}
-          outerRef={serpOuterRef}
-          myResultRef={myResultRef}
-          resultTitleRef={resultTitleRef}
-        />
-      )}
-      {warm && <SiteFrame visible={onSite} />}
-      {onFlash && (
-        <div style={{ position: "absolute", inset: 0, background: "#ffffff", zIndex: 50 }} />
-      )}
+    <>
+      <div
+        ref={rootRef}
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: BG,
+          color: TEXT,
+          fontFamily: 'Roboto, Arial, "Helvetica Neue", sans-serif',
+          overflow: "hidden",
+        }}
+      >
+        {onHomepage && (
+          <HomepageView
+            typed={typed}
+            caretBlink={phase === "homepage" || phase === "type-done"}
+            showAutocomplete={phase !== "homepage"}
+            firstSuggestionRef={firstSuggestionRef}
+            suggestionHover={phase === "hover-suggestion" || phase === "clicking-suggestion"}
+            suggestionPressed={phase === "clicking-suggestion"}
+          />
+        )}
+        {onSerp && (
+          <SerpView
+            query={SUGGESTIONS[0]}
+            resultHover={phase === "hover-result" || phase === "clicking-result" || still}
+            resultPressed={phase === "clicking-result"}
+            scrollPx={scrollPx}
+            reduced={still}
+            outerRef={serpOuterRef}
+            myResultRef={myResultRef}
+            resultTitleRef={resultTitleRef}
+          />
+        )}
+        {warm && <SiteFrame visible={onSite} />}
+        {onFlash && (
+          <div style={{ position: "absolute", inset: 0, background: "#ffffff", zIndex: 50 }} />
+        )}
 
-      {/* Cursor overlay */}
-      {cursor && (
-        <div
-          style={{
-            position: "absolute",
-            left: `${cursor.x}%`,
-            top: `${cursor.y}%`,
-            transition: "left 0.7s cubic-bezier(.2,.7,.2,1), top 0.7s cubic-bezier(.2,.7,.2,1)",
-            zIndex: 30,
-            pointerEvents: "none",
-          }}
+        {/* Cursor overlay */}
+        {cursor && (
+          <div
+            style={{
+              position: "absolute",
+              left: `${cursor.x}%`,
+              top: `${cursor.y}%`,
+              transition: "left 0.7s cubic-bezier(.2,.7,.2,1), top 0.7s cubic-bezier(.2,.7,.2,1)",
+              zIndex: 30,
+              pointerEvents: "none",
+            }}
+          >
+            <PointerCursor
+              pressed={phase === "clicking-suggestion" || phase === "clicking-result"}
+            />
+          </div>
+        )}
+      </div>
+      {reduced && (
+        <button
+          type="button"
+          onClick={() => setPlayed((p) => !p)}
+          className="shadow-hard-sm absolute right-2 bottom-2 z-40 inline-flex min-h-[44px] items-center border-[3px] border-border bg-background px-3 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text"
         >
-          <PointerCursor pressed={phase === "clicking-suggestion" || phase === "clicking-result"} />
-        </div>
+          {played ? "Stop demo" : "Play demo"}
+        </button>
       )}
-    </div>
+    </>
   );
 }
 
@@ -584,16 +600,12 @@ function HomepageView({
             marginTop: "0.7em",
             fontSize: "0.78em",
             color: TEXT,
-            display: "flex",
-            alignItems: "center",
-            gap: "0.3em",
+            textAlign: "center",
           }}
         >
-          <span style={{ color: ACCENT_RED, fontWeight: 700 }}>New!</span>
-          <span>Learn practical AI skills for any job by getting a</span>
-          <span style={{ color: LINK_BLUE }}>Google certificate</span>
-          <span>today</span>
-          <span aria-hidden>💡</span>
+          <span style={{ color: ACCENT_RED, fontWeight: 700 }}>New!</span> Learn practical AI skills
+          for any job by getting a <span style={{ color: LINK_BLUE }}>Google certificate</span>{" "}
+          today <span aria-hidden>💡</span>
         </div>
 
         {/* Language offer */}
@@ -1188,7 +1200,9 @@ function SiteFrame({ visible }: { visible: boolean }) {
     return () => ro.disconnect();
   }, []);
 
-  const scale = box.w > 0 ? box.w / SITE_FRAME_DESIGN_W : 0;
+  // On a phone-sized screen, show the site's own phone layout, not a tiny desktop.
+  const designW = box.w < 480 ? 390 : SITE_FRAME_DESIGN_W;
+  const scale = box.w > 0 ? box.w / designW : 0;
 
   return (
     <div
@@ -1209,7 +1223,7 @@ function SiteFrame({ visible }: { visible: boolean }) {
           tabIndex={-1}
           scrolling="no"
           style={{
-            width: SITE_FRAME_DESIGN_W,
+            width: designW,
             height: Math.ceil(box.h / scale),
             transform: `scale(${scale})`,
             transformOrigin: "top left",

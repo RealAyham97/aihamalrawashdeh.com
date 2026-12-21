@@ -56,6 +56,19 @@ const LAPTOP_W = 480;
 const BASE_OVERHANG = 1.1;
 // u-gutter on both sides of the static layout.
 const GUTTERS = 40;
+// Below this width a laptop-shaped screen leaves the demo text at 8px, so phones
+// get a taller, frameless screen with 12px text instead.
+const PHONE_MAX = 640;
+
+export function laptopSize(vw: number) {
+  if (vw < PHONE_MAX) {
+    const w = vw - GUTTERS;
+    return { w, h: Math.round(w * 1.15), base: false, fontPx: 12 };
+  }
+  // Size the lid so the full laptop, base overhang included, fits the column.
+  const w = Math.min(LAPTOP_W, Math.floor((vw - GUTTERS) / BASE_OVERHANG));
+  return { w, h: Math.round(w * (195 / 330)), base: true, fontPx: Math.max(8, w * 0.022) };
+}
 
 type Props = {
   /** Scroll runway in vh. Longer = slower zoom. @default 250 */
@@ -98,7 +111,8 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
   const cxPct = interp(progress, CX_STOPS) * 100;
   const cyPct = interp(progress, CY_STOPS) * 100;
 
-  const [vw, setVw] = useState(LAPTOP_W + 48);
+  // Server render assumes a desktop, where the layout must not shift on hydration.
+  const [vw, setVw] = useState(1024);
   useEffect(() => {
     const update = () => setVw(window.innerWidth);
     update();
@@ -106,9 +120,7 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Size the lid so the full laptop, base overhang included, fits the column.
-  const w = Math.min(LAPTOP_W, Math.floor((vw - GUTTERS) / BASE_OVERHANG));
-  const h = Math.round(w * (195 / 330));
+  const { w, h, base, fontPx } = laptopSize(vw);
 
   return (
     <section
@@ -144,7 +156,7 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
             } as React.CSSProperties
           }
         >
-          <Laptop width={w} height={h} baseVisible={true}>
+          <Laptop width={w} height={h} baseVisible={base} fontPx={fontPx}>
             <SeoLaptopMockup active={!zoom || progress >= 0.6} />
           </Laptop>
         </div>

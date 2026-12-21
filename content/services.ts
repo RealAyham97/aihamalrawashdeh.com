@@ -124,7 +124,7 @@ export const services: Service[] = [
       h1: "Data Analysis & Business Analysis",
       intro: [
         "I'm a freelance data analyst and business analyst. Before I built dashboards or ran campaigns, analysis was the job: finding where a business bleeds value, defining the metrics that expose it, and turning messy numbers into a decision someone can act on.",
-        "That training came from six years in demanding environments: IT risk and controls at Deloitte, crew operations analytics for Republic Airways, and growth analytics for automotive retail in Dubai. I work remotely from Amman, Jordan with clients across the MENA region and worldwide.",
+        "That training came from six years in demanding environments: IT risk and controls at Deloitte, crew operations analytics for Republic Airways, and BI reporting and automation for Gargash Group in Dubai. I work remotely from Amman, Jordan with clients across the MENA region and worldwide.",
       ],
       offeringsTitle: "What you get",
       offerings: [
@@ -166,7 +166,7 @@ export const services: Service[] = [
       h1: "تحليل البيانات وتحليل الأعمال",
       intro: [
         "أعمل كمحلل بيانات ومحلل أعمال مستقل. قبل أن أبني لوحات المعلومات أو أدير الحملات، كان التحليل هو مهنتي الأساسية: اكتشاف أين يخسر العمل قيمته، وتحديد المؤشرات التي تكشف ذلك، وتحويل الأرقام المبعثرة إلى قرار يمكن تنفيذه.",
-        "اكتسبت هذه الخبرة من ست سنوات في بيئات عمل صارمة: تدقيق أنظمة المعلومات في ديلويت، وتحليلات عمليات الطواقم لشركة طيران أمريكية، وتحليلات النمو لقطاع السيارات في دبي. أعمل عن بُعد من عمّان مع عملاء في كل المنطقة العربية.",
+        "اكتسبت هذه الخبرة من ست سنوات في بيئات عمل صارمة: تدقيق أنظمة المعلومات في ديلويت، وتحليلات عمليات الطواقم لشركة طيران أمريكية، وتقارير ذكاء الأعمال والأتمتة لمجموعة سيارات في دبي. أعمل عن بُعد من عمّان مع عملاء في كل المنطقة العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
       offerings: [
@@ -300,7 +300,7 @@ export const services: Service[] = [
       h1: "SEO, Paid Ads & Marketing Analytics",
       intro: [
         "I'm a freelance digital marketer who runs marketing like an analyst: every campaign, post, and keyword gets wired to analytics, so spend traces to outcomes instead of impressions. Paid acquisition on Google, Meta, and Snapchat; SEO that wins the searches your customers actually type; and reporting a founder can read in five minutes.",
-        "I've run growth for automotive retail in Dubai and marketing for brands in Amman, in both Arabic and English. Based in Jordan, working remotely across Saudi Arabia, the UAE, and the wider MENA region.",
+        "I've run Saudi-market campaigns and Arabic content for Madeed, a preventive health platform, and marketing for brands in Amman, in both Arabic and English. Based in Jordan, working remotely across Saudi Arabia, the UAE, and the wider MENA region.",
       ],
       offeringsTitle: "What you get",
       offerings: [
@@ -342,7 +342,7 @@ export const services: Service[] = [
       h1: "التسويق الرقمي: سيو وإعلانات ممولة وتحليلات",
       intro: [
         "أعمل كمسوّق رقمي مستقل أدير التسويق بعقلية المحلل: كل حملة ومنشور وكلمة مفتاحية تُربط بالتحليلات، ليصبح الإنفاق مرتبطاً بالنتائج لا بعدد المشاهدات. إعلانات ممولة على جوجل وميتا وسناب شات، وتحسين محركات البحث (SEO) للكلمات التي يكتبها عملاؤك فعلاً، وتقارير يفهمها صاحب العمل في خمس دقائق.",
-        "أدرت النمو الرقمي لقطاع السيارات في دبي والتسويق لعلامات تجارية في عمّان، بالعربية والإنجليزية. أعمل من الأردن وعن بُعد مع عملاء في السعودية والإمارات وكل المنطقة العربية.",
+        "أدرت حملات للسوق السعودي ومحتوى عربياً لمنصة سعودية للصحة الوقائية، والتسويق لعلامات تجارية في عمّان، بالعربية والإنجليزية. أعمل من الأردن وعن بُعد مع عملاء في السعودية والإمارات وكل المنطقة العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
       offerings: [

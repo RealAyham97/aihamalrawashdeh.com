@@ -52,8 +52,8 @@ export function ProjectOverlay({ project, onClose }: { project: Project; onClose
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <article className="mx-auto max-w-4xl space-y-8 p-5 sm:p-8 md:p-12">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border-[3px] border-border bg-surface-2">
-            {project.image && (
+          {project.image && (
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-[3px] border-border bg-surface-2">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -61,8 +61,8 @@ export function ProjectOverlay({ project, onClose }: { project: Project; onClose
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 900px"
               />
-            )}
-          </div>
+            </div>
+          )}
           <header className="space-y-3">
             <div className="t-mono-label text-text-muted">
               {STATUS_LABEL[project.status]}

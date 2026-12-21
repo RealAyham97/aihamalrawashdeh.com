@@ -83,8 +83,10 @@ const personJsonLd = {
     "Business analysis",
     "Business intelligence",
     "Power BI",
+    "AI automation",
   ],
   knowsLanguage: ["en", "ar"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "American University of Madaba" },
   hasOccupation: {
     "@type": "Occupation",
     name: "Freelance Full-Stack Developer & Digital Marketer",

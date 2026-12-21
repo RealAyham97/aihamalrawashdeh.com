@@ -18,14 +18,14 @@ export const projects: Project[] = [
   {
     slug: "palantir-gargash",
     title: "Palantir (Next-Gen) Dashboard",
-    client: "Gargash Enterprises",
+    client: "Gargash Group",
     status: "shipped",
     featured: true,
     summary:
-      "Collaborative dual-dashboard system with Palantir UK that tracks 3,500+ vehicles and 250+ properties across the Gargash group.",
+      "Two-level Power BI dashboard that checked Gargash Group's fleet data against the new Palantir Foundry dashboard.",
     description:
-      "Delivered with Palantir UK on Foundry. Unified telemetry from SecurePath and Navixy, surfaced operational KPIs in Power BI, and codified workflows in Jira. Estimated annual savings of ~$200K and 20–25% reduction in idle time.",
-    stack: ["Palantir Foundry", "Power BI", "Figma", "Jira", "SecurePath", "Navixy"],
+      "Compared fleet data from the company database and SecurePath with the new Palantir Foundry dashboard to confirm the numbers matched. A summary view served senior management, and a detailed view served the Palantir developers.",
+    stack: ["Power BI", "Palantir Foundry", "SecurePath", "Figma", "Jira"],
     metrics: [
       { label: "Annual savings", value: "~$200K" },
       { label: "Idle time reduction", value: "20–25%" },
@@ -35,15 +35,23 @@ export const projects: Project[] = [
     image: "/Main page.png",
   },
   {
-    slug: "ecompanio",
-    title: "Ecompanio.com",
-    status: "deployed",
-    summary: "AI-driven ATS testing tool startup currently running LinkedIn ad campaigns.",
+    slug: "madeed",
+    title: "Madeed",
+    status: "shipped",
+    summary:
+      "Customer-acquisition dashboard and content strategy for a Saudi preventive health platform.",
     description:
-      "Co-founded an AI-driven ATS testing platform. Currently scaling acquisition through LinkedIn campaigns; planning supervised feedback loop on resume parsing accuracy.",
-    stack: ["Python", "Jira", "Figma", "LinkedIn Ads"],
-    image: "/Ecompanio.png",
-    links: { live: "https://ecompanio.com" },
+      "Built a dashboard tracking customer acquisition by channel with daily stats, created a content strategy from 37 high-performing posts, each scored and mapped to the brand's angles, and ran Saudi-market campaigns and Arabic content. June to December 2026.",
+    stack: ["Dashboards", "Content Strategy", "Paid Ads", "Arabic Content"],
+  },
+  {
+    slug: "mateen-estates",
+    title: "Mateen Estates",
+    status: "in-progress",
+    summary: "Co-founded a luxury real estate company in Amman, where I lead the website and tech.",
+    description:
+      "A real estate company in Amman focused on high-end and luxury properties. We shoot property photos and videos and run the advertising at no upfront cost to the seller, earning a commission when the property sells. I lead the website and tech side of the business.",
+    stack: ["Web Development", "Real Estate Marketing", "Business Development"],
   },
   {
     slug: "padel-score",
@@ -57,15 +65,29 @@ export const projects: Project[] = [
     image: "/TBD.jpeg",
   },
   {
-    slug: "blue-moon",
-    title: "Blue Moon",
-    status: "in-progress",
-    summary: "Family-owned cloud kitchen venture targeting food delivery platforms across Amman.",
+    slug: "ecompanio",
+    title: "Ecompanio.com",
+    status: "shipped",
+    summary:
+      "AI-powered SaaS that optimised CVs to get past applicant tracking systems, from product idea to live product.",
     description:
-      "A family-owned business idea co-founded with my mother. Initially targeted businesses (coffee shops, restaurants) for daily and bi-weekly supply from home. Pivoted to a cloud kitchen model to sell on Talabat and other food delivery platforms, reaching end customers directly. Currently scouting for the optimal location in Amman to maximise delivery coverage.",
-    stack: ["Business Strategy", "Talabat", "Cloud Kitchen"],
-    image: "/Blue Moon.jpeg",
+      "Co-founded Ecompanio and built and launched it from product idea through to a live product: an AI-powered SaaS that optimised CVs to get past applicant tracking systems (ATS). March to June 2026.",
+    stack: ["AI", "Prompt Engineering", "Python", "Figma"],
+    image: "/Ecompanio.png",
+    links: { live: "https://ecompanio.com" },
   },
+  {
+    slug: "dalyat-marina",
+    title: "Dalyat Marina",
+    status: "in-progress",
+    summary: "Digital marketing and sales for a family-owned business.",
+    description: "A family-owned business where I run the digital marketing and sales.",
+    stack: ["Digital Marketing", "Sales"],
+  },
+];
+
+// Off the site for now, kept to pick up later.
+export const parkedProjects: Project[] = [
   {
     slug: "crm-erp",
     title: "CRM / ERP Application",

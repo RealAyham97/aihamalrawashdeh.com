@@ -40,17 +40,17 @@ const SCENES: Scene[] = [
     footer: "CHEESECAKES BAKED · HOME KITCHEN · 2025",
   },
   {
-    id: "arenas-equipped",
-    header: "ARENAS_EQUIPPED",
+    id: "padel-matches",
+    header: "PADEL_MATCHES",
     query:
-      "SELECT   quarter,\n         COUNT(DISTINCT venue_id) AS arenas\nFROM     padelscore_deployments\nWHERE    year = 2025\nGROUP BY quarter;",
+      "SELECT   slot,\n         COUNT(*) AS matches\nFROM     padel_games\nWHERE    year = 2026\nGROUP BY slot;",
     bars: [
-      { label: "Q1", value: 1 },
-      { label: "Q2", value: 3 },
-      { label: "Q3", value: 5, highlight: true },
-      { label: "Q4", value: 2 },
+      { label: "MORNING", value: 2 },
+      { label: "NOON", value: 1 },
+      { label: "EVENING", value: 9, highlight: true },
+      { label: "NIGHT", value: 5 },
     ],
-    footer: "ARENAS EQUIPPED · PADELSCORE ROLLOUT · 2025",
+    footer: "PADEL MATCHES PLAYED · BY TIME SLOT · 2026",
   },
   {
     id: "coffee-intake",

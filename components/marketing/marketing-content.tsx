@@ -69,18 +69,18 @@ export function MarketingContent() {
         <div className="border-b-[3px] border-border px-5 py-8 lg:border-b-0 lg:border-r-[3px] lg:px-10">
           <div className="t-mono-label text-text-muted">Experience</div>
           <p className="t-display-s mt-4 text-text" style={{ lineHeight: 1.05 }}>
-            Marketing Officer
+            Saudi-Market Campaigns &amp; Content Strategy
           </p>
-          <p className="mt-2 font-mono text-[0.75rem] text-text-muted">Madeed · Since June 2026</p>
+          <p className="mt-2 font-mono text-[0.75rem] text-text-muted">Madeed · Jun – Dec 2026</p>
         </div>
 
         <div className="px-5 py-8 lg:px-10">
-          <div className="t-mono-label text-text-muted">Certification</div>
+          <div className="t-mono-label text-text-muted">Education</div>
           <p className="t-display-s mt-4 text-text" style={{ lineHeight: 1.05 }}>
             Mastering Social Media Marketing &amp; SEO with AI Integration
           </p>
           <p className="mt-2 font-mono text-[0.75rem] text-text-muted">
-            SAE Institute Amman · 2026
+            SAE Institute · Apr – Jun 2026
           </p>
         </div>
       </section>

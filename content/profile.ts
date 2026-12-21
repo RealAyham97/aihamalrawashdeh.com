@@ -9,7 +9,7 @@ export const profile = {
   timezone: "Asia/Amman" as const,
   pitch: "I spot what's broken, then I build what fixes it.",
   availability:
-    "Open to freelance projects and full-time roles in data, web development, and digital marketing. In Amman or remote.",
+    "Open to freelance projects and full-time roles in full-stack, BI, AI, and marketing tech. In Amman, remote, or with relocation.",
   resumeUrl: "/Ayham_AlRawashdeh_CV.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/ayham-alrawashdeh",

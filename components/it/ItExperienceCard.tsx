@@ -355,47 +355,57 @@ export function ItExperienceCard() {
         </span>
       </div>
 
-      {/* The returned row — always populated, content swaps on selection */}
+      {/* The returned row. Every job is stacked in one grid cell and only the
+          selected one shows, so the tallest job sets the height and the card
+          never resizes on hover. */}
       <div
-        className="border-t-[3px] border-border px-2.5 pt-3 pb-3.5"
+        className="grid border-t-[3px] border-border px-2.5 pt-3 pb-3.5"
         style={{ background: "var(--background)" }}
       >
-        <div className="flex items-baseline justify-between gap-2.5">
-          <div className="font-display text-[1.0625rem] leading-[1.05] tracking-[-0.02em] text-text">
-            {active.company}
-          </div>
-          <div className="whitespace-nowrap text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted">
-            {months[selectedIdx]} MO
-          </div>
-        </div>
-        <div className="mt-0.5 text-[0.6875rem] leading-[1.7] text-text-muted">
-          {active.role} · {active.location}
-        </div>
-        <div className="mt-px text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-text-muted">
-          {fmtMonth(active.start)} - {fmtMonth(active.end)}
-        </div>
+        {JOBS.map((job, idx) => (
+          <div
+            key={job.id}
+            className="col-start-1 row-start-1 min-w-0"
+            style={{ visibility: idx === selectedIdx ? "visible" : "hidden" }}
+          >
+            <div className="flex items-baseline justify-between gap-2.5">
+              <div className="font-display text-[1.0625rem] leading-[1.05] tracking-[-0.02em] text-text">
+                {job.company}
+              </div>
+              <div className="whitespace-nowrap text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted">
+                {months[idx]} MO
+              </div>
+            </div>
+            <div className="mt-0.5 text-[0.6875rem] leading-[1.7] text-text-muted">
+              {job.role} · {job.location}
+            </div>
+            <div className="mt-px text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-text-muted">
+              {fmtMonth(job.start)} - {fmtMonth(job.end)}
+            </div>
 
-        <ul className="m-0 mt-2.5 flex list-none flex-col gap-1.5 p-0">
-          {active.bullets.map((b) => (
-            <li key={b} className="flex gap-2 text-[0.6875rem] leading-[1.55] text-text">
-              <span className="flex-none font-bold text-accent" aria-hidden>
-                –
-              </span>
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
+            <ul className="m-0 mt-2.5 flex list-none flex-col gap-1.5 p-0">
+              {job.bullets.map((b) => (
+                <li key={b} className="flex gap-2 text-[0.6875rem] leading-[1.55] text-text">
+                  <span className="flex-none font-bold text-accent" aria-hidden>
+                    –
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {active.stack.map((s) => (
-            <span
-              key={s}
-              className="border-2 border-border px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.04em] text-text-muted"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {job.stack.map((s) => (
+                <span
+                  key={s}
+                  className="border-2 border-border px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.04em] text-text-muted"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       <style>{`@keyframes itCardDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }

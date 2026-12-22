@@ -51,7 +51,9 @@ const START_SCALE = 0.85;
 function endScaleFor(cardH: number, viewportH: number) {
   if (!cardH || !viewportH) return MAX_SCALE;
   const available = viewportH - FRAME_GAP_PX * 2;
-  return Math.min(MAX_SCALE, Math.max(1, available / cardH));
+  // Floor is the starting size, not 1: on a short laptop the card stays small
+  // instead of being cut off at both edges.
+  return Math.min(MAX_SCALE, Math.max(START_SCALE, available / cardH));
 }
 
 /**

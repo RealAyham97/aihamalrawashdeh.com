@@ -1,8 +1,8 @@
 "use client";
 
 import { sendContactEmail } from "@/app/actions/contact";
-import { contactReasons } from "@/content/contact";
-import { useState } from "react";
+import { type ContactReason, contactReasons } from "@/content/contact";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -11,9 +11,27 @@ declare global {
   var gtag: ((...args: unknown[]) => void) | undefined;
 }
 
-export function ContactForm() {
+/** `draft` fills in the message and its subject until the visitor writes their own. */
+export function ContactForm({ draft }: { draft?: { message: string; reason: ContactReason } }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const drafted = useRef("");
+  const message = draft?.message;
+  const reason = draft?.reason;
+
+  useEffect(() => {
+    const form = formRef.current;
+    const box = form?.querySelector("textarea");
+    if (!form || !box || !message || !reason) return;
+    // Never replace words the visitor typed.
+    if (box.value && box.value !== drafted.current) return;
+    box.value = message;
+    drafted.current = message;
+    const radio = form.querySelector<HTMLInputElement>(`input[value="${reason}"]`);
+    if (radio) radio.checked = true;
+  }, [message, reason]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,14 +62,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
       {/* Bait for bots; the action drops any message that fills it. */}
       <div hidden>
         <input name="topic" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <label htmlFor="name" className="t-mono-label block text-text-muted">
+          <label htmlFor="name" className="block font-semibold">
             Name
           </label>
           <input
@@ -62,11 +80,11 @@ export function ContactForm() {
             maxLength={100}
             autoComplete="name"
             placeholder="Your name"
-            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
+            className="field"
           />
         </div>
         <div className="space-y-2">
-          <label htmlFor="email" className="t-mono-label block text-text-muted">
+          <label htmlFor="email" className="block font-semibold">
             Email
           </label>
           <input
@@ -77,25 +95,22 @@ export function ContactForm() {
             maxLength={254}
             autoComplete="email"
             placeholder="you@example.com"
-            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
+            className="field"
           />
         </div>
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="t-mono-label mb-2 text-text-muted">What's this about?</legend>
+        <legend className="font-semibold">What's this about?</legend>
         <div className="flex flex-wrap gap-x-6">
           {Object.entries(contactReasons).map(([value, label]) => (
-            <label
-              key={value}
-              className="flex min-h-[44px] cursor-pointer items-center gap-2 text-base text-text lg:text-sm"
-            >
+            <label key={value} className="flex min-h-[44px] cursor-pointer items-center gap-2.5">
               <input
                 type="radio"
                 name="reason"
                 value={value}
                 required
-                className="h-4 w-4 accent-accent"
+                className="h-5 w-5 accent-accent"
               />
               {label}
             </label>
@@ -104,7 +119,7 @@ export function ContactForm() {
       </fieldset>
 
       <div className="space-y-2">
-        <label htmlFor="message" className="t-mono-label block text-text-muted">
+        <label htmlFor="message" className="block font-semibold">
           Message
         </label>
         <textarea
@@ -114,7 +129,7 @@ export function ContactForm() {
           maxLength={5000}
           rows={6}
           placeholder="What's on your mind?"
-          className="w-full resize-none border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
+          className="field resize-y"
         />
       </div>
 
@@ -122,18 +137,16 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading" || status === "success"}
-          className="btn-hard is-primary disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn"
         >
           {status === "loading" ? "Sending…" : status === "success" ? "Sent" : "Send message"}
         </button>
 
         {status === "success" && (
-          <output className="font-mono text-xs text-text-muted">
-            Message received. I'll get back to you soon.
-          </output>
+          <output className="font-semibold">Message received. I'll get back to you soon.</output>
         )}
         {status === "error" && (
-          <p role="alert" className="font-mono text-xs text-accent">
+          <p role="alert" className="font-semibold text-accent">
             {errorMsg}
           </p>
         )}

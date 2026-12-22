@@ -1,10 +1,11 @@
 import { JsonLd } from "@/components/json-ld";
 import { MarketingContent } from "@/components/marketing/marketing-content";
 import { ParallaxZoomHero } from "@/components/marketing/parallax-zoom-hero";
+import { Mosaic } from "@/components/mosaic/mosaic";
+import { FunnelStage } from "@/components/scenes/funnel-stage";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { profile } from "@/content/profile";
-import { formatAmmanTime } from "@/lib/format";
 import { SITE_URL, pageMeta } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -48,9 +49,13 @@ export default function MarketingPage() {
     <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <SiteNav initialTime={formatAmmanTime()} />
+      <Mosaic />
+      <SiteNav />
       <main>
         <ParallaxZoomHero />
+        <FunnelStage>
+          <h2 className="t-display-m">Follow every dollar down.</h2>
+        </FunnelStage>
         <MarketingContent />
       </main>
       <SiteFooter />

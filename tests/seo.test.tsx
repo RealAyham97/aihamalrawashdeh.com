@@ -17,10 +17,11 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "" });
   return {
-    Archivo: font,
-    Archivo_Black: font,
+    Handjet: font,
+    IBM_Plex_Mono: font,
+    IBM_Plex_Sans: font,
     IBM_Plex_Sans_Arabic: font,
-    JetBrains_Mono: font,
+    Kufam: font,
   };
 });
 

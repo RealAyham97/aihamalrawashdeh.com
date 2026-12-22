@@ -1,6 +1,7 @@
+import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageLink } from "@/components/language-link";
-import { Reveal } from "@/components/reveal";
+import { PageHead } from "@/components/page-head";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { pageMeta } from "@/lib/seo";
@@ -68,36 +69,13 @@ export default function FAQPage() {
       <JsonLd data={faqJsonLd} />
       <SiteNav />
       <main>
-        <section className="u-gutter rule-b pt-8 pb-8">
-          <Reveal>
-            <h1 className="t-display-l text-text">FAQ</h1>
-          </Reveal>
-          <Reveal>
-            <LanguageLink href="/ar/faq" to="ar" />
-          </Reveal>
-        </section>
-
-        <section>
-          <dl className="divide-y-[3px] divide-border">
-            {faqs.map((item, i) => (
-              <Reveal key={i}>
-                <details className="group">
-                  <summary className="row-hover u-gutter flex cursor-pointer list-none items-center justify-between gap-4 py-5">
-                    <dt className="text-lg font-semibold text-text">{item.q}</dt>
-                    <span
-                      className="shrink-0 text-text transition-transform group-open:rotate-45"
-                      aria-hidden
-                    >
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="3" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <dd className="t-body-l u-gutter max-w-3xl pb-6 text-text-muted">{item.a}</dd>
-                </details>
-              </Reveal>
-            ))}
-          </dl>
+        <PageHead title="FAQ">
+          <LanguageLink href="/ar/faq" to="ar" />
+        </PageHead>
+        <section className="band">
+          <div className="wrap">
+            <FaqList items={faqs} />
+          </div>
         </section>
       </main>
       <SiteFooter />

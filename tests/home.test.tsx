@@ -1,6 +1,7 @@
 import { GET } from "@/app/llms.txt/route";
 import Home from "@/app/page";
 import sitemap from "@/app/sitemap";
+import { projects } from "@/content/projects";
 import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -8,15 +9,13 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 beforeAll(() => {
-  // jsdom has neither; the hero's animated parts ask for both.
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe() {}
-      disconnect() {}
-      unobserve() {}
-    },
-  );
+  // jsdom has none of these, and the scenes ask for all of them.
+  class Observer {
+    observe() {}
+    disconnect() {}
+  }
+  vi.stubGlobal("IntersectionObserver", Observer);
+  vi.stubGlobal("ResizeObserver", Observer);
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
     addEventListener() {},
@@ -24,22 +23,27 @@ beforeAll(() => {
     addListener() {},
     removeListener() {},
   }));
+  HTMLCanvasElement.prototype.getContext = () => null;
 });
+// The 3D engine needs a graphics card.
+vi.mock("@/components/mosaic/engine", () => ({ startMosaic: () => () => {} }));
 
 describe("home page", () => {
-  it("has one heading that reads the name once, with the role and place", () => {
+  it("has one heading with the headline, the name once, the role and the place", () => {
     render(<Home />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe(
-      "Aiham AlRawashdeh Full-Stack Developer & Digital Marketer · Amman, Jordan",
+      "I spot what's broken, then I build what fixes it. Aiham AlRawashdeh, Full-Stack Developer & Digital Marketer in Amman, Jordan",
     );
     expect(h1.querySelector(".sr-only, [aria-hidden]")).toBeNull();
   });
 
-  it("shows the featured project as proof of work", () => {
+  it("lists only shipped projects, with the featured one open", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 2, name: "Featured work" })).toBeInTheDocument();
-    expect(screen.getByText("Palantir (Next-Gen) Dashboard")).toBeInTheDocument();
+    for (const p of projects) {
+      const row = screen.queryByRole("heading", { level: 3, name: p.title })?.closest("details");
+      expect(row?.open).toBe(p.status === "shipped" ? Boolean(p.featured) : undefined);
+    }
   });
 });
 

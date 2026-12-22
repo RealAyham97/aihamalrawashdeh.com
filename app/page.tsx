@@ -1,12 +1,20 @@
-import { Hero } from "@/components/hero/hero";
-import { IndexBand } from "@/components/index-band";
+import { AboutBand } from "@/components/about-band";
 import { JsonLd } from "@/components/json-ld";
+import { Mosaic } from "@/components/mosaic/mosaic";
+import { Numbers } from "@/components/numbers";
+import { AutomationScene } from "@/components/scenes/automation-scene";
+import { EyeStage } from "@/components/scenes/eye-stage";
+import { FleetStage } from "@/components/scenes/fleet-stage";
+import { FunnelStage } from "@/components/scenes/funnel-stage";
+import { HelloStage } from "@/components/scenes/hello-stage";
+import { LaptopScene } from "@/components/scenes/laptop-scene";
+import { PadelScene } from "@/components/scenes/padel-scene";
+import { QueryScene } from "@/components/scenes/query-scene";
+import { WebsiteScene } from "@/components/scenes/website-scene";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { FeaturedProject } from "@/components/work/featured-project";
+import { WorkList } from "@/components/work-list";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
-import { formatAmmanTime } from "@/lib/format";
 import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,32 +35,64 @@ const webSiteJsonLd = {
   publisher: { "@type": "Person", name: profile.name, url: SITE_URL },
 };
 
-const featured = projects.find((p) => p.featured);
-
 export default function Home() {
   return (
     <>
       <JsonLd data={webSiteJsonLd} />
-      <SiteNav initialTime={formatAmmanTime()} />
+      <Mosaic />
+      <SiteNav />
       <main>
-        <Hero />
-        <IndexBand />
-        {featured && (
-          <section aria-labelledby="work-heading" className="rule-t">
-            <div className="flex items-baseline justify-between gap-4 px-5 pt-10 pb-2 lg:px-10">
-              <h2 id="work-heading" className="t-mono-eyebrow text-text-muted">
-                Featured work
-              </h2>
-              <Link
-                href="/it#work"
-                className="t-mono-label inline-flex min-h-[44px] items-center text-text-muted underline underline-offset-4 hover:text-text"
-              >
-                All work →
+        <EyeStage />
+        <FleetStage
+          long
+          more={
+            <Link href="/services/dashboards" className="link">
+              Power BI dashboards
+            </Link>
+          }
+        >
+          <h2 className="t-display-m">2,471 vehicles, one map.</h2>
+        </FleetStage>
+        <section id="experience" className="band is-night">
+          <QueryScene
+            more={
+              <a href={profile.resumeUrl} download className="link">
+                Download my résumé
+              </a>
+            }
+          >
+            <h2 className="t-display-m">Ask my résumé a question.</h2>
+          </QueryScene>
+        </section>
+        <section id="websites" className="band">
+          <WebsiteScene
+            more={
+              <Link href="/services/web-development" className="link">
+                Website and web app development
               </Link>
-            </div>
-            <FeaturedProject project={featured} />
-          </section>
-        )}
+            }
+          >
+            <h2 className="t-display-m">Type your business. Get a website.</h2>
+          </WebsiteScene>
+        </section>
+        <AutomationScene />
+        <LaptopScene>
+          <h2 className="t-display-m">Then people have to find it.</h2>
+          <p>
+            SEO, Google, Meta and Snapchat ads, in Arabic and English.{" "}
+            <Link href="/marketing" className="link min-h-0!">
+              See my marketing work
+            </Link>
+          </p>
+        </LaptopScene>
+        <FunnelStage long>
+          <h2 className="t-display-m">Follow every dollar down.</h2>
+        </FunnelStage>
+        <PadelScene />
+        <WorkList />
+        <Numbers />
+        <AboutBand />
+        <HelloStage />
       </main>
       <SiteFooter />
     </>

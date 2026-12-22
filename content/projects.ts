@@ -10,6 +10,8 @@ export type Project = {
   stack: string[];
   metrics?: { label: string; value: string }[];
   image?: string;
+  /** What the image shows. Defaults to the title. */
+  imageAlt?: string;
   links?: { github?: string; live?: string };
   featured?: boolean;
 };
@@ -27,12 +29,13 @@ export const projects: Project[] = [
       "Compared fleet data from the company database and SecurePath with the new Palantir Foundry dashboard to confirm the numbers matched. A summary view served senior management, and a detailed view served the Palantir developers.",
     stack: ["Power BI", "Palantir Foundry", "SecurePath", "Figma", "Jira"],
     metrics: [
-      { label: "Annual savings", value: "~$200K" },
+      { label: "Estimated annual savings", value: "~$200K" },
       { label: "Idle time reduction", value: "20–25%" },
       { label: "Vehicles tracked", value: "3,500+" },
       { label: "Properties tracked", value: "250+" },
     ],
     image: "/Main page.png",
+    imageAlt: "Fleet map with vehicles coloured by brand",
   },
   {
     slug: "madeed",
@@ -55,14 +58,12 @@ export const projects: Project[] = [
   },
   {
     slug: "padel-score",
-    title: "Padel Score",
+    title: "PadelScore",
     status: "in-progress",
-    summary:
-      "IoT wristband and app system for real-time padel scoring, from PCB design to business development.",
+    summary: "Live padel scoring from a watch, with a scoreboard and player website.",
     description:
-      "Came up with the idea and strategy, documented the infrastructure on Miro. Designed the wristband, screen, and app demo on Figma and Visual Code. Designed the PCB board for the wristband on Autodesk Fusion and met with vendors in Jordan and China.",
-    stack: ["Figma", "Autodesk Fusion", "Miro", "Visual Code"],
-    image: "/TBD.jpeg",
+      "Each team wears a watch with one button: press it for a point, hold it to undo. The score goes live to the players' phones and the court TV. I'm building the scoreboard and player website in Arabic and English, with player ratings across Jordan. In development.",
+    stack: ["Next.js", "Supabase", "TypeScript", "Figma"],
   },
   {
     slug: "ecompanio",
@@ -74,6 +75,7 @@ export const projects: Project[] = [
       "Co-founded Ecompanio and built and launched it from product idea through to a live product: an AI-powered SaaS that optimised CVs to get past applicant tracking systems (ATS). March to June 2026.",
     stack: ["AI", "Prompt Engineering", "Python", "Figma"],
     image: "/Ecompanio.png",
+    imageAlt: "Ecompanio home page",
     links: { live: "https://ecompanio.com" },
   },
   {

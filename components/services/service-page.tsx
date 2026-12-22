@@ -1,13 +1,17 @@
 import { JsonLd } from "@/components/json-ld";
 import { LanguageLink } from "@/components/language-link";
-import { Reveal } from "@/components/reveal";
+import { Mosaic } from "@/components/mosaic/mosaic";
+import { FleetStage } from "@/components/scenes/fleet-stage";
+import { FunnelStage } from "@/components/scenes/funnel-stage";
+import { QueryScene } from "@/components/scenes/query-scene";
+import { WebsiteScene } from "@/components/scenes/website-scene";
+import type { Locale } from "@/content/experience";
 import { posts } from "@/content/posts";
 import { profile } from "@/content/profile";
 import { type Service, services } from "@/content/services";
 import { SITE_URL } from "@/lib/seo";
 import Link from "next/link";
-
-type Locale = "en" | "ar";
+import type { ReactNode } from "react";
 
 const FAQ_LINK: Record<Locale, { href: string; label: string }> = {
   en: { href: "/faq", label: "More common questions" },
@@ -17,6 +21,32 @@ const FAQ_LINK: Record<Locale, { href: string; label: string }> = {
 const RELATED_TITLE: Record<Locale, string> = { en: "Related", ar: "خدمات أخرى" };
 
 const HOME_CRUMB: Record<Locale, string> = { en: "Home", ar: "الرئيسية" };
+
+/** Each service opens with the demo that shows it working. */
+function Opening({
+  slug,
+  locale,
+  children,
+}: { slug: string; locale: Locale; children: ReactNode }) {
+  switch (slug) {
+    case "dashboards":
+      return <FleetStage locale={locale}>{children}</FleetStage>;
+    case "digital-marketing":
+      return <FunnelStage locale={locale}>{children}</FunnelStage>;
+    case "web-development":
+      return (
+        <section className="band">
+          <WebsiteScene locale={locale}>{children}</WebsiteScene>
+        </section>
+      );
+    default:
+      return (
+        <section className="band is-night">
+          <QueryScene locale={locale}>{children}</QueryScene>
+        </section>
+      );
+  }
+}
 
 function pathsFor(service: Service): Record<Locale, string> {
   return { en: `/services/${service.slug}`, ar: `/ar/services/${service.slug}` };
@@ -84,94 +114,92 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
   };
 
   return (
-    <main>
+    <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      <Mosaic />
+      <main>
+        <Opening slug={service.slug} locale={locale}>
+          <div>
+            <h1 className="t-display-m">{content.h1}</h1>
+            <LanguageLink href={paths[otherLocale]} to={otherLocale} />
+          </div>
+        </Opening>
 
-      <section className="u-gutter rule-b pt-8 pb-8">
-        <Reveal>
-          <h1 className="t-display-m max-w-5xl text-text">{content.h1}</h1>
-        </Reveal>
-        <Reveal>
-          <LanguageLink href={paths[otherLocale]} to={otherLocale} />
-        </Reveal>
-      </section>
-
-      {/* A plain nested container (not a margin-left hack) so the column sits
-          at the inline start in both directions: left in English, right in
-          Arabic. Physical margins don't mirror under dir="rtl". */}
-      <section className="u-gutter py-10 lg:py-12">
-        <div className="max-w-3xl space-y-12">
-          <Reveal className="space-y-5 text-lg text-text-muted leading-relaxed">
-            {content.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </Reveal>
-
-          <Reveal className="space-y-4">
-            <h2 className="t-display-s text-text">{content.offeringsTitle}</h2>
-            <ul className="space-y-3 text-lg text-text-muted leading-relaxed list-disc ps-6">
-              {content.offerings.map((o) => (
-                <li key={o}>{o}</li>
+        <section className="band is-card">
+          <div className="wrap grid gap-x-20 gap-y-14 lg:grid-cols-2">
+            <div className="space-y-5 t-body-l">
+              {content.intro.map((p) => (
+                <p key={p}>{p}</p>
               ))}
-            </ul>
-          </Reveal>
-
-          <Reveal className="space-y-4">
-            <h2 className="t-display-s text-text">{content.processTitle}</h2>
-            <ol className="space-y-3 text-lg text-text-muted leading-relaxed list-decimal ps-6">
-              {content.process.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </Reveal>
-
-          <Reveal className="space-y-2">
-            <h2 className="t-display-s mb-4 text-text">{content.faqTitle}</h2>
-            <dl className="rule-t divide-y-[3px] divide-border">
-              {content.faqs.map((item) => (
-                <div key={item.q} className="py-5">
-                  <dt className="text-lg font-semibold text-text">{item.q}</dt>
-                  <dd className="mt-2 text-text-muted leading-relaxed">{item.a}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link
-              href={FAQ_LINK[locale].href}
-              className="inline-flex min-h-[44px] items-center text-text underline underline-offset-4 hover:text-accent"
-            >
-              {FAQ_LINK[locale].label}
-            </Link>
-          </Reveal>
-
-          <Reveal>
-            <Link href="/contact" className="btn-hard is-primary">
-              {content.cta}
-            </Link>
-          </Reveal>
-
-          <Reveal>
-            <nav aria-labelledby="related" className="rule-t pt-8">
-              <h2 id="related" className="t-display-s mb-2 text-text">
-                {RELATED_TITLE[locale]}
-              </h2>
-              <ul>
-                {related.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="inline-flex min-h-[44px] items-center text-lg text-text underline underline-offset-4 hover:text-accent"
-                    >
-                      {link.label}
-                    </Link>
+              <Link href="/contact" className="btn mt-3">
+                {content.cta}
+              </Link>
+            </div>
+            <div>
+              <h2 className="t-display-s">{content.offeringsTitle}</h2>
+              <ul className="mt-5">
+                {content.offerings.map((o) => (
+                  <li key={o} className="border-t-2 border-border py-3.5">
+                    {o}
                   </li>
                 ))}
               </ul>
-            </nav>
-          </Reveal>
-        </div>
-      </section>
-    </main>
+            </div>
+          </div>
+        </section>
+
+        <section className="band">
+          <div className="wrap">
+            <h2 className="t-display-m">{content.processTitle}</h2>
+            <ol className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {content.process.map((step, i) => (
+                <li key={step}>
+                  <span aria-hidden className="t-tile block text-[5rem] text-accent">
+                    {i + 1}
+                  </span>
+                  <p className="mt-3">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="band is-card">
+          <div className="wrap">
+            <h2 className="t-display-m">{content.faqTitle}</h2>
+            <dl className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+              {content.faqs.map((item) => (
+                <div key={item.q}>
+                  <dt className="t-display-s">{item.q}</dt>
+                  <dd className="mt-3">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href={FAQ_LINK[locale].href} className="link mt-8">
+              {FAQ_LINK[locale].label}
+            </Link>
+          </div>
+        </section>
+
+        <nav aria-labelledby="related" className="band">
+          <div className="wrap">
+            <h2 id="related" className="t-display-m mb-8">
+              {RELATED_TITLE[locale]}
+            </h2>
+            <ul className="border-b-2 border-text">
+              {related.map((link) => (
+                <li key={link.href} className="border-t-2 border-text">
+                  <Link href={link.href} className="row-hover t-display-s block py-5">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </main>
+    </>
   );
 }

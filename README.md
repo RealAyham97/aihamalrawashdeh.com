@@ -4,7 +4,7 @@ Next.js portfolio. Every page is static; the only server code is the contact for
 
 ## Stack
 
-Next.js 15 · React 19 · TypeScript · Tailwind v4 · Motion · Resend · Biome · Vitest.
+Next.js 15 · React 19 · TypeScript · Tailwind v4 · Motion · three.js · Resend · Biome · Vitest.
 
 ## Develop
 

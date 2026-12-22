@@ -1,6 +1,5 @@
 "use client";
 import { useInViewOnce } from "@/hooks/use-in-view-once";
-import { cn } from "@/lib/cn";
 import { animate, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -9,10 +8,9 @@ type Props = {
   prefix?: string;
   suffix?: string;
   label: string;
-  className?: string;
 };
 
-export function KpiTile({ value, prefix = "", suffix = "", label, className }: Props) {
+export function KpiTile({ value, prefix = "", suffix = "", label }: Props) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>();
   const reducedMotion = useReducedMotion();
   const mv = useMotionValue(0);
@@ -39,13 +37,13 @@ export function KpiTile({ value, prefix = "", suffix = "", label, className }: P
   }, [inView, countUp, value, mv, reducedMotion]);
 
   return (
-    <div ref={ref} className={cn("px-5 py-8 lg:px-10", className)}>
-      <div className="t-mono-stat text-text">
+    <div ref={ref} className="min-w-0">
+      <div className="t-tile num">
         {prefix}
         {display}
         {suffix}
       </div>
-      <div className="t-mono-label mt-2 text-text-muted">{label}</div>
+      <div className="mt-2">{label}</div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
+import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageLink } from "@/components/language-link";
-import { Reveal } from "@/components/reveal";
+import { PageHead } from "@/components/page-head";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { pageMeta } from "@/lib/seo";
@@ -67,26 +68,13 @@ export default function ArabicFAQPage() {
       <SiteNav />
       <div lang="ar" dir="rtl">
         <main>
-          <section className="u-gutter rule-b pt-8 pb-8">
-            <Reveal>
-              <h1 className="t-display-l text-text">الأسئلة الشائعة</h1>
-            </Reveal>
-            <Reveal>
-              <LanguageLink href="/faq" to="en" />
-            </Reveal>
-          </section>
-
-          <section>
-            <dl className="divide-y-[3px] divide-border">
-              {faqs.map((item) => (
-                <Reveal key={item.q}>
-                  <div className="u-gutter py-6">
-                    <dt className="text-lg font-bold text-text">{item.q}</dt>
-                    <dd className="t-body-l mt-2 max-w-3xl text-text-muted">{item.a}</dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
+          <PageHead title="الأسئلة الشائعة">
+            <LanguageLink href="/faq" to="en" />
+          </PageHead>
+          <section className="band">
+            <div className="wrap">
+              <FaqList items={faqs} />
+            </div>
           </section>
         </main>
       </div>

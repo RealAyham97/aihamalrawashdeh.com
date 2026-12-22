@@ -1,49 +1,40 @@
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
+import { formatAmmanTime } from "@/lib/format";
 import Link from "next/link";
-
-// Touch targets need 44px of height. On desktop the rows drop to the
-// 28px pointer target so the footer stays a single tight band.
-const TAP = "inline-flex min-h-[44px] items-center lg:min-h-7";
+import { LiveLocalTime } from "./live-local-time";
 
 export function SiteFooter() {
   return (
-    <footer className="rule-t u-gutter flex flex-col gap-1 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:py-5">
-      <p
-        className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted`}
-      >
-        {profile.name.toUpperCase()} {new Date().getFullYear()}
-      </p>
-
-      <nav
-        aria-label="Services"
-        className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-2"
-      >
-        {services.map((s, i) => (
-          <span key={s.slug} className="flex items-center lg:gap-2">
-            {i > 0 && (
-              <span aria-hidden className="hidden lg:inline text-text-muted">
-                ·
-              </span>
-            )}
-            <Link
-              href={`/services/${s.slug}`}
-              className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-text`}
-            >
+    <footer className="foot u-gutter bg-night py-10 text-[#ecd5d0]">
+      <div className="wrap flex flex-wrap justify-between gap-x-12 gap-y-6">
+        <div>
+          <p className="font-display text-xl font-bold text-white">{profile.name}</p>
+          <p>
+            It’s <LiveLocalTime initial={formatAmmanTime()} /> in Amman
+          </p>
+        </div>
+        <nav aria-label="Services" className="flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
+          {services.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}`} className="link font-medium">
               {s.label.en}
             </Link>
-          </span>
-        ))}
-      </nav>
-
-      <a
-        href={profile.socials.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-text`}
-      >
-        LinkedIn
-      </a>
+          ))}
+        </nav>
+        <div className="flex gap-x-8">
+          <a href={profile.resumeUrl} download className="link font-medium">
+            Résumé
+          </a>
+          <a
+            href={profile.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link font-medium"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -6,13 +6,12 @@ function parseInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   const regex = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;
-  let match: RegExpExecArray | null;
 
-  while ((match = regex.exec(text)) !== null) {
+  for (const match of text.matchAll(regex)) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     if (match[1]) {
       nodes.push(
-        <strong key={match.index} className="font-semibold text-text">
+        <strong key={match.index} className="font-semibold">
           {match[1]}
         </strong>,
       );
@@ -46,21 +45,22 @@ export function MarkdownBody({ content }: { content: string }) {
 
     if (block.startsWith("# ")) {
       elements.push(
-        <h2 key={i} className="t-display-s mt-12 mb-4 text-text">
+        <h2 key={i} className="t-display-s mt-12 mb-4">
           {block.slice(2)}
         </h2>,
       );
     } else if (block.startsWith("## ")) {
       elements.push(
-        <h3 key={i} className="font-display mt-10 mb-3 text-xl leading-tight text-text">
+        <h3 key={i} className="font-display mt-10 mb-3 text-xl font-bold leading-tight">
           {block.slice(3)}
         </h3>,
       );
     } else if (/^\d+\.\s/.test(block)) {
       const items = block.split(/\n/).filter(Boolean);
       elements.push(
-        <ol key={i} className="my-4 list-decimal pl-6 space-y-3 text-text-muted leading-relaxed">
+        <ol key={i} className="my-4 list-decimal pl-6 space-y-3">
           {items.map((item, j) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static text, never reordered
             <li key={j}>{parseInline(item.replace(/^\d+\.\s*/, ""))}</li>
           ))}
         </ol>,
@@ -68,20 +68,21 @@ export function MarkdownBody({ content }: { content: string }) {
     } else if (/^[-*]\s/.test(block)) {
       const items = block.split(/\n/).filter(Boolean);
       elements.push(
-        <ul key={i} className="my-4 list-disc pl-6 space-y-2 text-text-muted leading-relaxed">
+        <ul key={i} className="my-4 list-disc pl-6 space-y-2">
           {items.map((item, j) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static text, never reordered
             <li key={j}>{parseInline(item.replace(/^[-*]\s*/, ""))}</li>
           ))}
         </ul>,
       );
     } else {
       elements.push(
-        <p key={i} className="my-4 text-text-muted leading-relaxed">
+        <p key={i} className="my-4">
           {parseInline(block)}
         </p>,
       );
     }
   }
 
-  return <div className="max-w-prose">{elements}</div>;
+  return <div className="t-body-l mx-auto max-w-prose">{elements}</div>;
 }

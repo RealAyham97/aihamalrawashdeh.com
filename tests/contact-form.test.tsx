@@ -41,4 +41,20 @@ describe("ContactForm", () => {
     fillAndSend(/something else/i);
     expect(await screen.findByText(/I'll get back to you/)).toBeInTheDocument();
   });
+
+  it("writes the visitor's brief into the message, but never over their own words", () => {
+    const first = { message: "I need a website.", reason: "freelance" as const };
+    const { rerender } = render(<ContactForm draft={first} />);
+    const message = screen.getByLabelText("Message");
+    expect(message).toHaveValue("I need a website.");
+    expect(screen.getByRole("radio", { name: /freelance/i })).toBeChecked();
+
+    rerender(<ContactForm draft={{ message: "I need a developer.", reason: "full-time" }} />);
+    expect(message).toHaveValue("I need a developer.");
+    expect(screen.getByRole("radio", { name: /full-time/i })).toBeChecked();
+
+    fireEvent.change(message, { target: { value: "My own words" } });
+    rerender(<ContactForm draft={first} />);
+    expect(message).toHaveValue("My own words");
+  });
 });

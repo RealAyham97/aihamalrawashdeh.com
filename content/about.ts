@@ -2,9 +2,9 @@ export const about = {
   paragraphs: [
     "I build the websites, dashboards, and AI automations that businesses run on, and I use them to help those businesses grow.",
     "I started on the engineering side, after a Computer Science degree at the American University of Madaba: optimising video streaming at Shahid, auditing IT controls at Deloitte, and analysing crew and scheduling data at Republic Airways. At Gargash Group in Dubai I built BI reporting, Power Apps and Power Automate solutions, and data workflows on Palantir Foundry.",
-    "Since 2025 I've been building for my own ventures and for clients: an acquisition dashboard and content strategy for Madeed, an AI SaaS at Ecompanio, an IoT wristband at Padel Score, and the website and tech for Mateen Estates.",
+    "Since 2025 I've been building for my own ventures and for clients: an acquisition dashboard and content strategy for Madeed, an AI SaaS at Ecompanio, a live padel scoring system at PadelScore, and the website and tech for Mateen Estates.",
   ],
-  now: "Freelance full-stack, BI, and automation work for clients. Co-founder of Mateen Estates and founder of Padel Score.",
+  now: "Freelance full-stack, BI, and automation work for clients. Co-founder of Mateen Estates and founder of PadelScore.",
   past: ["Gargash Group", "Republic Airways", "Deloitte", "Shahid / MBC"],
   industries: [
     "Digital Marketing",

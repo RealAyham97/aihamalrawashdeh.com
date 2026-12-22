@@ -85,7 +85,7 @@ export default function Home() {
             </Link>
           </p>
         </LaptopScene>
-        <FunnelStage long>
+        <FunnelStage>
           <h2 className="t-display-m">Follow every dollar down.</h2>
         </FunnelStage>
         <PadelScene />

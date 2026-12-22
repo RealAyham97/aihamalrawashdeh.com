@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { PHONE_MAX } from "./laptop";
 
 // ── Data ─────────────────────────────────────────────────────────────────
 const QUERY = "freelance digital marketer jordan";
@@ -112,8 +113,7 @@ export function SeoLaptopMockup({ active }: Props) {
   const [played, setPlayed] = useState(false);
   const still = reduced && !played;
   const [inView, setInView] = useState(false);
-  // Once the animation has run, keep the home-page iframe mounted (hidden
-  // between cycles) so the final frame never shows a loading blank.
+  // Load the home page as the animation starts, so the last frame is never blank.
   const [warm, setWarm] = useState(false);
 
   useEffect(() => {
@@ -168,7 +168,10 @@ export function SeoLaptopMockup({ active }: Props) {
     if (!outer || !block) return 0;
     const oR = outer.getBoundingClientRect();
     const bR = block.getBoundingClientRect();
-    return Math.max(0, bR.top - oR.top + scrollPxRef.current - oR.height * 0.26);
+    // Rects include the laptop's zoom, but the scroll is applied inside it.
+    const zoom = oR.height / outer.offsetHeight;
+    const down = (bR.top - oR.top) / zoom + scrollPxRef.current;
+    return Math.max(0, down - outer.offsetHeight * 0.26);
   }, []);
 
   // Reduced-motion fallback: skip straight to the payoff frame — the SERP
@@ -184,9 +187,8 @@ export function SeoLaptopMockup({ active }: Props) {
     return () => cancelAnimationFrame(raf);
   }, [still, applyScroll, measureScrollTarget]);
 
-  // Sequence runner. Plays once the laptop is zoomed in and in view, then loops
-  // so the story is always catchable instead of being a one-shot that's usually
-  // already over. Resets to the opening frame whenever it's not running.
+  // Sequence runner. Plays once the laptop is zoomed in and in view, and ends on
+  // the home page. Resets when it leaves, so it plays again on the way back.
   useEffect(() => {
     if (still) return;
 
@@ -206,74 +208,70 @@ export function SeoLaptopMockup({ active }: Props) {
       });
 
     const run = async () => {
-      while (!cancelled) {
-        // Opening frame: empty box, blinking caret, cursor resting below.
-        setPhase("homepage");
-        setTyped("");
-        applyScroll(0);
-        setCursor({ x: 52, y: 84 });
-        await wait(900);
-        if (cancelled) return;
+      // Opening frame: empty box, blinking caret, cursor resting below.
+      setPhase("homepage");
+      setTyped("");
+      applyScroll(0);
+      setCursor({ x: 52, y: 84 });
+      await wait(900);
+      if (cancelled) return;
 
-        // Type the query one keystroke at a time, with a human-ish rhythm.
-        setPhase("typing");
-        for (let i = 1; i <= QUERY.length; i++) {
-          if (cancelled) return;
-          setTyped(QUERY.slice(0, i));
-          const c = QUERY[i - 1];
-          const base = 95 + Math.random() * 75; // ~95–170ms per key
-          await wait(c === " " ? base + 120 : base);
-        }
-        setPhase("type-done");
-        await wait(500);
+      // Type the query one keystroke at a time, with a human-ish rhythm.
+      setPhase("typing");
+      for (let i = 1; i <= QUERY.length; i++) {
         if (cancelled) return;
-
-        // Glide to the first autocomplete suggestion and click it — the way
-        // people actually search, instead of hunting for the Search button.
-        setPhase("move-to-suggestion");
-        const sAim = aimAt(firstSuggestionRef.current, 0.22, 0.55);
-        if (sAim) setCursor(sAim);
-        await wait(750);
-        if (cancelled) return;
-        setPhase("hover-suggestion");
-        await wait(280);
-        if (cancelled) return;
-        setPhase("clicking-suggestion");
-        await wait(240);
-        if (cancelled) return;
-
-        // Results load at the top of the page: sponsored ads first, like real
-        // life. Give it a beat, then scroll past them to the organic results.
-        setPhase("serp");
-        await wait(1000);
-        if (cancelled) return;
-        setPhase("serp-scroll");
-        applyScroll(measureScrollTarget());
-        await wait(1050);
-        if (cancelled) return;
-
-        // Walk the cursor onto my result, hover, click.
-        setPhase("move-to-result");
-        const tAim = aimAt(resultTitleRef.current, 0.32, 0.5);
-        if (tAim) setCursor(tAim);
-        await wait(800);
-        if (cancelled) return;
-        setPhase("hover-result");
-        await wait(300);
-        if (cancelled) return;
-        setPhase("clicking-result");
-        await wait(420);
-        if (cancelled) return;
-
-        // Payoff: flash to my site and hold it long enough to register.
-        setPhase("flash-white");
-        await wait(200);
-        if (cancelled) return;
-        setPhase("site");
-        setCursor(null);
-        await wait(3000);
-        if (cancelled) return;
+        setTyped(QUERY.slice(0, i));
+        const c = QUERY[i - 1];
+        const base = 60 + Math.random() * 50;
+        await wait(c === " " ? base + 120 : base);
       }
+      setPhase("type-done");
+      await wait(500);
+      if (cancelled) return;
+
+      // Glide to the first autocomplete suggestion and click it — the way
+      // people actually search, instead of hunting for the Search button.
+      setPhase("move-to-suggestion");
+      const sAim = aimAt(firstSuggestionRef.current, 0.22, 0.55);
+      if (sAim) setCursor(sAim);
+      await wait(750);
+      if (cancelled) return;
+      setPhase("hover-suggestion");
+      await wait(280);
+      if (cancelled) return;
+      setPhase("clicking-suggestion");
+      await wait(240);
+      if (cancelled) return;
+
+      // Results load at the top of the page: sponsored ads first, like real
+      // life. Give it a beat, then scroll past them to the organic results.
+      setPhase("serp");
+      await wait(1000);
+      if (cancelled) return;
+      setPhase("serp-scroll");
+      applyScroll(measureScrollTarget());
+      await wait(1050);
+      if (cancelled) return;
+
+      // Walk the cursor onto my result, hover, click.
+      setPhase("move-to-result");
+      const tAim = aimAt(resultTitleRef.current, 0.32, 0.5);
+      if (tAim) setCursor(tAim);
+      await wait(800);
+      if (cancelled) return;
+      setPhase("hover-result");
+      await wait(300);
+      if (cancelled) return;
+      setPhase("clicking-result");
+      await wait(420);
+      if (cancelled) return;
+
+      // Payoff: my site opens, and stays.
+      setPhase("flash-white");
+      await wait(200);
+      if (cancelled) return;
+      setPhase("site");
+      setCursor(null);
     };
 
     run();
@@ -1180,7 +1178,7 @@ function OrganicResult({
 // ─────────────────────────────────────────────────────────────────────────
 // Site frame — final frame: the real portfolio home page in an iframe,
 // rendered at desktop width and scaled down to fit the laptop screen.
-// Stays mounted (hidden) between loop cycles so it only loads once.
+// Mounted hidden from the start of the animation, so it has loaded by the end.
 // ─────────────────────────────────────────────────────────────────────────
 const SITE_FRAME_DESIGN_W = 1280;
 
@@ -1201,7 +1199,7 @@ function SiteFrame({ visible }: { visible: boolean }) {
   }, []);
 
   // On a phone-sized screen, show the site's own phone layout, not a tiny desktop.
-  const designW = box.w < 480 ? 390 : SITE_FRAME_DESIGN_W;
+  const designW = window.innerWidth < PHONE_MAX ? 390 : SITE_FRAME_DESIGN_W;
   const scale = box.w > 0 ? box.w / designW : 0;
 
   return (
@@ -1210,10 +1208,9 @@ function SiteFrame({ visible }: { visible: boolean }) {
       style={{
         position: "absolute",
         inset: 0,
-        background: "#0a0a0b",
+        background: "var(--background)",
         overflow: "hidden",
         visibility: visible ? "visible" : "hidden",
-        animation: visible ? "seoSiteFadeIn 0.4s ease-out" : "none",
       }}
     >
       {scale > 0 && (
@@ -1233,7 +1230,6 @@ function SiteFrame({ visible }: { visible: boolean }) {
           }}
         />
       )}
-      <style>{"@keyframes seoSiteFadeIn { from { opacity: 0 } to { opacity: 1 } }"}</style>
     </div>
   );
 }

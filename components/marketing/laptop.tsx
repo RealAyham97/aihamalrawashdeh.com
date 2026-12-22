@@ -1,5 +1,8 @@
 "use client";
 
+/** Below this window width a laptop shape is too small to read, so the demo goes frameless. */
+export const PHONE_MAX = 640;
+
 type Props = {
   width: number;
   height: number;

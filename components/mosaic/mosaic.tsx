@@ -22,13 +22,14 @@ export function Mosaic() {
       canvas.hidden = false;
       drawEye(canvas);
     };
-    // Inside the marketing page's laptop the flat eye is enough.
-    if (window.self !== window.top) {
+    const phone = matchMedia("(max-width: 820px)");
+    // The marketing page shows this page on a small screen of its own. A phone
+    // shouldn't run two of these at once, so it gets the flat eye there.
+    if (window.self !== window.top && phone.matches) {
       flat();
       return;
     }
     // three.js is large, so it loads after the page is readable.
-    const phone = matchMedia("(max-width: 820px)");
     let restart = () => {};
     import("./engine")
       .then(({ startMosaic }) => {

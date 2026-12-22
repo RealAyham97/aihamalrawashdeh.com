@@ -51,7 +51,7 @@ main,
     background: transparent;
   }
 }
-/* On a phone every stage holds its own picture of the tiles. See engine.ts. */
+/* The tiles while they sit in a section. See engine.ts. */
 .tiles {
   position: absolute;
   bottom: 0;
@@ -177,6 +177,12 @@ main,
   & b {
     display: block;
     font-size: 1.875rem;
+  }
+  /* The label rises when pointed at. This keeps it under the pointer. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -36px;
   }
 }
 
@@ -913,6 +919,10 @@ main,
     }
   }
 }
+.ball {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 .wrist .hold {
   position: absolute;
   inset: 0;
@@ -1091,6 +1101,10 @@ main,
       padding-top: 46svh;
       padding-bottom: 24px;
     }
+  }
+  /* Also fits the short phone screen on the marketing page. */
+  .eye-flat {
+    width: min(86vw, 58vh);
   }
   .hello-note {
     width: 100%;

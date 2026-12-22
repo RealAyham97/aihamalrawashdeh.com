@@ -6,7 +6,7 @@ import { WebsiteScene } from "@/components/scenes/website-scene";
 import { brief, briefMessage, briefReason, readBrief } from "@/content/contact";
 import { jobs, monthsIn } from "@/content/experience";
 import { funnel } from "@/lib/funnel";
-import { type Padel, scorePoint } from "@/lib/padel";
+import { type Padel, REST, rally, scorePoint } from "@/lib/padel";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -93,6 +93,23 @@ describe("padel score", () => {
     expect(m.points).toEqual([3, 3]);
     expect(scorePoint(m, 1)).toEqual({ points: [0, 0], games: [0, 1], won: true });
     expect(m.points).toEqual([3, 3]);
+  });
+});
+
+describe("padel ball", () => {
+  const NET = 220;
+  it("bounces on the loser's side of the net and inside the court", () => {
+    for (const aim of [-0.7, -0.5, -0.3]) {
+      for (const side of [0, 1] as const) {
+        const { path, bounces } = rally(side, aim);
+        expect(path[0]).toEqual(REST);
+        const lands = path[bounces[side ? 2 : 0]];
+        expect(lands.y).toBeCloseTo(lands.ground);
+        expect(lands.y > NET).toBe(side === 1);
+        expect(Math.abs(lands.x - 300)).toBeLessThan(260 * lands.scale);
+        expect(path.every((b) => b.y <= b.ground + 1e-6)).toBe(true);
+      }
+    }
   });
 });
 

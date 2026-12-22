@@ -185,7 +185,6 @@ p {
   }
 }
 .nav-mark,
-.nav-links,
 .nav-menu {
   border-radius: 4px;
   background: var(--paper);
@@ -201,15 +200,38 @@ p {
 .nav-side {
   position: relative;
   display: flex;
-  gap: 8px;
   pointer-events: none;
 }
+.nav-menu {
+  padding-inline: 14px;
+  cursor: pointer;
+}
+/* The Menu button breaks into tiles that spread until they cover the screen. */
 .nav-links {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 90px calc(100vw / 6 + 2px) 40px;
+  color: #fff;
+  visibility: hidden;
+  transition: visibility 0s 600ms;
 
   & a {
-    padding-inline: 14px;
-    border-radius: 4px;
+    position: relative;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: min(2.75rem, 11vw);
+    line-height: 1.3;
+    opacity: 0;
+    transform: translateY(30px) rotate(4deg);
+    transition: opacity 160ms, transform 160ms;
   }
   & a:hover,
   & a[aria-current] {
@@ -220,82 +242,91 @@ p {
     background: var(--red);
     color: #fff;
   }
-}
-.nav-menu {
-  display: none;
-  padding-inline: 14px;
-  cursor: pointer;
-}
-.nav-tiles {
-  display: none;
-}
-@media (max-width: 820px) {
-  .nav-menu {
-    display: block;
-  }
-  /* The Menu button breaks into tiles that spread until they cover the screen. */
-  .nav-links {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 6px;
-    padding: 90px calc(100vw / 6 + 2px) 40px;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    visibility: hidden;
-    transition: visibility 0s 600ms;
+  &.is-open {
+    visibility: visible;
+    transition-delay: 0s;
 
     & a {
-      position: relative;
-      padding: 4px 12px;
-      color: #fff;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: min(2.75rem, 11vw);
-      line-height: 1.3;
-      opacity: 0;
-      transform: translateY(30px) rotate(4deg);
-      transition: opacity 160ms, transform 160ms;
+      opacity: 1;
+      transform: none;
+      transition: opacity 260ms, transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+      transition-delay: calc(330ms + var(--n) * 55ms);
     }
-    &.is-open {
-      visibility: visible;
-      transition-delay: 0s;
+    & .nav-tiles i {
+      transform: none;
+    }
+  }
+}
+.nav-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(12, 1fr) / repeat(6, 1fr);
+  pointer-events: none;
 
-      & a {
-        opacity: 1;
-        transform: none;
-        transition: opacity 260ms, transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
-        transition-delay: calc(330ms + var(--n) * 55ms);
-      }
-      & .nav-tiles i {
-        transform: none;
-      }
+  & i {
+    /* Overlaps its neighbours by a hair, so no page shows between them. */
+    margin: -0.5px;
+    border-radius: 3px;
+    background: var(--c);
+    transform: scale(0) rotate(140deg);
+    transition: transform 340ms cubic-bezier(0.3, 0.7, 0.3, 1);
+    transition-delay: calc(var(--d) * 16ms);
+  }
+}
+html:has(.nav-links.is-open) {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* so the header doesn't jump sideways */
+}
+@media (min-width: 821px) {
+  .nav-links {
+    padding: 0 calc(100vw / 12 + 2px);
+
+    & a {
+      font-size: min(4rem, 7.5vh);
     }
   }
   .nav-tiles {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template: repeat(12, 1fr) / repeat(6, 1fr);
-    pointer-events: none;
+    grid-template: repeat(6, 1fr) / repeat(12, 1fr);
 
     & i {
-      /* Overlaps its neighbours by a hair, so no page shows between them. */
-      margin: -0.5px;
-      border-radius: 3px;
-      background: var(--c);
-      transform: scale(0) rotate(140deg);
-      transition: transform 340ms cubic-bezier(0.3, 0.7, 0.3, 1);
-      transition-delay: calc(var(--d) * 16ms);
+      background: var(--wide-c);
+      transition-delay: calc(var(--wide-d) * 16ms);
     }
   }
-  html:has(.nav-links.is-open) {
-    overflow: hidden;
+  .is-folded .nav-menu {
+    animation: nav-in 240ms;
+  }
+  /* At the top of the page the links stand in a row, with no Menu button. */
+  .nav:not(.is-folded) {
+    & .nav-menu,
+    & .nav-tiles {
+      display: none;
+    }
+    & .nav-links {
+      position: static;
+      flex-direction: row;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 4px;
+      background: var(--paper);
+      color: inherit;
+      box-shadow: 0 1px 0 rgb(42 16 22 / 0.18);
+      visibility: visible;
+    }
+    & .nav-links a {
+      padding: 0 14px;
+      font: inherit;
+      line-height: 36px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
@@ -371,14 +402,17 @@ p {
 }
 
 /* Rows that fill with saffron when pointed at. */
-/* The colour spreads past the row as a shadow, so its text never re-wraps. */
+/* The colour spreads past the row as a shadow, so its text never re-wraps.
+   The shadow keeps its size and only changes colour, in step with the row. */
 .row-hover {
-  transition: box-shadow 300ms;
+  --fill: transparent;
+  background: var(--fill);
+  box-shadow: -14px 0 0 var(--fill), 14px 0 0 var(--fill);
+  transition: background-color 200ms, box-shadow 200ms, color 200ms;
 }
 .row-hover:hover {
-  background: var(--saffron);
+  --fill: var(--saffron);
   color: var(--coal);
-  box-shadow: -14px 0 0 var(--saffron), 14px 0 0 var(--saffron);
 }
 .row-hover:hover .text-text-muted {
   color: inherit;

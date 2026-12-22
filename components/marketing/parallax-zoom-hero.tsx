@@ -3,7 +3,7 @@
 import { useZoomable } from "@/hooks/use-zoomable";
 import { useEffect, useRef, useState } from "react";
 import { SeoLaptopMockup } from "./SeoLaptopMockup";
-import { Laptop } from "./laptop";
+import { Laptop, PHONE_MAX } from "./laptop";
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -47,12 +47,10 @@ const LAPTOP_W = 480;
 const BASE_OVERHANG = 1.1;
 // u-gutter on both sides of the static layout.
 const GUTTERS = 40;
-// Below this width a laptop-shaped screen leaves the demo text at 8px, so phones
-// get a taller, frameless screen with 12px text instead.
-const PHONE_MAX = 640;
 
 export function laptopSize(vw: number) {
   if (vw < PHONE_MAX) {
+    // A laptop shape would leave the text at 8px. This is taller, with 12px text.
     const w = vw - GUTTERS;
     return { w, h: Math.round(w * 1.15), base: false, fontPx: 12 };
   }
@@ -130,7 +128,8 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
         {/* Text alternative for the decorative SERP animation below */}
         <p className="sr-only">
           Decorative animation: a Google search for freelance digital marketer in Jordan, scrolling
-          past sponsored agency ads to this website ranking as the first organic result.
+          past sponsored agency ads to this website ranking as the first organic result, which opens
+          this website’s home page.
         </p>
 
         <div

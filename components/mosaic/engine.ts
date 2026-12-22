@@ -118,6 +118,8 @@ function layDollar(draw: ReturnType<typeof letters>): number[][] {
   return out;
 }
 const DOLLAR_H = 8.6;
+/** How far the brand pointed at stands out. Its label rises with it. */
+const RAISE = 0.35;
 
 type Cell = [x: number, y: number, size: number, code: number];
 
@@ -166,8 +168,9 @@ const GROUND: Record<Kind, string> = {
  * Runs the mosaic behind every [data-stage] section on the page. Throws when
  * WebGL is missing. Returns the function that stops it and frees the GPU.
  *
- * On a wide screen one canvas in `root` stays put behind the page, and scroll
- * carries the tiles from scene to scene. On a phone each section gets its own
+ * On a wide screen one canvas serves the page. Between two stages that touch it
+ * stays put in `root` while scroll carries the tiles across; otherwise it sits
+ * in its section and moves with it. On a phone each section gets its own
  * picture: the scene builds once when it comes into view, then scrolls with the
  * page like an image, because a fixed canvas trails behind touch scrolling.
  */
@@ -351,7 +354,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       const colZ = 0.09 + Math.floor(k / 36) * 0.17;
       o.x = mix(colX, (Math.floor(q / 38) - 32) * 0.18, sh);
       o.y = mix(colY, (18.5 - (q % 38)) * 0.18 + 1.6, sh);
-      o.z = mix(colZ, 0.08, sh) + lift * 1.5 + (mosaic.pick === b ? 0.35 : 0);
+      o.z = mix(colZ, 0.08, sh) + lift * 1.5 + (mosaic.pick === b ? RAISE : 0);
       o.rx = lift * 3;
       o.ry = 0;
       o.rz = jit[i * 4] * 0.05;
@@ -514,27 +517,44 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     let t = 1;
     for (let j = 1; j < stages.length; j++) {
       const r = stages[j].getBoundingClientRect();
-      const p = stages[j - 1].getBoundingClientRect();
-      // Straight after another stage, change during that stage's own scroll.
-      // Otherwise change while this one slides in.
-      const start = p.bottom >= r.top - 2 ? p.top + H * 0.06 : r.top - H * 0.95;
-      t += clamp(-start / (r.top - 2 - start));
+      if (follows(j)) {
+        // Change during the scroll of the stage before.
+        const start = stages[j - 1].getBoundingClientRect().top + H * 0.06;
+        t += clamp(-start / (r.top - 2 - start));
+      } else if (r.top < H) t += 1; // build on arrival, and never undo it in view
     }
     return t;
   }
+  /** Whether stage j comes straight after another stage. */
+  function follows(j: number) {
+    if (j < 1 || j >= stages.length) return false;
+    const { bottom } = stages[j - 1].getBoundingClientRect();
+    return stages[j].getBoundingClientRect().top <= bottom + 2;
+  }
   /**
-   * Pixels to raise the scene so it stays with its own section: up as the
-   * section leaves, and down while text taller than the screen scrolls by.
+   * Where the canvas belongs, and the pixels to raise the scene inside it. In a
+   * section the browser moves both together, so the tiles can't drift from the text.
    */
-  function lifted() {
+  function seat(): [HTMLElement, number] {
     const at = stages.findLastIndex((s) => s.getBoundingClientRect().top < H);
-    if (at < 0) return 0;
-    const { top, bottom } = stages[at].getBoundingClientRect();
+    if (at < 0) return [root, 0];
+    const { top } = stages[at].getBoundingClientRect();
     const pin = pins[at].getBoundingClientRect();
-    if (top > 0) return Math.min(0, H - pin.height) * (1 - top / H);
-    const next = stages[at + 1]?.getBoundingClientRect().top;
-    // When another stage follows directly, it takes over the tiles.
-    return next <= bottom + 2 ? Math.min(0, H - pin.bottom) : H - pin.bottom;
+    if (top > 0 && follows(at)) {
+      // Leave with the stage before, and arrive with this one.
+      const before = pins[at - 1].getBoundingClientRect();
+      return [root, mix(H - before.bottom, H - pin.bottom, smooth(1 - top / H))];
+    }
+    if (follows(at + 1)) return [root, Math.min(0, H - pin.bottom)];
+    return [pins[at], 0];
+  }
+  let host = root;
+  function sit(where: HTMLElement) {
+    if (where === host) return;
+    host = where;
+    canvas.className = where === root ? "" : "tiles";
+    canvas.style.animation = "none"; // moving it would play the fade-in again
+    where.prepend(canvas);
   }
   const visible = () =>
     stages.some((s) => {
@@ -554,7 +574,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       v.set(
         mix((i - 2.5) * COL_W, (blockMiddle[i] / 38 - 32) * 0.18, sh),
         mix(0, phone ? -2.1 : 5.1 + (i === 5 ? 1.25 : 0), sh),
-        mix(high, 0.2, sh),
+        mix(high, 0.2, sh) + (mosaic.pick === i ? RAISE : 0),
       );
       group.localToWorld(v).project(cam);
       let x = ((v.x + 1) / 2) * W - at.left;
@@ -562,8 +582,9 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       if (phone) {
         // The small brands' blocks are too thin to sit above, so space these evenly.
         x = mix(((v.x + 1) / 2) * W, W / 2 + (i - 2.5) * (W / 6.4), sh);
-        y = ((1 - v.y) / 2) * H + at.height - H;
       }
+      // A canvas inside the section hangs from its bottom edge.
+      if (phone || host !== root) y = ((1 - v.y) / 2) * H + at.height - H;
       // Under the share block on a phone, above everything else.
       const rise = phone && sh > 0.5 ? 0 : -100;
       el.style.transform = `translate(-50%, ${rise}%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -607,7 +628,8 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       intro = 1;
     } else {
       clock += dt;
-      T = Math.abs(to - T) < 0.0004 ? to : mix(T, to, 1 - Math.exp(-dt * 8));
+      const rate = follows(Math.floor(T)) ? 8 : 2.5; // keep up with scroll, or build in view
+      T = Math.abs(to - T) < 0.0004 ? to : mix(T, to, 1 - Math.exp(-dt * rate));
       intro = Math.min(1, intro + dt / 2.7);
     }
     need = false;
@@ -627,7 +649,9 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       fade.style.opacity = String(1 - clamp((T - 1.12) / 0.22));
       fade.style.visibility = T > 1.36 ? "hidden" : "";
     }
-    paint(Math.max(1, k), k + 1, k === 0, f, dt, still, (lifted() * HH) / H);
+    const [where, lift] = seat();
+    sit(where);
+    paint(Math.max(1, k), k + 1, k === 0, f, dt, still, (lift * HH) / H);
     if (labels.length && away("fleet", t) < 1) placeLabels(clamp(1 - away("fleet", t) * 6));
   }
 
@@ -857,7 +881,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
   const on = { signal: stop.signal, passive: true };
   /** A point on the screen, from -1 to 1 across the picture under it. */
   const aim = (e: { clientX: number; clientY: number }): [number, number] => {
-    const top = phone && act >= 0 ? pics[act].getBoundingClientRect().top : 0;
+    const { top } = (phone && act >= 0 ? pics[act] : canvas).getBoundingClientRect();
     return [(e.clientX / W) * 2 - 1, 1 - ((e.clientY - top) / H) * 2];
   };
   addEventListener(

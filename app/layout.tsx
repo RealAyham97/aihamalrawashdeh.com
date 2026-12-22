@@ -1,13 +1,18 @@
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
-import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
 import { SITE_URL } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Archivo, Archivo_Black, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
+import {
+  Handjet,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  IBM_Plex_Sans_Arabic,
+  Kufam,
+} from "next/font/google";
 import Script from "next/script";
 
 const GITHUB_URL = "https://github.com/RealAyham97";
@@ -18,24 +23,31 @@ const GA_MEASUREMENT_ID = "G-J417WFYT2Z";
 const HOME_DESCRIPTION =
   "Freelance full-stack developer and digital marketer in Amman, Jordan. Websites, Power BI dashboards, and data-driven marketing with measurable results.";
 
-const sans = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
-const mono = JetBrains_Mono({
+const display = Kufam({ subsets: ["latin", "arabic"], variable: "--font-kufam", display: "swap" });
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
   display: "swap",
 });
-const display = Archivo_Black({
+// Not preloaded: only real code uses it.
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-archivo-black",
+  weight: ["400", "600"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  preload: false,
+});
+const tile = Handjet({
+  subsets: ["latin"],
+  axes: ["ELGR", "ELSH"],
+  variable: "--font-handjet",
   display: "swap",
 });
-
-// Not preloaded: only the /ar routes and the language links use it, and
-// unicode-range keeps it from downloading anywhere else.
+// Not preloaded: unicode-range keeps it from downloading where there is no Arabic.
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
   preload: false,
@@ -118,14 +130,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${display.variable} ${arabic.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${tile.variable} ${arabic.variable}`}
     >
       <head>
         <JsonLd data={personJsonLd} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
 
         {/* Google tag (gtag.js). In the root layout, so it loads on every
             route. afterInteractive keeps it off the critical path — it runs

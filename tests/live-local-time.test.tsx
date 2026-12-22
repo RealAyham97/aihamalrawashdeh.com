@@ -1,4 +1,4 @@
-import { LiveLocalTime } from "@/components/hero/live-local-time";
+import { LiveLocalTime } from "@/components/live-local-time";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 

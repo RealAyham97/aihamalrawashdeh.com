@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
-import { Reveal } from "@/components/reveal";
+import { PageHead } from "@/components/page-head";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { posts } from "@/content/posts";
@@ -47,7 +47,7 @@ const breadcrumbJsonLd = {
 };
 
 function formatDate(iso: string) {
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-US", {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -63,36 +63,37 @@ export default function BlogPage() {
       <JsonLd data={breadcrumbJsonLd} />
       <SiteNav />
       <main>
-        <section className="u-gutter rule-b pt-8 pb-8">
-          <Reveal>
-            <h1 className="t-display-l text-text">Blog</h1>
-          </Reveal>
-        </section>
-
-        <section>
-          <div className="divide-y-[3px] divide-border">
+        <PageHead title="Blog" />
+        <section className="band">
+          <ul className="wrap space-y-16">
             {sorted.map((post) => (
-              <Reveal key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="row-hover u-gutter flex flex-col gap-3 py-8"
-                >
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <time className="t-mono-label text-text-muted">{formatDate(post.date)}</time>
-                    <div className="flex flex-wrap gap-2">
+              <li key={post.slug}>
+                <article className="split mb-0!">
+                  <h2 className="t-display-m">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="hover:underline hover:decoration-saffron hover:underline-offset-8"
+                    >
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <div className="space-y-4">
+                    <time dateTime={post.date} className="text-text-muted">
+                      {formatDate(post.date)}
+                    </time>
+                    <p>{post.description}</p>
+                    <ul className="flex flex-wrap gap-2">
                       {post.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="tag-hard">
+                        <li key={tag} className="tag">
                           {tag}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
-                  <h2 className="t-display-s max-w-5xl text-text">{post.title}</h2>
-                  <p className="t-body-l max-w-prose text-text-muted">{post.description}</p>
-                </Link>
-              </Reveal>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </main>
       <SiteFooter />

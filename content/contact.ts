@@ -6,3 +6,36 @@ export const contactReasons = {
 } as const;
 
 export type ContactReason = keyof typeof contactReasons;
+
+/** Choices in the fill-in sentence: "Hi Aiham, I run … and I need … …." */
+export const brief = {
+  who: [
+    "a small business",
+    "a clinic",
+    "a real estate firm",
+    "an online store",
+    "a team that’s hiring",
+  ],
+  what: ["a website", "a dashboard", "an automation", "more customers", "a full-time developer"],
+  when: ["as soon as possible", "next month", "later this year"],
+} as const;
+
+/** Index of the choice made in each gap. */
+export type Brief = Record<keyof typeof brief, number>;
+
+export const briefMessage = (b: Brief) =>
+  `Hi Aiham, I run ${brief.who[b.who]} and I need ${brief.what[b.what]} ${brief.when[b.when]}.`;
+
+export const briefReason = (b: Brief): ContactReason =>
+  brief.what[b.what] === "a full-time developer" ? "full-time" : "freelance";
+
+/** Reads a brief from a link such as /contact?who=1&what=0&when=2. Null when there is none. */
+export function readBrief(search: string): Brief | null {
+  const params = new URLSearchParams(search);
+  const pick = (key: keyof typeof brief) => {
+    const n = Number(params.get(key) ?? 0);
+    return brief[key][n] === undefined ? 0 : n;
+  };
+  if (!params.has("what")) return null;
+  return { who: pick("who"), what: pick("what"), when: pick("when") };
+}

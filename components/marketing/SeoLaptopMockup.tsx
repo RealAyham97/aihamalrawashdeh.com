@@ -363,7 +363,7 @@ export function SeoLaptopMockup({ active }: Props) {
         <button
           type="button"
           onClick={() => setPlayed((p) => !p)}
-          className="shadow-hard-sm absolute right-2 bottom-2 z-40 inline-flex min-h-[44px] items-center border-[3px] border-border bg-background px-3 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text"
+          className="btn is-paper absolute right-2 bottom-2 z-40"
         >
           {played ? "Stop demo" : "Play demo"}
         </button>

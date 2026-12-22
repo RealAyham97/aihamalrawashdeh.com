@@ -1,6 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { MarkdownBody } from "@/components/markdown-body";
-import { Reveal } from "@/components/reveal";
+import { MosaicBand } from "@/components/mosaic/band";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { posts } from "@/content/posts";
@@ -72,38 +72,32 @@ export default async function BlogPost({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd} />
       <SiteNav />
       <main>
-        <article className="u-gutter pt-8 pb-12 md:pb-16">
-          <Reveal>
-            <Link
-              href="/blog"
-              className="t-mono-label mb-6 inline-flex min-h-[44px] items-center gap-1 text-text-muted hover:text-text"
-            >
-              &larr; Back to blog
-            </Link>
-          </Reveal>
-
-          <Reveal>
-            <header className="rule-b mb-8 pb-8">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
-                <time className="t-mono-label text-text-muted">{formatDate(post.date)}</time>
-                <div className="flex flex-wrap gap-2">
+        <article>
+          <header className="u-gutter pt-28 pb-10 lg:pt-36">
+            <div className="wrap">
+              <Link href="/blog" className="link">
+                All posts
+              </Link>
+              <h1 className="t-display-l mt-4 max-w-6xl">{post.title}</h1>
+              <p className="t-body-l mt-6 max-w-prose">{post.description}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <time dateTime={post.date} className="text-text-muted">
+                  {formatDate(post.date)}
+                </time>
+                <ul className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <span key={tag} className="tag-hard">
+                    <li key={tag} className="tag">
                       {tag}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-              <h1 className="t-display-m max-w-5xl text-text">{post.title}</h1>
-              <p className="mt-4 text-lg text-text-muted leading-relaxed max-w-prose">
-                {post.description}
-              </p>
-            </header>
-          </Reveal>
-
-          <Reveal>
+            </div>
+          </header>
+          <MosaicBand />
+          <div className="u-gutter bg-card py-12 lg:py-20">
             <MarkdownBody content={post.body} />
-          </Reveal>
+          </div>
         </article>
       </main>
       <SiteFooter />

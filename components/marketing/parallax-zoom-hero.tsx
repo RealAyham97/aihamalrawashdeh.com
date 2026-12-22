@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { SeoLaptopMockup } from "./SeoLaptopMockup";
 import { Laptop } from "./laptop";
 
-// ── Helpers (same pattern as ParallaxItCard) ──────────────────────────────
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 type Stop = { at: number; v: number };
@@ -26,26 +25,18 @@ function interp(p: number, stops: Stop[]): number {
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-// Same zoom curve as the IT card.
 const SCALE_STOPS: Stop[] = [
-  { at: 0.0, v: 1.0 },
-  { at: 1.0, v: 1.45 },
+  { at: 0.0, v: 1.3 },
+  { at: 1.0, v: 1.85 },
 ];
-// Title yields the frame to the laptop as it zooms in.
+// The title clears out before the growing laptop reaches it.
 const TITLE_OPACITY: Stop[] = [
   { at: 0.0, v: 1.0 },
-  { at: 1.0, v: 0.32 },
-];
-
-const CX_STOPS: Stop[] = [
-  { at: 0.0, v: 0.72 },
-  { at: 0.5, v: 0.5 },
-  { at: 1.0, v: 0.5 },
+  { at: 0.4, v: 0.0 },
 ];
 const CY_STOPS: Stop[] = [
-  { at: 0.0, v: 0.36 },
-  { at: 0.5, v: 0.56 },
-  { at: 1.0, v: 0.56 },
+  { at: 0.0, v: 0.66 },
+  { at: 1.0, v: 0.53 },
 ];
 
 // Fixed laptop dimensions at scale=1.
@@ -78,8 +69,8 @@ type Props = {
 export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
   const wrapRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
-  // Same rule as the IT card: the zoom runs on wide, motion-allowed screens and
-  // the laptop sits still under the title everywhere else.
+  // The zoom runs on wide, motion-allowed screens. Everywhere else the laptop
+  // sits still under the title.
   const zoom = useZoomable();
 
   useEffect(() => {
@@ -108,7 +99,6 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
   }, [zoom]);
 
   const scale = interp(progress, SCALE_STOPS);
-  const cxPct = interp(progress, CX_STOPS) * 100;
   const cyPct = interp(progress, CY_STOPS) * 100;
 
   // Server render assumes a desktop, where the layout must not shift on hydration.
@@ -126,16 +116,15 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
     <section
       ref={wrapRef}
       aria-label="Digital marketing intro"
-      className="rule-b relative bg-background zoomable:h-(--runway)"
+      className="relative bg-garnet text-white zoomable:h-(--runway)"
       style={{ "--runway": `${scrollLengthVh}vh` } as React.CSSProperties}
     >
-      <div className="u-gutter w-full overflow-hidden pt-8 pb-16 zoomable:sticky zoomable:top-0 zoomable:h-screen zoomable:pt-11">
+      <div className="u-gutter w-full overflow-hidden pt-24 pb-20 zoomable:sticky zoomable:top-0 zoomable:h-screen">
         <h1
-          className="t-display-l text-text"
+          className="t-display-l mx-auto max-w-4xl text-center"
           style={{ opacity: zoom ? interp(progress, TITLE_OPACITY) : 1 }}
         >
-          Digital <br />
-          <span className="text-accent">Marketing</span>
+          Digital marketing that closes the loop.
         </h1>
 
         {/* Text alternative for the decorative SERP animation below */}
@@ -145,12 +134,11 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
         </p>
 
         <div
-          className="relative mx-auto mt-10 zoomable:absolute zoomable:top-(--cy) zoomable:left-(--cx) zoomable:z-10 zoomable:m-0 zoomable:[transform:translate(-50%,-50%)_scale(var(--zoom))]"
+          className="relative mx-auto mt-10 zoomable:absolute zoomable:top-(--cy) zoomable:left-1/2 zoomable:z-10 zoomable:m-0 zoomable:[transform:translate(-50%,-50%)_scale(var(--zoom))]"
           style={
             {
               width: w,
               height: h,
-              "--cx": `${cxPct}%`,
               "--cy": `${cyPct}%`,
               "--zoom": scale,
             } as React.CSSProperties

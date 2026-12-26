@@ -1,3 +1,4 @@
+import { resumeRequest } from "@/content/contact";
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
 import { formatAmmanTime } from "@/lib/format";
@@ -22,8 +23,8 @@ export function SiteFooter() {
           ))}
         </nav>
         <div className="flex gap-x-8">
-          <a href={profile.resumeUrl} download className="link font-medium">
-            Résumé
+          <a href={resumeRequest.href} className="link font-medium">
+            Request résumé
           </a>
           <a
             href={profile.socials.linkedin}

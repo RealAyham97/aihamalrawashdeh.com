@@ -1,5 +1,5 @@
 "use client";
-import { type Brief, briefMessage, briefReason, readBrief } from "@/content/contact";
+import { type Brief, briefMessage, briefReason, readBrief, resumeRequest } from "@/content/contact";
 import { profile } from "@/content/profile";
 import { useEffect, useState } from "react";
 import { ContactForm } from "./contact-form";
@@ -9,7 +9,14 @@ import { BriefSentence } from "./scenes/brief-sentence";
 export function ContactDesk() {
   // Null until the visitor fills in the sentence, here or on the home page.
   const [brief, setBrief] = useState<Brief | null>(null);
-  useEffect(() => setBrief(readBrief(window.location.search)), []);
+  const [wantsResume, setWantsResume] = useState(false);
+  useEffect(() => {
+    const { search } = window.location;
+    setBrief(readBrief(search));
+    setWantsResume(new URLSearchParams(search).has("resume"));
+  }, []);
+
+  const asked = wantsResume ? resumeRequest.draft : undefined;
 
   return (
     <>
@@ -38,7 +45,7 @@ export function ContactDesk() {
             </a>
           </div>
           <ContactForm
-            draft={brief ? { message: briefMessage(brief), reason: briefReason(brief) } : undefined}
+            draft={brief ? { message: briefMessage(brief), reason: briefReason(brief) } : asked}
           />
         </div>
       </section>

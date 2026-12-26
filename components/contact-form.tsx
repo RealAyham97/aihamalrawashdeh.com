@@ -119,11 +119,11 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
       </fieldset>
 
       <div className="space-y-2">
-        <label htmlFor="message" className="block font-semibold">
+        <label htmlFor="message-text" className="block font-semibold">
           Message
         </label>
         <textarea
-          id="message"
+          id="message-text"
           name="message"
           required
           maxLength={5000}

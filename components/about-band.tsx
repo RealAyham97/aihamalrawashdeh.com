@@ -1,4 +1,5 @@
 import { about } from "@/content/about";
+import { resumeRequest } from "@/content/contact";
 import { profile } from "@/content/profile";
 
 export function AboutBand() {
@@ -11,8 +12,8 @@ export function AboutBand() {
             <p key={p}>{p}</p>
           ))}
           <p className="font-semibold">{profile.availability}</p>
-          <a href={profile.resumeUrl} download className="btn">
-            Download my résumé
+          <a href={resumeRequest.href} className="btn">
+            Request my résumé
           </a>
         </div>
       </div>

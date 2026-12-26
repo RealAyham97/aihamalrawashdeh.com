@@ -2,10 +2,23 @@
 export const contactReasons = {
   freelance: "Freelance project",
   "full-time": "Full-time role",
+  resume: "Résumé request",
   other: "Something else",
 } as const;
 
 export type ContactReason = keyof typeof contactReasons;
+
+/**
+ * The résumé is sent by hand, never linked, so every reader is known. Link to
+ * `href` with a plain <a>: the contact page reads it only when it loads.
+ */
+export const resumeRequest = {
+  href: "/contact?resume#message",
+  draft: {
+    message: "Hi Aiham, could you send me your résumé? The role is: ",
+    reason: "resume",
+  },
+} as const;
 
 /** Choices in the fill-in sentence: "Hi Aiham, I run … and I need … …." */
 export const brief = {

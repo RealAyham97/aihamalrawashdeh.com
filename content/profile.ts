@@ -1,7 +1,6 @@
 // Contact email and phone are intentionally NOT stored here. Messages are
 // delivered through the /contact form, whose recipient lives in the
-// CONTACT_EMAIL environment variable (see .env.example). The CV at resumeUrl
-// is public and does list both.
+// CONTACT_EMAIL environment variable (see .env.example).
 export const profile = {
   name: "Aiham AlRawashdeh",
   role: "Full-Stack Developer & Digital Marketer",
@@ -10,7 +9,6 @@ export const profile = {
   pitch: "I spot what's broken, then I build what fixes it.",
   availability:
     "Open to freelance projects and full-time roles in full-stack, BI, AI, and marketing tech. In Amman, remote, or with relocation.",
-  resumeUrl: "/Ayham_AlRawashdeh_CV.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/aiham-alrawashdeh",
   },

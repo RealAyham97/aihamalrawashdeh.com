@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { profile } from "./content/profile";
+import { resumeRequest } from "./content/contact";
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -13,10 +13,13 @@ const config: NextConfig = {
       ],
     },
   ],
-  // The CV used to live here, and Google still lists this address.
-  redirects: async () => [
-    { source: "/Aiham%20AlRawashdeh%20CV.pdf", destination: profile.resumeUrl, permanent: true },
-  ],
+  // The CV used to live at these addresses, and Google still lists them.
+  redirects: async () =>
+    ["/Aiham%20AlRawashdeh%20CV.pdf", "/Ayham_AlRawashdeh_CV.pdf"].map((source) => ({
+      source,
+      destination: resumeRequest.href,
+      permanent: true,
+    })),
 };
 
 export default config;

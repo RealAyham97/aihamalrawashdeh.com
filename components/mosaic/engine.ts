@@ -22,6 +22,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { type Cell, DOLLAR_H, layLetters } from "./letters";
 import { mosaic } from "./state";
 import {
   DIM,
@@ -70,90 +71,8 @@ const blockMiddle = FLEET.map(
   ({ count }, i) => FLEET.slice(0, i).reduce((s, f) => s + f.count, 0) + count / 2,
 );
 
-/* ---------- letters as tiles ---------- */
-
-/** Draws text at a font size and returns its filled pixels. */
-function letters(family: string): (text: string, px: number) => [number, number][] {
-  const canvas = document.createElement("canvas");
-  canvas.width = 400;
-  canvas.height = 160;
-  const g = canvas.getContext("2d", { willReadFrequently: true });
-  return (text, px) => {
-    if (!g) return [];
-    g.clearRect(0, 0, 400, 160);
-    g.font = `900 ${px}px ${family}`;
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText(text, 200, 80);
-    const d = g.getImageData(0, 0, 400, 160).data;
-    const cells: [number, number][] = [];
-    for (let y = 0; y < 160; y++)
-      for (let x = 0; x < 400; x++) if (d[(y * 400 + x) * 4 + 3] > 120) cells.push([x, y]);
-    return cells;
-  };
-}
-
-const LAYERS = 3;
-/**
- * A dollar sign three tiles deep: x, y, z and size for each tile. The lowest
- * ranks lie on top, because those are the visitors who enquire and buy.
- */
-function layDollar(draw: ReturnType<typeof letters>): number[][] {
-  let cells: [number, number][] = [];
-  for (let px = 30; px < 130 && cells.length * LAYERS < N; px++) cells = draw("$", px);
-  if (cells.length * LAYERS < N) return [];
-  const xs = cells.map((c) => c[0]);
-  const ys = cells.map((c) => c[1]);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const p = DOLLAR_H / (y1 - y0 + 1);
-  const mixed = perm.filter((q) => q < cells.length);
-  const out: number[][] = [];
-  [...perm]
-    .sort((a, b) => rank[a] - rank[b])
-    .forEach((i, q) => {
-      const [x, y] = cells[mixed[q % cells.length]];
-      const layer = LAYERS - 1 - Math.floor(q / cells.length);
-      out[i] = [(x - (x0 + x1) / 2) * p, ((y0 + y1) / 2 - y) * p, 0.08 + layer * 0.15, p];
-    });
-  return out;
-}
-const DOLLAR_H = 8.6;
 /** How far the brand pointed at stands out. Its label rises with it. */
 const RAISE = 0.35;
-
-type Cell = [x: number, y: number, size: number, code: number];
-
-/** Hello, then the Arabic one, with the tiles left over as a border above and below. */
-function layGreetings(draw: ReturnType<typeof letters>): Cell[][] {
-  return ["Hello", "أهلاً"].map((text) => {
-    let cells: [number, number][] = [];
-    // The largest size whose letters still leave enough tiles for the border.
-    for (let px = 74; px > 16; px -= 2) {
-      cells = draw(text, px);
-      if (cells.length <= 1980) break;
-    }
-    const xs = cells.map((p) => p[0]);
-    const ys = cells.map((p) => p[1]);
-    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const p = Math.min(12.4 / (x1 - x0 + 1), 5.2 / (y1 - y0 + 1));
-    const out = cells.map(
-      ([x, y]): Cell => [(x - (x0 + x1) / 2) * p, ((y0 + y1) / 2 - y) * p, p, PAPER],
-    );
-    const left = N - out.length;
-    const half = Math.ceil(left / 2);
-    const rows = 5;
-    const edge = ((y1 - y0) / 2) * p + 0.75;
-    for (let k = 0; k < left; k++) {
-      const j = k % half;
-      const r = j % rows;
-      const x = Math.floor(j / rows) - half / rows / 2;
-      const zigzag = Math.abs((((Math.floor(x) % 8) + 8) % 8) - 4);
-      const code = r === zigzag || r === zigzag - 1 ? SAFFRON : r === 4 || r === 0 ? WINE : TEAL;
-      out.push([x * 0.19, (k < half ? 1 : -1) * (edge + r * 0.19), 0.19, code]);
-    }
-    return perm.map((q) => out[q]);
-  });
-}
 
 /* ---------- engine ---------- */
 
@@ -173,21 +92,29 @@ const GROUND: Record<Kind, string> = {
  * in its section and moves with it. On a phone each section gets its own
  * picture: the scene builds once when it comes into view, then scrolls with the
  * page like an image, because a fixed canvas trails behind touch scrolling.
+ * People who turned animations off get those pictures too, finished and still.
+ *
+ * Calls `tooSlow` when the machine can't keep up even at a lower resolution.
  */
-export function startMosaic(root: HTMLElement, phone: boolean): () => void {
+export function startMosaic(
+  root: HTMLElement,
+  { phone, still, tooSlow }: { phone: boolean; still: boolean; tooSlow: () => void },
+): () => void {
+  const pictures = phone || still;
   const stages = [...document.querySelectorAll<HTMLElement>("[data-stage]")];
   const kinds = stages.map((s) => s.dataset.stage as Kind);
   const pins = stages.map((s) => s.querySelector<HTMLElement>(".pin") ?? s);
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.createElement("canvas");
   const R = new WebGLRenderer({
     canvas,
     alpha: true,
     antialias: true,
     powerPreference: "high-performance",
+    // Without a graphics card the browser would draw this on the processor.
+    failIfMajorPerformanceCaveat: true,
   });
-  if (!phone) root.append(canvas);
-  const pics = phone
+  if (!pictures) root.append(canvas);
+  const pics = pictures
     ? pins.map((pin) => {
         const c = document.createElement("canvas");
         c.className = "tiles";
@@ -278,7 +205,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
   let H = 0;
   let WW = 20; // width of the view, in scene units
   let need = true;
-  /** Phone: pictures that were cleared and need drawing again. */
+  /** Pictures that were cleared and need drawing again. */
   const stale = new Uint8Array(stages.length);
   let clock = 0;
   let busyUntil = 0;
@@ -287,7 +214,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     busyUntil = clock + 3.5; // long enough for tiles to turn over and springs to settle
   };
   const size = () => {
-    if (phone) {
+    if (pictures) {
       // The address bar changes innerHeight as it hides. This height it doesn't.
       const h = pics[0].clientHeight;
       if (W === innerWidth && H === h) return;
@@ -309,7 +236,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     cam.updateProjectionMatrix();
     WW = (HH * W) / H;
     // Text taller than the screen scrolls to its end before it sticks.
-    if (!phone) for (const p of pins) p.style.top = `${Math.min(0, H - p.offsetHeight)}px`;
+    if (!pictures) for (const p of pins) p.style.top = `${Math.min(0, H - p.offsetHeight)}px`;
     wake();
   };
 
@@ -470,17 +397,19 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
   );
   const ptr = { x: 0, y: 0, on: false };
   let letGo = Number.POSITIVE_INFINITY; // when to forget a finger that has lifted
-  /** Phone: the stage being drawn, and how far each one is built. */
+  /** Pictures: the stage being drawn, and how far each one is built. */
   let act = -1;
   const built = new Float32Array(stages.length);
   let T = 1;
-  let intro = calm.matches ? 1 : 0;
+  let intro = 0;
   let last = 0;
   let nextBlink = 3.4;
   let blinkT = -1;
   let leanX = 0;
   let leanY = 0;
   let slow = 0;
+  let gap = 0; // milliseconds since the last frame
+  let lowered = false;
 
   /** Screen position (-1 to 1) to a point on the mosaic's own plane. */
   const local = (nx: number, ny: number): [number, number] => {
@@ -493,7 +422,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
 
   /** Knocks tiles loose around a point. The springs bring them home. */
   function shock(x: number, y: number, power = 1) {
-    if (calm.matches) return;
+    if (still) return;
     for (let i = 0; i < N; i++) {
       mesh.getMatrixAt(i, M.matrix);
       v.setFromMatrixPosition(M.matrix);
@@ -564,9 +493,9 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
 
   const labels = [...document.querySelectorAll<HTMLElement>("[data-fleet-label]")];
   function placeLabels(alpha: number) {
-    if (phone) for (const el of labels) el.style.opacity = String(alpha);
+    if (pictures) for (const el of labels) el.style.opacity = String(alpha);
     const box = labels[0].offsetParent;
-    if (!box || (phone && !alpha)) return;
+    if (!box || (pictures && !alpha)) return;
     const at = box.getBoundingClientRect();
     const sh = smooth(share);
     labels.forEach((el, i) => {
@@ -584,7 +513,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
         x = mix(((v.x + 1) / 2) * W, W / 2 + (i - 2.5) * (W / 6.4), sh);
       }
       // A canvas inside the section hangs from its bottom edge.
-      if (phone || host !== root) y = ((1 - v.y) / 2) * H + at.height - H;
+      if (pictures || host !== root) y = ((1 - v.y) / 2) * H + at.height - H;
       // Under the share block on a phone, above everything else.
       const rise = phone && sh > 0.5 ? 0 : -100;
       el.style.transform = `translate(-50%, ${rise}%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -606,15 +535,19 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
 
   function frame(now: number) {
     if (!innerHeight || !innerWidth) return; // a hidden window has no size
-    const still = calm.matches;
-    const dt = clamp((now - last) / 1000, 0, 0.04);
+    gap = now - last;
+    const dt = clamp(gap / 1000, 0, 0.04);
     last = now;
+    if (still) {
+      stillFrame();
+      return;
+    }
     if (phone) {
-      phoneFrame(dt, still);
+      phoneFrame(dt);
       return;
     }
     if (W !== innerWidth || H !== innerHeight) size();
-    const to = still ? Math.round(target()) : target();
+    const to = target();
     const seen = visible();
     // Hidden, so it can't show through hairline gaps between sections.
     root.style.visibility = seen ? "" : "hidden";
@@ -622,17 +555,10 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       T = to;
       return;
     }
-    if (still) {
-      if (!need && T === to) return;
-      T = to;
-      intro = 1;
-    } else {
-      clock += dt;
-      const rate = follows(Math.floor(T)) ? 8 : 2.5; // keep up with scroll, or build in view
-      T = Math.abs(to - T) < 0.0004 ? to : mix(T, to, 1 - Math.exp(-dt * rate));
-      intro = Math.min(1, intro + dt / 2.7);
-    }
-    need = false;
+    clock += dt;
+    const rate = follows(Math.floor(T)) ? 8 : 2.5; // keep up with scroll, or build in view
+    T = Math.abs(to - T) < 0.0004 ? to : mix(T, to, 1 - Math.exp(-dt * rate));
+    intro = Math.min(1, intro + dt / 2.7);
     const t = intro < 1 ? Math.min(T, intro) : T;
     const k = Math.min(stages.length - 1, Math.floor(t));
     const f = t - k;
@@ -651,11 +577,11 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     }
     const [where, lift] = seat();
     sit(where);
-    paint(Math.max(1, k), k + 1, k === 0, f, dt, still, (lift * HH) / H);
+    paint(Math.max(1, k), k + 1, k === 0, f, dt, (lift * HH) / H);
     if (labels.length && away("fleet", t) < 1) placeLabels(clamp(1 - away("fleet", t) * 6));
   }
 
-  /* ---------- phone: one picture per section ---------- */
+  /* ---------- one picture per section ---------- */
 
   /** Pixels of a scene's own part of its picture that are on screen. */
   function inView(s: number) {
@@ -677,8 +603,8 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     shown.fill(NEW);
     for (const a of [off, vel, spin, spinVel, hurt, flip]) a.fill(0);
   }
-  function picture(dt: number, still: boolean) {
-    paint(act + 1, act + 1, true, built[act], dt, still, 0);
+  function picture(dt: number) {
+    paint(act + 1, act + 1, true, built[act], dt, 0);
     const c = pics[act];
     const g = c.getContext("2d");
     g?.clearRect(0, 0, c.width, c.height);
@@ -688,7 +614,18 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       placeLabels(built[act] === 1 && Math.abs(mosaic.share - share) < 0.01 ? 1 : 0);
   }
 
-  function phoneFrame(dt: number, still: boolean) {
+  /** Animations off: every picture is drawn finished, before it is scrolled to. */
+  function stillFrame() {
+    for (let s = 0; s < stages.length; s++) {
+      if (!laidOut(s) || (built[s] && !stale[s] && !(need && inView(s)))) continue;
+      enter(s);
+      built[s] = 1;
+      picture(0);
+    }
+    need = false;
+  }
+
+  function phoneFrame(dt: number) {
     clock += dt;
     if (clock > letGo) {
       ptr.on = false;
@@ -702,7 +639,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
       if (act >= 0 && built[act] > 0) {
         built[act] = 1;
         enter(act);
-        picture(0, still);
+        picture(0);
       }
       enter(best);
       need = true;
@@ -710,40 +647,32 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     for (let s = 0; s < stages.length; s++) {
       if (s === best || !stale[s] || built[s] < 1 || !seen[s]) continue;
       enter(s);
-      picture(0, still);
+      picture(0);
       enter(best);
     }
     if (built[act] < 1) {
       if (!laidOut(act) || (built[act] === 0 && seen[act] < H * 0.2)) return;
-      built[act] = still ? 1 : Math.min(1, built[act] + dt / 2);
+      built[act] = Math.min(1, built[act] + dt / 2);
       if (built[act] === 1) wake();
     } else {
-      const alive = !still && (kinds[act] === "eye" || kinds[act] === "hello");
-      if (!alive && !need && !stale[act] && (still || clock > busyUntil)) return;
+      const alive = kinds[act] === "eye" || kinds[act] === "hello";
+      if (!alive && !need && !stale[act] && clock > busyUntil) return;
     }
     need = false;
-    picture(dt, still);
+    picture(dt);
   }
 
   /**
    * Draws one frame: the tiles on their way from stage `from` to stage `to`, or
    * from pieces to `to` when `loose`. f is how far they have come, 0 to 1.
    */
-  function paint(
-    from: number,
-    to: number,
-    loose: boolean,
-    f: number,
-    dt: number,
-    still: boolean,
-    lift: number,
-  ) {
+  function paint(from: number, to: number, loose: boolean, f: number, dt: number, lift: number) {
     share += (mosaic.share - share) * (still ? 1 : 1 - Math.exp(-dt * 3.2));
     const nearFleet = away("fleet", T) < 0.6;
     const a = place(from);
     const b = place(to);
     const pf = smooth(f);
-    if (still || phone) {
+    if (pictures) {
       leanX = 0;
       leanY = 0;
     } else {
@@ -862,10 +791,15 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     R.render(scene, cam);
 
-    // Drop the resolution once if this machine is struggling.
-    if (slow < 50) {
-      slow = dt > 0.032 && (phone || intro === 1) ? slow + 1 : Math.max(0, slow - 0.5);
-      if (slow >= 50) {
+    // Struggling: drop the resolution once. Still under 20 frames a second: give
+    // up. Low Power Mode on an iPhone holds pages at 30, which is fine.
+    if (!still && slow < 50) {
+      const late = gap > (lowered ? 50 : 32) && (phone || intro === 1);
+      slow = late ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow >= 50 && lowered) queueMicrotask(tooSlow);
+      else if (slow >= 50) {
+        slow = 0;
+        lowered = true;
         R.setPixelRatio(1);
         R.setSize(W, H, false);
         sun.shadow.mapSize.set(1024, 1024);
@@ -881,7 +815,7 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
   const on = { signal: stop.signal, passive: true };
   /** A point on the screen, from -1 to 1 across the picture under it. */
   const aim = (e: { clientX: number; clientY: number }): [number, number] => {
-    const { top } = (phone && act >= 0 ? pics[act] : canvas).getBoundingClientRect();
+    const { top } = (pictures && act >= 0 ? pics[act] : canvas).getBoundingClientRect();
     return [(e.clientX / W) * 2 - 1, 1 - ((e.clientY - top) / H) * 2];
   };
   addEventListener(
@@ -910,9 +844,8 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     },
     on,
   );
-  if (!phone) addEventListener("scroll", wake, on);
+  if (!pictures) addEventListener("scroll", wake, on);
   addEventListener("resize", size, on);
-  calm.addEventListener("change", wake, on);
   for (const s of stages) {
     s.addEventListener(
       "click",
@@ -929,16 +862,10 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
 
   size();
   if (kinds.includes("hello") || kinds.includes("funnel")) {
-    const family = getComputedStyle(document.body).getPropertyValue("--font-kufam") || "sans-serif";
-    document.fonts
-      .load(`900 60px ${family}`, "$Helloأهلاً")
-      .catch(() => {})
-      .then(() => {
-        const draw = letters(family);
-        greets = layGreetings(draw);
-        dollar = layDollar(draw);
-        wake();
-      });
+    layLetters().then((laid) => {
+      ({ greets, dollar } = laid);
+      wake();
+    });
   }
 
   return () => {
@@ -957,6 +884,11 @@ export function startMosaic(root: HTMLElement, phone: boolean): () => void {
     R.forceContextLoss();
     canvas.remove();
     for (const c of pics) c.remove();
+    for (const p of pins) p.style.top = "";
+    for (const el of labels) {
+      el.style.transform = "";
+      el.style.opacity = "";
+    }
     root.style.background = "";
     if (fade) {
       fade.style.opacity = "";

@@ -36,7 +36,7 @@ export function PadelScene() {
     // Fades out as it leaves the court, then waits at the service line again.
     const opacity = (i: number) => (i > path.length - 6 ? (path.length - 1 - i) / 6 : 1);
     const move = (el: SVGElement | null, frame: (i: number) => string) => {
-      for (const old of el?.getAnimations() ?? []) old.cancel();
+      for (const old of el?.getAnimations?.() ?? []) old.cancel();
       el?.animate(
         path.map((_, i) => ({ transform: frame(i), opacity: opacity(i) })),
         { duration: path.length * 26 },

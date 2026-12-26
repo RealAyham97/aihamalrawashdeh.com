@@ -171,7 +171,7 @@ export function eyeCode(i: number, gx = 0, gy = 0, blink = 0): number {
   return h > 0.46 ? STONE : PAPER;
 }
 
-/** The eye drawn flat, for the laptop screen and for browsers without WebGL. */
+/** The eye drawn flat, for the laptop screen and for machines without 3D. */
 export function drawEye(canvas: HTMLCanvasElement, gx = 0, gy = 0, blink = 0) {
   const c = canvas.getContext("2d");
   if (!c) return;

@@ -89,7 +89,7 @@ export function FleetStage({
               key={f.en}
               type="button"
               data-fleet-label
-              style={{ "--brand": GLASS[f.c] } as CSSProperties}
+              style={{ "--brand": GLASS[f.c], "--count": f.count } as CSSProperties}
               aria-label={`${f[locale]}: ${f.count} ${t.vehicles}`}
               onPointerEnter={() => pick(i)}
               onPointerLeave={() => pick(-1)}

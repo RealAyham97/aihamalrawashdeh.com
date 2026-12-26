@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { drawEye } from "./tiles";
+import { startFlat } from "./flat";
 
 /**
  * The 3D mosaic behind a page. Put it before <main>; it finds the sections
- * marked data-stage and builds a scene in each. Without WebGL
- * the sections keep their own ground colours and the eye is drawn flat.
+ * marked data-stage and builds a scene in each, or a still picture on a machine
+ * that can't run it.
  */
 export function Mosaic() {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,39 +13,46 @@ export function Mosaic() {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
+    const html = document.documentElement;
+    const phone = matchMedia("(max-width: 820px)");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
     let stop: (() => void) | undefined;
+    let restart = () => {};
     let gone = false;
     const flat = () => {
-      root.dataset.flat = "";
-      const canvas = document.querySelector<HTMLCanvasElement>("[data-eye-flat]");
-      if (!canvas) return;
-      canvas.hidden = false;
-      drawEye(canvas);
+      if (gone) return;
+      restart = () => {};
+      stop?.();
+      delete root.dataset.on;
+      html.removeAttribute("data-3d"); // the next pages don't try again
+      stop = startFlat();
     };
-    const phone = matchMedia("(max-width: 820px)");
-    // The marketing page shows this page on a small screen of its own. A phone
-    // shouldn't run two of these at once, so it gets the flat eye there.
-    if (window.self !== window.top && phone.matches) {
-      flat();
-      return;
-    }
-    // three.js is large, so it loads after the page is readable.
-    let restart = () => {};
-    import("./engine")
-      .then(({ startMosaic }) => {
-        if (gone) return;
-        restart = () => {
-          stop?.();
-          stop = startMosaic(root, phone.matches);
-        };
-        restart();
-        phone.addEventListener("change", restart);
-        root.dataset.on = "";
-      })
-      .catch(flat);
+    if (html.hasAttribute("data-3d"))
+      // three.js is large, so it loads after the page is readable.
+      import("./engine")
+        .then(({ startMosaic }) => {
+          if (gone) return;
+          restart = () => {
+            stop?.();
+            stop = undefined;
+            stop = startMosaic(root, {
+              phone: phone.matches,
+              still: calm.matches,
+              tooSlow: flat,
+            });
+          };
+          restart();
+          root.dataset.on = "";
+        })
+        .catch(flat);
+    else flat();
+    const change = () => restart();
+    phone.addEventListener("change", change);
+    calm.addEventListener("change", change);
     return () => {
       gone = true;
-      phone.removeEventListener("change", restart);
+      phone.removeEventListener("change", change);
+      calm.removeEventListener("change", change);
       stop?.();
       delete root.dataset.on;
     };

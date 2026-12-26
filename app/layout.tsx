@@ -1,5 +1,6 @@
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
+import { CHECK_3D } from "@/components/mosaic/check-3d";
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
 import { SITE_URL } from "@/lib/seo";
@@ -130,9 +131,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      suppressHydrationWarning // the script below marks it before React starts
       className={`${display.variable} ${sans.variable} ${mono.variable} ${tile.variable} ${arabic.variable}`}
     >
       <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input */}
+        <script dangerouslySetInnerHTML={{ __html: CHECK_3D }} />
         <JsonLd data={personJsonLd} />
       </head>
       <body>

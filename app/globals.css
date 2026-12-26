@@ -48,11 +48,32 @@
   --night: #210a12;
 }
 
+/* The height of the screen, not counting a phone's address bar where that is known. */
+:root {
+  --screen: 100vh;
+}
+@supports (height: 100svh) {
+  :root {
+    --screen: 100svh;
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --text-muted: #46272d;
     --border: #2a1016;
   }
+}
+
+/* Tailwind sets these too, but in a layer, which browsers from before 2022 skip.
+   Without them their pages come out wider than the screen. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
 }
 
 /* Layered, so border-* utilities can override it. */

@@ -1,30 +1,48 @@
-export type Post = {
+import { arabicSeo } from "@/content/articles/arabic-seo-guide";
+import { freelancerOrAgency } from "@/content/articles/freelancer-or-agency-website";
+import { powerBiOrExcel } from "@/content/articles/power-bi-or-excel";
+import { websiteCost } from "@/content/articles/website-cost-jordan";
+import { whatToAutomate } from "@/content/articles/what-to-automate-first";
+import type { Locale } from "@/content/experience";
+
+export type ArticleText = {
   title: string;
   /** Shorter title for search results, without the site-name suffix. */
-  metaTitle?: string;
+  metaTitle: string;
   description: string;
-  slug: string;
-  date: string;
   tags: string[];
-  /** Slug of the service this post supports; that page links back here. */
-  service?: string;
+  /** The Markdown that components/markdown-body.tsx understands. */
   body: string;
 };
 
+export type Post = {
+  slug: string;
+  date: string;
+  /** Slug of the service this post supports; that page links back here. */
+  service: string;
+  en: ArticleText;
+  /** Missing when the post has no Arabic version. */
+  ar?: ArticleText;
+};
+
 export const posts: Post[] = [
+  websiteCost,
+  freelancerOrAgency,
+  powerBiOrExcel,
+  arabicSeo,
+  whatToAutomate,
   {
-    title:
-      "MENA Digital Marketing Trends 2026: Why Tech Investment Is Outpacing Marketing Maturity",
-    metaTitle: "MENA Digital Marketing Trends 2026",
-    description:
-      "MENA digital marketing trends for 2026: Saudi ad spend is growing 23.5% a year, but data sovereignty, AI, and marketing maturity are still catching up.",
     slug: "mena-digital-marketing-trends-2026",
     date: "2026-06-24",
-    tags: ["digital marketing", "MENA", "AI", "data sovereignty", "marketing strategy"],
     service: "digital-marketing",
-    body: `# MENA's Digital Paradox: Digital Marketing Trends Can't Keep Up With Tech Investment
-
-I split my time between two worlds that rarely get talked about together. As an analyst, I spend my days in [dashboards](/services/dashboards), data pipelines, and performance numbers. As a digital marketer, I spend them in campaigns, creative briefs, and client reporting calls. Most weeks, those two worlds feel separate. But the more time I spend reading what's happening across MENA's digital marketing and tech scene, the more I'm convinced they're actually the same story, and that most coverage misses it by treating them as two beats instead of one.
+    en: {
+      title:
+        "MENA Digital Marketing Trends 2026: Why Tech Investment Is Outpacing Marketing Maturity",
+      metaTitle: "MENA Digital Marketing Trends 2026",
+      description:
+        "MENA digital marketing trends for 2026: Saudi ad spend is growing 23.5% a year, but data sovereignty, AI, and marketing maturity are still catching up.",
+      tags: ["digital marketing", "MENA", "AI", "data sovereignty", "marketing strategy"],
+      body: `I split my time between two worlds that rarely get talked about together. As an analyst, I spend my days in [dashboards](/services/dashboards), data pipelines, and performance numbers. As a digital marketer, I spend them in campaigns, creative briefs, and client reporting calls. Most weeks, those two worlds feel separate. But the more time I spend reading what's happening across MENA's digital marketing and tech scene, the more I'm convinced they're actually the same story, and that most coverage misses it by treating them as two beats instead of one.
 
 Here's the pattern: the region is investing faster than it's learning to use what it builds. Tech valuations are climbing, ad budgets are swelling, and AI has moved from buzzword to boardroom priority. But underneath the headlines, both the IT side and the marketing side are wrestling with the same problem, capability hasn't caught up with capital.
 
@@ -81,5 +99,15 @@ Largely yes. The region has produced 40+ billion-dollar tech companies and rapid
 - [Interpol: 201 arrests in first-of-its-kind cybercrime operation in MENA region](https://www.interpol.int/en/News-and-Events/News/2026/201-arrests-in-first-of-its-kind-cybercrime-operation-in-MENA-region)
 - [Multiples.vc: Largest Tech Companies in MENA, June 2026](https://multiples.vc/insights/mena-middle-east-tech-unicorns)
 - [UAE Digital Marketing Trends 2026](https://titandigitaluae.com/digital-marketing-insights/2026-uae-digital-marketing-landscape-trends-every-brand-must-know/)`,
+    },
   },
 ];
+
+/** Posts written in this language, newest first. */
+export const postsIn = (locale: Locale) =>
+  posts
+    .flatMap((post) => {
+      const text = post[locale];
+      return text ? [{ post, text }] : [];
+    })
+    .sort((a, b) => b.post.date.localeCompare(a.post.date));

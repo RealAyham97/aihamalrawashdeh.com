@@ -24,7 +24,7 @@ The eye is made of 2,471 tiles, one for each vehicle on a fleet map I worked on 
 - **One mesh, many pictures.** All 2,471 tiles are a single three.js `InstancedMesh`. Each scene is a list of positions, and scrolling blends one into the next. See [`engine.ts`](components/mosaic/engine.ts).
 - **It works without the 3D.** Older browsers and computers without a graphics card get flat pictures and never run the 3D engine. If frames stay slow, it lowers the resolution, then switches to the flat version.
 - **It respects reduced motion.** With animations turned off, every scene is drawn finished and still.
-- **English and Arabic.** The service and FAQ pages have Arabic versions with right-to-left layouts.
+- **English and Arabic.** The home, service, case study, blog, FAQ and contact pages have Arabic versions with right-to-left layouts.
 - **Pages are static.** The contact form is the only server code. It checks every field, escapes HTML and catches simple bots before sending.
 
 ## Built with

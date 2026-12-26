@@ -8,6 +8,14 @@ export const contactReasons = {
 
 export type ContactReason = keyof typeof contactReasons;
 
+/** The same choices as an Arabic visitor reads them. The email always uses the English ones. */
+export const contactReasonsAr: Record<ContactReason, string> = {
+  freelance: "مشروع مستقل",
+  "full-time": "وظيفة بدوام كامل",
+  resume: "طلب السيرة الذاتية",
+  other: "موضوع آخر",
+};
+
 /**
  * The résumé is sent by hand, never linked, so every reader is known. Link to
  * `href` with a plain <a>: the contact page reads it only when it loads.

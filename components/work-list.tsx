@@ -1,5 +1,7 @@
+import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 import Image from "next/image";
+import Link from "next/link";
 
 const shipped = projects.filter((p) => p.status === "shipped");
 
@@ -40,6 +42,11 @@ export function WorkList() {
                         </div>
                       ))}
                     </dl>
+                  )}
+                  {caseStudies.some((c) => c.slug === p.slug) && (
+                    <Link href={`/work/${p.slug}`} className="link me-6">
+                      Read the {p.title} case study
+                    </Link>
                   )}
                   {p.links?.live && (
                     <a

@@ -1,26 +1,25 @@
 import { JsonLd } from "@/components/json-ld";
 import { LanguageLink } from "@/components/language-link";
 import { Mosaic } from "@/components/mosaic/mosaic";
+import { AutomationScene } from "@/components/scenes/automation-scene";
 import { FleetStage } from "@/components/scenes/fleet-stage";
 import { FunnelStage } from "@/components/scenes/funnel-stage";
 import { QueryScene } from "@/components/scenes/query-scene";
 import { WebsiteScene } from "@/components/scenes/website-scene";
+import { caseStudies } from "@/content/case-studies";
 import type { Locale } from "@/content/experience";
 import { posts } from "@/content/posts";
-import { profile } from "@/content/profile";
 import { type Service, services } from "@/content/services";
-import { SITE_URL } from "@/lib/seo";
+import { absoluteUrl, breadcrumbs, localePath, personRef } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const FAQ_LINK: Record<Locale, { href: string; label: string }> = {
-  en: { href: "/faq", label: "More common questions" },
-  ar: { href: "/ar/faq", label: "المزيد من الأسئلة الشائعة" },
+const FAQ_LINK: Record<Locale, string> = {
+  en: "More common questions",
+  ar: "المزيد من الأسئلة الشائعة",
 };
 
-const RELATED_TITLE: Record<Locale, string> = { en: "Related", ar: "خدمات أخرى" };
-
-const HOME_CRUMB: Record<Locale, string> = { en: "Home", ar: "الرئيسية" };
+const RELATED_TITLE: Record<Locale, string> = { en: "Related", ar: "اقرأ أيضاً" };
 
 /** Each service opens with the demo that shows it working. */
 function Opening({
@@ -39,6 +38,8 @@ function Opening({
           <WebsiteScene locale={locale}>{children}</WebsiteScene>
         </section>
       );
+    case "automation":
+      return <AutomationScene locale={locale}>{children}</AutomationScene>;
     default:
       return (
         <section className="band is-night">
@@ -48,28 +49,28 @@ function Opening({
   }
 }
 
-function pathsFor(service: Service): Record<Locale, string> {
-  return { en: `/services/${service.slug}`, ar: `/ar/services/${service.slug}` };
-}
-
 /**
- * Shared body for the English and Arabic service landing pages. The Arabic
- * variant is wrapped in dir="rtl"/lang="ar" by its route.
+ * Shared body for the English and Arabic service landing pages. The page's
+ * language and direction come from the root layout.
  */
 export function ServicePage({ service, locale }: { service: Service; locale: Locale }) {
   const content = service[locale];
-  const paths = pathsFor(service);
+  const path = `/services/${service.slug}`;
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
 
   const related = [
+    ...caseStudies
+      .filter((c) => c.service === service.slug)
+      .map((c) => ({ href: `/work/${c.slug}`, label: c[locale].title })),
+    ...posts.flatMap((p) => {
+      const text = p[locale]; // the first post has no Arabic version
+      return text && p.service === service.slug
+        ? [{ href: `/blog/${p.slug}`, label: text.title }]
+        : [];
+    }),
     ...services
       .filter((s) => s.slug !== service.slug)
-      .map((s) => ({ href: pathsFor(s)[locale], label: s.label[locale] })),
-    // Posts are English only.
-    ...(locale === "en" ? posts.filter((p) => p.service === service.slug) : []).map((p) => ({
-      href: `/blog/${p.slug}`,
-      label: p.metaTitle ?? p.title,
-    })),
+      .map((s) => ({ href: `/services/${s.slug}`, label: s.label[locale] })),
   ];
 
   const serviceJsonLd = {
@@ -78,15 +79,10 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
     name: content.h1,
     serviceType: content.serviceType,
     description: content.metaDescription,
-    url: `${SITE_URL}${paths[locale]}`,
+    url: absoluteUrl(localePath(locale, path)),
     inLanguage: locale,
     areaServed: ["Jordan", "Saudi Arabia", "United Arab Emirates", "MENA", "Worldwide"],
-    provider: {
-      "@type": "Person",
-      name: profile.name,
-      jobTitle: profile.role,
-      url: SITE_URL,
-    },
+    provider: personRef,
   };
 
   const faqJsonLd = {
@@ -99,19 +95,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
     })),
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: HOME_CRUMB[locale], item: SITE_URL },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: content.h1,
-        item: `${SITE_URL}${paths[locale]}`,
-      },
-    ],
-  };
+  const breadcrumbJsonLd = breadcrumbs(locale, [content.h1, localePath(locale, path)]);
 
   return (
     <>
@@ -123,7 +107,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
         <Opening slug={service.slug} locale={locale}>
           <div>
             <h1 className="t-display-m">{content.h1}</h1>
-            <LanguageLink href={paths[otherLocale]} to={otherLocale} />
+            <LanguageLink href={localePath(otherLocale, path)} to={otherLocale} />
           </div>
         </Opening>
 
@@ -133,7 +117,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
               {content.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <Link href="/contact" className="btn mt-3">
+              <Link href={localePath(locale, "/contact")} className="btn mt-3">
                 {content.cta}
               </Link>
             </div>
@@ -177,8 +161,8 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                 </div>
               ))}
             </dl>
-            <Link href={FAQ_LINK[locale].href} className="link mt-8">
-              {FAQ_LINK[locale].label}
+            <Link href={localePath(locale, "/faq")} className="link mt-8">
+              {FAQ_LINK[locale]}
             </Link>
           </div>
         </section>
@@ -191,7 +175,10 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
             <ul className="border-b-2 border-text">
               {related.map((link) => (
                 <li key={link.href} className="border-t-2 border-text">
-                  <Link href={link.href} className="row-hover t-display-s block py-5">
+                  <Link
+                    href={localePath(locale, link.href)}
+                    className="row-hover t-display-s block py-5"
+                  >
                     {link.label}
                   </Link>
                 </li>

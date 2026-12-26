@@ -1,5 +1,5 @@
+import Home from "@/app/(en)/page";
 import { GET } from "@/app/llms.txt/route";
-import Home from "@/app/page";
 import sitemap from "@/app/sitemap";
 import { projects } from "@/content/projects";
 import { render, screen } from "@testing-library/react";

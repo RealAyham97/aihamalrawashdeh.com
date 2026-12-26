@@ -119,10 +119,13 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
     >
       <div className="u-gutter w-full overflow-hidden pt-24 pb-20 zoomable:sticky zoomable:top-0 zoomable:h-screen">
         <h1
-          className="t-display-l mx-auto max-w-4xl text-center"
+          className="mx-auto max-w-4xl text-center"
           style={{ opacity: zoom ? interp(progress, TITLE_OPACITY) : 1 }}
         >
-          Digital marketing that closes the loop.
+          <span className="t-display-l block">Digital marketing that closes the loop.</span>{" "}
+          <span className="mt-3 block text-lg font-medium leading-snug">
+            Arabic and English campaigns for Jordan, Saudi Arabia and the Gulf
+          </span>
         </h1>
 
         {/* Text alternative for the decorative SERP animation below */}

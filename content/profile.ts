@@ -9,6 +9,14 @@ export const profile = {
   pitch: "I spot what's broken, then I build what fixes it.",
   availability:
     "Open to freelance projects and full-time roles in full-stack, BI, AI, and marketing tech. In Amman, remote, or with relocation.",
+  ar: {
+    name: "أيهم الرواشدة",
+    role: "مطور ويب ومسوّق رقمي",
+    location: "عمّان، الأردن",
+    pitch: "أكتشف الخلل، ثم أبني ما يصلحه.",
+    availability:
+      "متاح للمشاريع المستقلة والوظائف بدوام كامل في تطوير الويب وذكاء الأعمال والذكاء الاصطناعي وتقنيات التسويق. في عمّان أو عن بُعد أو مع الانتقال.",
+  },
   socials: {
     linkedin: "https://www.linkedin.com/in/aiham-alrawashdeh",
   },

@@ -1,35 +1,49 @@
-# Aiham AlRawashdeh — Portfolio
+# aihamalrawashdeh.com
 
-Next.js portfolio. Every page is static; the only server code is the contact form action, which sends mail through Resend.
+My portfolio: websites, dashboards, automations and digital marketing.
 
-## Stack
+**[Visit the site](https://www.aihamalrawashdeh.com)** · [LinkedIn](https://www.linkedin.com/in/aiham-alrawashdeh) · [Request my résumé](https://www.aihamalrawashdeh.com/contact?resume#message)
 
-Next.js 15 · React 19 · TypeScript · Tailwind v4 · Motion · three.js · Resend · Biome · Vitest.
+[![Home page: an eye made of coloured mosaic tiles, over the line "I spot what's broken, then I build what fixes it."](docs/home.jpg)](https://www.aihamalrawashdeh.com)
 
-## Develop
+The eye is made of 2,471 tiles, one for each vehicle on a fleet map I worked on at Gargash Group in Dubai. Scroll, and the same tiles come apart and rebuild as a chart of that fleet.
+
+| Mid-scroll | The fleet, by brand | In Arabic |
+| --- | --- | --- |
+| ![Tiles flying apart between two scenes](docs/scroll.jpg) | ![The tiles stacked as a 3D bar chart](docs/fleet.jpg) | ![The same chart on the Arabic page, laid out right to left](docs/arabic.jpg) |
+
+## Things to try
+
+- **Ask my résumé a question:** each answer shows its SQL and a chart of my jobs.
+- **Type a business name:** a sketch of its website appears, in English or Arabic.
+- **Follow every dollar down:** move an ad budget and see visitors, enquiries and cost per customer change.
+- **Break the eye:** the button on the home page.
+
+## How it works
+
+- **One mesh, many pictures.** All 2,471 tiles are a single three.js `InstancedMesh`. Each scene is a list of positions, and scrolling blends one into the next. See [`engine.ts`](components/mosaic/engine.ts).
+- **It works without the 3D.** Older browsers and computers without a graphics card get flat pictures and never run the 3D engine. If frames stay slow, it lowers the resolution, then switches to the flat version.
+- **It respects reduced motion.** With animations turned off, every scene is drawn finished and still.
+- **English and Arabic.** The service and FAQ pages have Arabic versions with right-to-left layouts.
+- **Pages are static.** The contact form is the only server code. It checks every field, escapes HTML and catches simple bots before sending.
+
+## Built with
+
+Next.js 15, React 19, TypeScript, Tailwind CSS 4, three.js, Motion, Resend, Vitest and Biome. Hosted on Vercel. I work AI-first, with Claude Code.
+
+## Run it
 
 ```bash
 pnpm install
-cp .env.example .env.local # fill in to send real contact mail
-pnpm dev
+pnpm dev        # http://localhost:3000
 ```
 
-## Test
+The contact form needs two settings to send mail. Copy `.env.example` to `.env.local` and fill them in.
 
 ```bash
-pnpm test
+pnpm test       # contact form, fallbacks, scenes, SEO
+pnpm lint
+pnpm build
 ```
 
-## Build
-
-```bash
-pnpm build && pnpm start
-```
-
-## Deploy
-
-Push to GitHub. Connect the repo on https://vercel.com → import → add the keys from `.env.example`. Set custom domain in Vercel project settings.
-
-## Content
-
-All content lives in `/content/*.ts` as typed modules. Update profile, projects, KPIs there; no other code changes needed.
+Text and project details live in [`content/`](content), separate from the components.

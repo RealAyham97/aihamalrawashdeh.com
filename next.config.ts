@@ -3,6 +3,8 @@ import { resumeRequest } from "./content/contact";
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // Two root layouts leave no shared one for a 404, so app/global-not-found.tsx brings its own.
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"] },
   headers: async () => [
     {

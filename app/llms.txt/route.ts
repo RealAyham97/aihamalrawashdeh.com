@@ -1,5 +1,6 @@
 import { about } from "@/content/about";
-import { posts } from "@/content/posts";
+import { caseStudies } from "@/content/case-studies";
+import { postsIn } from "@/content/posts";
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
 import { SITE_URL } from "@/lib/seo";
@@ -18,25 +19,32 @@ export function GET() {
     ...about.paragraphs,
     "## Services",
     services.map((s) => link(s.label.en, `/services/${s.slug}`, s.en.metaDescription)).join("\n"),
-    "## Services in Arabic",
-    services.map((s) => link(s.label.ar, `/ar/services/${s.slug}`)).join("\n"),
+    "## Case studies",
+    caseStudies.map((c) => link(c.en.title, `/work/${c.slug}`, c.en.description)).join("\n"),
     "## Pages",
     [
       link("Home", "", "Who I am, my experience, and how to work with me"),
-      link(
-        "IT services",
-        "/it",
-        "Web development, Power BI dashboards, data analysis, and selected work",
-      ),
-      link("Digital marketing", "/marketing", "Paid ads, social media, SEO, and analytics"),
+      link("IT services", "/it", "Websites, Power BI dashboards, automation, and selected work"),
+      link("Digital marketing", "/marketing", "Arabic and English campaigns, SEO, and analytics"),
       link("FAQ", "/faq", "How projects work, availability, and languages"),
-      link("FAQ in Arabic", "/ar/faq"),
       link("Contact", "/contact", "Send a message about a freelance project or a full-time role"),
     ].join("\n"),
     "## Blog",
     [
       link("Blog", "/blog"),
-      ...posts.map((p) => link(p.title, `/blog/${p.slug}`, p.description)),
+      ...postsIn("en").map(({ post, text }) =>
+        link(text.title, `/blog/${post.slug}`, text.description),
+      ),
+    ].join("\n"),
+    "## In Arabic",
+    [
+      link("الرئيسية", "/ar"),
+      ...services.map((s) => link(s.label.ar, `/ar/services/${s.slug}`)),
+      ...caseStudies.map((c) => link(c.ar.title, `/ar/work/${c.slug}`)),
+      link("المدونة", "/ar/blog"),
+      ...postsIn("ar").map(({ post, text }) => link(text.title, `/ar/blog/${post.slug}`)),
+      link("الأسئلة الشائعة", "/ar/faq"),
+      link("تواصل معي", "/ar/contact"),
     ].join("\n"),
   ].join("\n\n");
 

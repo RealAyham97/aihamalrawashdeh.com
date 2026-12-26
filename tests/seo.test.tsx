@@ -1,16 +1,25 @@
-import { metadata as arFaq } from "@/app/ar/faq/page";
-import { metadata as blog } from "@/app/blog/page";
-import { metadata as contact } from "@/app/contact/page";
-import { metadata as faq } from "@/app/faq/page";
-import { metadata as it_ } from "@/app/it/page";
-import { metadata as root } from "@/app/layout";
-import { metadata as marketing } from "@/app/marketing/page";
+import { metadata as arBlog } from "@/app/(ar)/ar/blog/page";
+import { metadata as arContact } from "@/app/(ar)/ar/contact/page";
+import { metadata as arFaq } from "@/app/(ar)/ar/faq/page";
+import { metadata as arHome } from "@/app/(ar)/ar/page";
+import { metadata as blog } from "@/app/(en)/blog/page";
+import { metadata as contact } from "@/app/(en)/contact/page";
+import { metadata as faq } from "@/app/(en)/faq/page";
+import { metadata as it_ } from "@/app/(en)/it/page";
+import { metadata as root } from "@/app/(en)/layout";
+import { metadata as marketing } from "@/app/(en)/marketing/page";
+import { metadata as home } from "@/app/(en)/page";
 import sitemap from "@/app/sitemap";
+import { postMeta } from "@/components/blog-post";
+import { caseStudyMeta } from "@/components/case-study";
 import { MarkdownBody } from "@/components/markdown-body";
+import { caseStudies } from "@/content/case-studies";
 import { posts } from "@/content/posts";
-import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { getService, services } from "@/content/services";
+import { pageMeta, siteName } from "@/lib/seo";
 import { render, screen } from "@testing-library/react";
+import type { Metadata } from "next";
 import { describe, expect, it, vi } from "vitest";
 
 // Next only provides this module during its own build.
@@ -25,28 +34,56 @@ vi.mock("next/font/google", () => {
   };
 });
 
-const pages: [string, string, string][] = [
-  ...[it_, marketing, blog, contact, faq, arFaq].map(
-    (m) =>
-      [String(m.alternates?.canonical), String(m.title), String(m.description)] as [
-        string,
-        string,
-        string,
-      ],
-  ),
-  ...services.flatMap((s) =>
-    (["en", "ar"] as const).map(
-      (l) => [`${l}/${s.slug}`, s[l].metaTitle, s[l].metaDescription] as [string, string, string],
+const LOCALES = ["en", "ar"] as const;
+const all: Metadata[] = [
+  ...[it_, marketing, blog, contact, faq, arHome, arBlog, arContact, arFaq],
+  ...LOCALES.flatMap((l) => [
+    ...services.map((s) =>
+      pageMeta({
+        title: s[l].metaTitle,
+        description: s[l].metaDescription,
+        path: `/services/${s.slug}`,
+        locale: l,
+        translated: true,
+      }),
     ),
-  ),
-  ...posts.map((p) => [p.slug, p.metaTitle ?? p.title, p.description] as [string, string, string]),
+    ...caseStudies.map((c) => caseStudyMeta(c.slug, l)),
+    ...posts.filter((p) => p[l]).map((p) => postMeta(p.slug, l)),
+  ]),
 ];
+const pages = all.map((m) => [String(m.alternates?.canonical), m] as const);
+const sitemapPaths = sitemap().map((entry) => new URL(entry.url).pathname);
 
 describe("search result text", () => {
-  // Google cuts longer ones off. The root layout adds the name to every title.
-  it.each(pages)("%s fits", (_page, title, description) => {
-    expect(`${title} · ${profile.name}`.length).toBeLessThanOrEqual(60);
-    expect(description.length).toBeLessThanOrEqual(160);
+  // Google cuts longer ones off. The root layouts add the name to every title.
+  it.each(pages)("%s fits", (path, m) => {
+    const name = siteName(path.startsWith("/ar") ? "ar" : "en");
+    expect(`${m.title} · ${name}`.length).toBeLessThanOrEqual(60);
+    expect(String(m.description).length).toBeLessThanOrEqual(160);
+  });
+
+  it("is different on every page", () => {
+    expect(new Set(all.map((m) => m.title)).size).toBe(all.length);
+    expect(new Set(all.map((m) => m.description)).size).toBe(all.length);
+  });
+});
+
+describe("languages", () => {
+  // Google ignores a translation link that the other page doesn't return.
+  it("links every translated page to a page that links back", () => {
+    const links = new Map(
+      [["/", home] as const, ...pages].map(([path, m]) => [path, m.alternates?.languages]),
+    );
+    for (const [path, languages] of links) {
+      if (!languages) continue;
+      expect(Object.values(languages)).toContain(path);
+      for (const other of Object.values(languages))
+        expect(links.get(`${other}`)).toEqual(languages);
+    }
+  });
+
+  it("puts every page in the sitemap once, and nothing else", () => {
+    expect([...sitemapPaths].sort()).toEqual(["/", ...pages.map(([path]) => path)].sort());
   });
 });
 
@@ -62,14 +99,20 @@ describe("blog links", () => {
     expect(screen.getByRole("link", { name: "theirs" })).toHaveAttribute("target", "_blank");
   });
 
-  it("only points at pages that exist", () => {
-    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
-    for (const post of posts) {
-      for (const [, path] of post.body.matchAll(/\]\((\/[^)]*)\)/g)) {
-        expect(paths).toContain(path);
+  it("only points at pages that exist, in the reader's language", () => {
+    for (const l of LOCALES) {
+      for (const { service, [l]: text } of [...posts, ...caseStudies]) {
+        expect(getService(service)).toBeDefined();
+        for (const [, path] of text?.body.matchAll(/\]\((\/[^)]*)\)/g) ?? []) {
+          expect(sitemapPaths).toContain(path);
+          expect(path.startsWith("/ar/")).toBe(l === "ar");
+        }
       }
-      if (post.service) expect(getService(post.service)).toBeDefined();
     }
+  });
+
+  it("has a project behind every case study", () => {
+    for (const c of caseStudies) expect(projects.map((p) => p.slug)).toContain(c.slug);
   });
 });
 

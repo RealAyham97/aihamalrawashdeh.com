@@ -204,7 +204,7 @@ export function QueryScene({
         <div className="q-rows">
           {q.rows.map((r, i) => (
             <div key={r.title} className={i === row ? "is-on" : undefined}>
-              <h3 className="t-display-s">{r.title}</h3>
+              <h2 className="t-display-s">{r.title}</h2>
               <p>{r.text}</p>
               {r.bullets && (
                 <ul>

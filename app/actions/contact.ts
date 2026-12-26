@@ -5,9 +5,21 @@ import { Resend } from "resend";
 
 export type ContactResult = { status: "success" } | { status: "error"; message: string };
 
-const UNAVAILABLE: ContactResult = {
-  status: "error",
-  message: "Your message couldn't be sent. Try again later, or reach me on LinkedIn.",
+const ERRORS = {
+  en: {
+    unavailable: "Your message couldn't be sent. Try again later, or reach me on LinkedIn.",
+    missing: "Add your name, email, and message, then send again.",
+    reason: "Choose what your message is about, then send again.",
+    long: "That's too long. Shorten your message, then send again.",
+    email: "Enter an email address like name@example.com.",
+  },
+  ar: {
+    unavailable: "تعذّر إرسال رسالتك. حاول لاحقاً أو تواصل معي عبر لينكدإن.",
+    missing: "أضف اسمك وبريدك الإلكتروني ورسالتك، ثم أرسل مرة أخرى.",
+    reason: "اختر موضوع رسالتك، ثم أرسل مرة أخرى.",
+    long: "النص طويل جداً. اختصر رسالتك، ثم أرسل مرة أخرى.",
+    email: "أدخل بريداً إلكترونياً مثل name@example.com.",
+  },
 };
 
 function escapeHtml(s: string): string {
@@ -35,24 +47,30 @@ export async function sendContactEmail(formData: FormData): Promise<ContactResul
   const message = text(formData, "message");
   const reasonKey = text(formData, "reason");
 
+  const locale = text(formData, "locale") === "ar" ? "ar" : "en";
+  const fail = (error: keyof typeof ERRORS.en): ContactResult => ({
+    status: "error",
+    message: ERRORS[locale][error],
+  });
+
   if (!name || !email || !message) {
-    return { status: "error", message: "Add your name, email, and message, then send again." };
+    return fail("missing");
   }
 
   // hasOwn, not `in`: "toString" and friends must not pass as a reason.
   if (!Object.hasOwn(contactReasons, reasonKey)) {
-    return { status: "error", message: "Choose what your message is about, then send again." };
+    return fail("reason");
   }
   const reason = contactReasons[reasonKey as keyof typeof contactReasons];
 
   // Checked before the pattern below, which is slow on very long input.
   if (name.length > 100 || email.length > 254 || message.length > 5000) {
-    return { status: "error", message: "That's too long. Shorten your message, then send again." };
+    return fail("long");
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return { status: "error", message: "Enter an email address like name@example.com." };
+    return fail("email");
   }
 
   // Recipient and API key live in env vars so nothing sensitive is committed.
@@ -63,7 +81,7 @@ export async function sendContactEmail(formData: FormData): Promise<ContactResul
   const to = process.env.CONTACT_EMAIL;
   if (!apiKey || !to) {
     console.error("[contact] RESEND_API_KEY or CONTACT_EMAIL is not set");
-    return UNAVAILABLE;
+    return fail("unavailable");
   }
 
   try {
@@ -85,12 +103,12 @@ export async function sendContactEmail(formData: FormData): Promise<ContactResul
 
     if (error) {
       console.error("[contact] Resend error:", error);
-      return UNAVAILABLE;
+      return fail("unavailable");
     }
 
     return { status: "success" };
   } catch (err) {
     console.error("[contact] Resend error:", err instanceof Error ? err.message : String(err));
-    return UNAVAILABLE;
+    return fail("unavailable");
   }
 }

@@ -18,7 +18,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "palantir-gargash",
+    slug: "gargash-power-bi-dashboard",
     title: "Palantir (Next-Gen) Dashboard",
     client: "Gargash Group",
     status: "shipped",
@@ -34,11 +34,11 @@ export const projects: Project[] = [
       { label: "Vehicles tracked", value: "3,500+" },
       { label: "Properties tracked", value: "250+" },
     ],
-    image: "/Main page.png",
+    image: "/gargash-fleet-map.png",
     imageAlt: "Fleet map with vehicles coloured by brand",
   },
   {
-    slug: "madeed",
+    slug: "madeed-acquisition-dashboard",
     title: "Madeed",
     status: "shipped",
     summary:
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "Supabase", "TypeScript", "Figma"],
   },
   {
-    slug: "ecompanio",
+    slug: "ecompanio-ai-saas",
     title: "Ecompanio.com",
     status: "shipped",
     summary:
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description:
       "Co-founded Ecompanio and built and launched it from product idea through to a live product: an AI-powered SaaS that optimised CVs to get past applicant tracking systems (ATS). March to June 2026.",
     stack: ["AI", "Prompt Engineering", "Python", "Figma"],
-    image: "/Ecompanio.png",
+    image: "/ecompanio-home-page.png",
     imageAlt: "Ecompanio home page",
     links: { live: "https://ecompanio.com" },
   },

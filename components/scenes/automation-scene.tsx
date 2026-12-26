@@ -1,10 +1,26 @@
 "use client";
 import { clamp, mix, smooth } from "@/components/mosaic/tiles";
-import { useEffect, useRef } from "react";
+import type { Locale } from "@/content/experience";
+import { type ReactNode, useEffect, useRef } from "react";
 
 type Point = [number, number];
 
-const STEPS = ["Request", "Manager", "Finance", "HR", "Fleet desk", "Keys"];
+const TEXT = {
+  en: {
+    intro:
+      "At Gargash I automated a four-stage approval for employee car rentals. This is what that does to a request. Step names here are examples.",
+    steps: ["Request", "Manager", "Finance", "HR", "Fleet desk", "Keys"],
+    ends: ["By hand", "Automated"],
+    slider: "From by hand to automated",
+  },
+  ar: {
+    intro:
+      "في مجموعة قرقاش أتمتُّ موافقة من أربع مراحل لاستئجار سيارات الموظفين. هذا ما تفعله الأتمتة بالطلب. أسماء الخطوات هنا أمثلة.",
+    steps: ["الطلب", "المدير", "المالية", "الموارد البشرية", "قسم الأسطول", "المفاتيح"],
+    ends: ["يدوي", "مؤتمت"],
+    slider: "من العمل اليدوي إلى المؤتمت",
+  },
+};
 /** Where each step sits when the work is done by hand, as a share of the box. */
 const MESS: Point[] = [
   [0.05, 0.3],
@@ -35,7 +51,13 @@ function spline(points: Point[], u: number): Point {
   return [axis(0), axis(1)];
 }
 
-export function AutomationScene() {
+/** A request's path, from tangled to straight. `children` is the heading. */
+export function AutomationScene({
+  children,
+  more,
+  locale = "en",
+}: { children: ReactNode; more?: ReactNode; locale?: Locale }) {
+  const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLInputElement>(null);
 
@@ -47,6 +69,7 @@ export function AutomationScene() {
     const paths = box.querySelectorAll("path");
     const tokens = [...box.querySelectorAll("rect")];
     const nodes = [...box.querySelectorAll<HTMLElement>("[data-step]")];
+    const rtl = getComputedStyle(box).direction === "rtl";
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let [value, goal, travel, last, raf, W, H] = [0, 0, 0, 0, 0, 0, 0];
     let touched = false;
@@ -55,11 +78,11 @@ export function AutomationScene() {
     const draw = () => {
       const e = smooth(value);
       const tall = W < 640;
-      const at = STEPS.map((_, i): Point => {
-        const [mx, my] = MESS[i];
+      const at = MESS.map(([mx, my], i): Point => {
         const line: Point = tall ? [0.5, 0.05 + i * 0.18] : [0.06 + i * 0.176, 0.5];
         const x = mix(tall ? my : mx, line[0], e);
-        return [tall ? clamp(x, 0.16, 0.84) : x, mix(tall ? mx : my, line[1], e)];
+        const across = tall ? clamp(x, 0.16, 0.84) : x;
+        return [rtl ? 1 - across : across, mix(tall ? mx : my, line[1], e)];
       });
       const knots = ROUTE.map((step, k): Point => {
         const s = (k / (ROUTE.length - 1)) * 5;
@@ -139,11 +162,11 @@ export function AutomationScene() {
     <section id="automation" className="band is-teal">
       <div className="wrap">
         <div className="split">
-          <h2 className="t-display-m">Drag the mess straight.</h2>
-          <p>
-            At Gargash I automated a four-stage approval for employee car rentals. This is what that
-            does to a request. Step names here are examples.
-          </p>
+          {children}
+          <div>
+            <p>{t.intro}</p>
+            {more}
+          </div>
         </div>
         <div ref={boxRef} className="flow">
           <svg aria-hidden="true">
@@ -156,23 +179,23 @@ export function AutomationScene() {
               ))}
             </g>
           </svg>
-          {STEPS.map((s) => (
+          {t.steps.map((s) => (
             <div key={s} data-step>
               {s}
             </div>
           ))}
         </div>
         <div className="flow-slider">
-          <span>By hand</span>
+          <span>{t.ends[0]}</span>
           <input
             ref={sliderRef}
             type="range"
             min="0"
             max="100"
             defaultValue="0"
-            aria-label="From by hand to automated"
+            aria-label={t.slider}
           />
-          <span>Automated</span>
+          <span>{t.ends[1]}</span>
         </div>
       </div>
     </section>

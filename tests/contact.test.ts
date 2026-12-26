@@ -59,6 +59,11 @@ describe("sendContactEmail", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it("explains a mistake in Arabic to an Arabic visitor", async () => {
+    const result = await sendContactEmail(form({ locale: "ar", email: "sara" }));
+    expect(result).toMatchObject({ message: expect.stringContaining("بريداً إلكترونياً") });
+  });
+
   it("rejects a hostile email without running the slow pattern on it", async () => {
     const start = performance.now();
     await sendContactEmail(form({ email: `a@${"a.".repeat(20_000)}@` }));

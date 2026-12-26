@@ -30,7 +30,7 @@ export const services: Service[] = [
     slug: "dashboards",
     label: { en: "Power BI Dashboards", ar: "لوحات معلومات Power BI" },
     en: {
-      metaTitle: "Freelance Power BI Dashboard Developer",
+      metaTitle: "Freelance Power BI Developer in Jordan",
       metaDescription:
         "Freelance Power BI dashboards from Amman, Jordan. KPI dashboards, automated reporting, and business intelligence for teams across MENA, remote worldwide.",
       h1: "Power BI Dashboards & Business Intelligence",
@@ -72,7 +72,7 @@ export const services: Service[] = [
       serviceType: "Power BI dashboard development and business intelligence",
     },
     ar: {
-      metaTitle: "تصميم لوحات معلومات Power BI | مستقل",
+      metaTitle: "مطور Power BI مستقل في الأردن",
       metaDescription:
         "خدمات Power BI مستقلة من عمّان: لوحات معلومات (داشبورد) تفاعلية وتقارير آلية لمتابعة أداء عملك. أعمل عن بُعد مع عملاء في السعودية والإمارات والمنطقة العربية.",
       h1: "لوحات معلومات Power BI وذكاء الأعمال",
@@ -118,7 +118,7 @@ export const services: Service[] = [
     slug: "data-analysis",
     label: { en: "Data & Business Analysis", ar: "تحليل البيانات والأعمال" },
     en: {
-      metaTitle: "Freelance Data & Business Analyst",
+      metaTitle: "Freelance Data Analyst in Jordan",
       metaDescription:
         "Freelance data and business analysis from Amman, Jordan. KPI frameworks, ad-hoc analysis, and clear recommendations that turn your numbers into decisions.",
       h1: "Data Analysis & Business Analysis",
@@ -160,7 +160,7 @@ export const services: Service[] = [
       serviceType: "Data analysis and business analysis consulting",
     },
     ar: {
-      metaTitle: "محلل بيانات وأعمال مستقل",
+      metaTitle: "محلل بيانات مستقل في الأردن",
       metaDescription:
         "تحليل بيانات وتحليل أعمال من عمّان: تحديد مؤشرات الأداء، وتحليل المبيعات والتسويق والعمليات، وتوصيات واضحة تحوّل أرقامك إلى قرارات. عن بُعد في المنطقة العربية.",
       h1: "تحليل البيانات وتحليل الأعمال",
@@ -206,7 +206,7 @@ export const services: Service[] = [
     slug: "web-development",
     label: { en: "Web Development", ar: "تصميم وبرمجة المواقع" },
     en: {
-      metaTitle: "Freelance Web Developer for Web Apps",
+      metaTitle: "Freelance Web Developer in Jordan",
       metaDescription:
         "Freelance web development from Amman, Jordan: fast, SEO-ready websites and web apps in Next.js and React. Fixed-scope builds for small businesses across MENA.",
       h1: "Website & Web App Development",
@@ -248,7 +248,7 @@ export const services: Service[] = [
       serviceType: "Website and web application development",
     },
     ar: {
-      metaTitle: "تصميم وبرمجة مواقع | مطور ويب مستقل",
+      metaTitle: "تصميم وبرمجة مواقع في الأردن",
       metaDescription:
         "تصميم وبرمجة مواقع من عمّان: مواقع سريعة وجاهزة لمحركات البحث وتطبيقات ويب مبنية بـ Next.js و React، وبسعر ثابت متفق عليه مسبقاً. عن بُعد في المنطقة العربية.",
       h1: "تصميم وبرمجة المواقع وتطبيقات الويب",
@@ -294,7 +294,7 @@ export const services: Service[] = [
     slug: "digital-marketing",
     label: { en: "Digital Marketing & SEO", ar: "التسويق الرقمي و SEO" },
     en: {
-      metaTitle: "Freelance Digital Marketing: SEO & Ads",
+      metaTitle: "Freelance Digital Marketer in Jordan",
       metaDescription:
         "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, and analytics that tie spend to results. Arabic and English campaigns across MENA.",
       h1: "SEO, Paid Ads & Marketing Analytics",
@@ -336,7 +336,7 @@ export const services: Service[] = [
       serviceType: "Digital marketing, SEO, and paid advertising",
     },
     ar: {
-      metaTitle: "التسويق الرقمي | سيو وإعلانات ممولة",
+      metaTitle: "مسوّق رقمي مستقل في الأردن | سيو وإعلانات",
       metaDescription:
         "مسوّق رقمي مستقل من عمّان: تحسين محركات البحث (سيو)، وإعلانات ممولة على جوجل وميتا وسناب شات، وتحليلات تربط كل ما تنفقه بالنتائج. عن بُعد في المنطقة العربية.",
       h1: "التسويق الرقمي: سيو وإعلانات ممولة وتحليلات",
@@ -376,6 +376,94 @@ export const services: Service[] = [
       ],
       cta: "ابدأ العمل على تسويقك",
       serviceType: "التسويق الرقمي وتحسين محركات البحث والإعلانات الممولة",
+    },
+  },
+  {
+    slug: "automation",
+    label: { en: "AI & Workflow Automation", ar: "الأتمتة والذكاء الاصطناعي" },
+    en: {
+      metaTitle: "AI & Workflow Automation in Jordan",
+      metaDescription:
+        "Freelance workflow automation from Amman, Jordan: approvals, reminders, reports, and AI tools built with Power Automate and Python, for teams across MENA.",
+      h1: "AI & Workflow Automation with Power Automate",
+      intro: [
+        "I'm a freelance automation developer. I take the work your team repeats by hand (approvals, reminders, copying data between systems, weekly reports) and build a flow that does it the same way every time.",
+        "At Gargash Group in Dubai I automated a four-stage approval for employee car rentals and built a central task system in Power Automate. I also co-founded and built Ecompanio, an AI product. I work from Amman, Jordan, and remotely with clients across MENA and worldwide.",
+      ],
+      offeringsTitle: "What you get",
+      offerings: [
+        "Approval flows: requests that reach the right person, in the right order, with a record of who decided what.",
+        "Task and deadline reminders, with each person seeing only what their role needs.",
+        "Reports that build and send themselves from the systems you already use.",
+        "AI steps where they help, such as sorting messages, summarizing documents, or drafting replies for a person to check.",
+        "Documentation and training, so your team can change a flow without calling me.",
+      ],
+      processTitle: "How it works",
+      process: [
+        "Free discovery call: we list what repeats and pick the one task worth automating first.",
+        "Map: I write down how the work happens today, including the exceptions.",
+        "Build and test: the flow runs next to the manual process until you trust it.",
+        "Handover: training, documentation, and optional ongoing support.",
+      ],
+      faqTitle: "Common questions",
+      faqs: [
+        {
+          q: "What should we automate first?",
+          a: "Something that happens often, follows clear rules, and annoys people when it is late. Approvals and recurring reports are usually good first candidates. A task that needs judgment every time is not.",
+        },
+        {
+          q: "Do we need new software?",
+          a: "Often not. If your company uses Microsoft 365, you may already have Power Automate for common tasks. I check your licenses before suggesting anything you would have to pay for.",
+        },
+        {
+          q: "Is it safe to use AI with our data?",
+          a: "It depends on the data and the tool, so we decide that before building. Sensitive information can stay out of the AI step, and a person approves anything that reaches a customer.",
+        },
+      ],
+      cta: "Start an automation project",
+      serviceType: "Workflow automation and AI automation",
+    },
+    ar: {
+      metaTitle: "أتمتة الأعمال والذكاء الاصطناعي في الأردن",
+      metaDescription:
+        "أتمتة سير العمل من عمّان: موافقات وتذكيرات وتقارير وأدوات ذكاء اصطناعي مبنية بـ Power Automate و Python، لفرق العمل في الأردن والخليج والمنطقة العربية.",
+      h1: "أتمتة سير العمل والذكاء الاصطناعي عبر Power Automate",
+      intro: [
+        "أعمل كمطور أتمتة مستقل. آخذ العمل الذي يكرره فريقك يدوياً، مثل الموافقات والتذكيرات ونقل البيانات بين الأنظمة والتقارير الأسبوعية، وأبني له مساراً ينفذه بالطريقة نفسها في كل مرة.",
+        "في مجموعة قرقاش في دبي أتمتُّ موافقة من أربع مراحل لاستئجار سيارات الموظفين، وبنيت نظاماً مركزياً للمهام عبر Power Automate. كما شاركت في تأسيس وبناء Ecompanio، وهو منتج بالذكاء الاصطناعي. أعمل من عمّان، وعن بُعد مع عملاء في كل المنطقة العربية.",
+      ],
+      offeringsTitle: "ماذا ستحصل عليه",
+      offerings: [
+        "مسارات موافقة: يصل الطلب إلى الشخص الصحيح بالترتيب الصحيح، مع سجل يوضح من قرر ماذا.",
+        "تذكيرات بالمهام والمواعيد، بحيث يرى كل شخص ما يحتاجه دوره فقط.",
+        "تقارير تُعدّ نفسها وتُرسل تلقائياً من الأنظمة التي تستخدمها حالياً.",
+        "خطوات ذكاء اصطناعي حيث تفيد فعلاً، مثل فرز الرسائل أو تلخيص المستندات أو صياغة ردود يراجعها شخص.",
+        "توثيق وتدريب، ليتمكن فريقك من تعديل المسار دون الرجوع إليّ.",
+      ],
+      processTitle: "كيف نعمل معاً",
+      process: [
+        "مكالمة تعارف مجانية: نحصر ما يتكرر ونختار المهمة الأجدر بالأتمتة أولاً.",
+        "رسم المسار: أوثّق كيف يتم العمل اليوم، بما في ذلك الحالات الاستثنائية.",
+        "البناء والاختبار: يعمل المسار إلى جانب الطريقة اليدوية حتى تثق به.",
+        "التسليم: تدريب وتوثيق ودعم مستمر عند الحاجة.",
+      ],
+      faqTitle: "أسئلة شائعة",
+      faqs: [
+        {
+          q: "ما الذي يجب أن نؤتمته أولاً؟",
+          a: "شيء يتكرر كثيراً، وله قواعد واضحة، ويزعج الناس عندما يتأخر. الموافقات والتقارير الدورية بداية جيدة غالباً. أما المهمة التي تحتاج إلى تقدير شخصي في كل مرة فليست كذلك.",
+        },
+        {
+          q: "هل نحتاج إلى برامج جديدة؟",
+          a: "غالباً لا. إذا كانت شركتك تستخدم Microsoft 365 فقد يكون Power Automate متاحاً لديك للمهام الشائعة. أراجع تراخيصك قبل أن أقترح أي شيء مدفوع.",
+        },
+        {
+          q: "هل استخدام الذكاء الاصطناعي مع بياناتنا آمن؟",
+          a: "يعتمد ذلك على البيانات والأداة، ولهذا نحسمه قبل البناء. يمكن إبقاء المعلومات الحساسة خارج خطوة الذكاء الاصطناعي، ويوافق شخص على كل ما يصل إلى العميل.",
+        },
+      ],
+      cta: "ابدأ مشروع أتمتة",
+      serviceType: "أتمتة سير العمل والأتمتة بالذكاء الاصطناعي",
     },
   },
 ];

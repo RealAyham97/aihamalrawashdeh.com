@@ -57,4 +57,14 @@ describe("ContactForm", () => {
     rerender(<ContactForm draft={first} />);
     expect(message).toHaveValue("My own words");
   });
+
+  it("speaks Arabic on the Arabic page, and tells the server to", async () => {
+    send.mockClear().mockResolvedValue({ status: "success" });
+    render(<ContactForm locale="ar" />);
+    fireEvent.click(screen.getByRole("radio", { name: "مشروع مستقل" }));
+    fireEvent.click(screen.getByRole("button", { name: "أرسل الرسالة" }));
+    fireEvent.submit(document.querySelector("form") as HTMLFormElement);
+    expect(await screen.findByText(/وصلت رسالتك/)).toBeInTheDocument();
+    expect(send.mock.calls[0][0].get("locale")).toBe("ar");
+  });
 });

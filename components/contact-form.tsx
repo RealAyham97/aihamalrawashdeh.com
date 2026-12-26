@@ -1,7 +1,8 @@
 "use client";
 
 import { sendContactEmail } from "@/app/actions/contact";
-import { type ContactReason, contactReasons } from "@/content/contact";
+import { type ContactReason, contactReasons, contactReasonsAr } from "@/content/contact";
+import type { Locale } from "@/content/experience";
 import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -11,8 +12,39 @@ declare global {
   var gtag: ((...args: unknown[]) => void) | undefined;
 }
 
+const TEXT = {
+  en: {
+    reasons: contactReasons,
+    name: ["Name", "Your name"],
+    email: "Email",
+    about: "What's this about?",
+    message: ["Message", "What's on your mind?"],
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Sent",
+    done: "Message received. I'll get back to you soon.",
+    offline: "Your message didn't send. Check your connection and try again.",
+  },
+  ar: {
+    reasons: contactReasonsAr,
+    name: ["الاسم", "اسمك"],
+    email: "البريد الإلكتروني",
+    about: "ما موضوع رسالتك؟",
+    message: ["الرسالة", "ما الذي تحتاجه؟"],
+    send: "أرسل الرسالة",
+    sending: "جارٍ الإرسال…",
+    sent: "أُرسلت",
+    done: "وصلت رسالتك. سأرد عليك قريباً.",
+    offline: "لم تُرسل رسالتك. تحقق من اتصالك وحاول مرة أخرى.",
+  },
+};
+
 /** `draft` fills in the message and its subject until the visitor writes their own. */
-export function ContactForm({ draft }: { draft?: { message: string; reason: ContactReason } }) {
+export function ContactForm({
+  draft,
+  locale = "en",
+}: { draft?: { message: string; reason: ContactReason }; locale?: Locale }) {
+  const t = TEXT[locale];
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -56,7 +88,7 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
         setStatus("error");
       }
     } catch {
-      setErrorMsg("Your message didn't send. Check your connection and try again.");
+      setErrorMsg(t.offline);
       setStatus("error");
     }
   }
@@ -64,13 +96,14 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
   return (
     <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
       {/* Bait for bots; the action drops any message that fills it. */}
+      <input type="hidden" name="locale" value={locale} />
       <div hidden>
         <input name="topic" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="name" className="block font-semibold">
-            Name
+            {t.name[0]}
           </label>
           <input
             id="name"
@@ -79,13 +112,13 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
             required
             maxLength={100}
             autoComplete="name"
-            placeholder="Your name"
+            placeholder={t.name[1]}
             className="field"
           />
         </div>
         <div className="space-y-2">
           <label htmlFor="email" className="block font-semibold">
-            Email
+            {t.email}
           </label>
           <input
             id="email"
@@ -95,15 +128,16 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
             maxLength={254}
             autoComplete="email"
             placeholder="you@example.com"
+            dir="ltr"
             className="field"
           />
         </div>
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="font-semibold">What's this about?</legend>
+        <legend className="font-semibold">{t.about}</legend>
         <div className="flex flex-wrap gap-x-6">
-          {Object.entries(contactReasons).map(([value, label]) => (
+          {Object.entries(t.reasons).map(([value, label]) => (
             <label key={value} className="flex min-h-[44px] cursor-pointer items-center gap-2.5">
               <input
                 type="radio"
@@ -120,7 +154,7 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
 
       <div className="space-y-2">
         <label htmlFor="message-text" className="block font-semibold">
-          Message
+          {t.message[0]}
         </label>
         <textarea
           id="message-text"
@@ -128,7 +162,7 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
           required
           maxLength={5000}
           rows={6}
-          placeholder="What's on your mind?"
+          placeholder={t.message[1]}
           className="field resize-y"
         />
       </div>
@@ -139,12 +173,10 @@ export function ContactForm({ draft }: { draft?: { message: string; reason: Cont
           disabled={status === "loading" || status === "success"}
           className="btn"
         >
-          {status === "loading" ? "Sending…" : status === "success" ? "Sent" : "Send message"}
+          {status === "loading" ? t.sending : status === "success" ? t.sent : t.send}
         </button>
 
-        {status === "success" && (
-          <output className="font-semibold">Message received. I'll get back to you soon.</output>
-        )}
+        {status === "success" && <output className="font-semibold">{t.done}</output>}
         {status === "error" && (
           <p role="alert" className="font-semibold text-accent">
             {errorMsg}

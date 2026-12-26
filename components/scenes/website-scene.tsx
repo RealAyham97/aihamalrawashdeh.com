@@ -1,7 +1,7 @@
 "use client";
 import type { Locale } from "@/content/experience";
 import { cn } from "@/lib/cn";
-import { type CSSProperties, type ReactNode, useId, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useId, useState } from "react";
 
 type Copy = {
   title: string;
@@ -189,7 +189,12 @@ const TEXT = {
   },
 };
 
-/** Type a business name, get a sketch of its site. `children` is the heading. */
+const NAME_MAX = 26;
+
+/**
+ * Type a business name, get a sketch of its site. `children` is the heading.
+ * A link ending in `?business=Petra Café#websites` arrives with the name filled in.
+ */
 export function WebsiteScene({
   children,
   more,
@@ -201,6 +206,11 @@ export function WebsiteScene({
   const [pick, setPick] = useState(0);
   const [lang, setLang] = useState<Locale>(locale);
   const [phone, setPhone] = useState(false);
+
+  useEffect(() => {
+    const invited = new URLSearchParams(window.location.search).get("business")?.trim();
+    if (invited) setName(invited.slice(0, NAME_MAX));
+  }, []);
 
   const b = BUSINESSES[pick];
   const copy = b[lang];
@@ -226,7 +236,7 @@ export function WebsiteScene({
           <input
             id={nameId}
             className="field biz"
-            maxLength={26}
+            maxLength={NAME_MAX}
             autoComplete="off"
             value={name}
             onChange={(e) => setName(e.target.value)}

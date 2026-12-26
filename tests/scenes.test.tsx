@@ -72,6 +72,20 @@ describe("website sketch", () => {
     fireEvent.change(name, { target: { value: "  " } });
     expect(container.querySelector(".m-nav b")).toHaveTextContent("اسم عملك");
   });
+
+  it("starts with the business named in the link, cut to what the box allows", () => {
+    const open = (query: string) => {
+      window.history.replaceState(null, "", `/${query}`);
+      const { unmount } = render(<WebsiteScene>Heading</WebsiteScene>);
+      const { value } = screen.getByLabelText<HTMLInputElement>("Business name");
+      unmount();
+      return value;
+    };
+    expect(open("?business=Petra%20Caf%C3%A9")).toBe("Petra Café");
+    expect(open(`?business=${"x".repeat(40)}`)).toHaveLength(26);
+    expect(open("?business=%20")).toBe("Qamar");
+    expect(open("")).toBe("Qamar");
+  });
 });
 
 describe("funnel", () => {

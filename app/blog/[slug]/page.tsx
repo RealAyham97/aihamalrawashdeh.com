@@ -73,7 +73,7 @@ export default async function BlogPost({ params }: Props) {
       <SiteNav />
       <main>
         <article>
-          <header className="u-gutter pt-28 pb-10 lg:pt-36">
+          <header className="u-gutter bg-garnet text-white pt-28 pb-10 lg:pt-36">
             <div className="wrap">
               <Link href="/blog" className="link">
                 All posts
@@ -81,9 +81,7 @@ export default async function BlogPost({ params }: Props) {
               <h1 className="t-display-l mt-4 max-w-6xl">{post.title}</h1>
               <p className="t-body-l mt-6 max-w-prose">{post.description}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <time dateTime={post.date} className="text-text-muted">
-                  {formatDate(post.date)}
-                </time>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <ul className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <li key={tag} className="tag">

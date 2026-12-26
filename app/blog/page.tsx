@@ -62,9 +62,9 @@ export default function BlogPage() {
       <JsonLd data={blogJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <SiteNav />
-      <main>
+      <main className="bg-garnet text-white">
         <PageHead title="Blog" />
-        <section className="band">
+        <section className="band bg-garnet!">
           <ul className="wrap space-y-16">
             {sorted.map((post) => (
               <li key={post.slug}>
@@ -78,9 +78,7 @@ export default function BlogPage() {
                     </Link>
                   </h2>
                   <div className="space-y-4">
-                    <time dateTime={post.date} className="text-text-muted">
-                      {formatDate(post.date)}
-                    </time>
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <p>{post.description}</p>
                     <ul className="flex flex-wrap gap-2">
                       {post.tags.slice(0, 3).map((tag) => (

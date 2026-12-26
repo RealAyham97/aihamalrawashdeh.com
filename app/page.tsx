@@ -14,6 +14,7 @@ import { WebsiteScene } from "@/components/scenes/website-scene";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { WorkList } from "@/components/work-list";
+import { resumeRequest } from "@/content/contact";
 import { profile } from "@/content/profile";
 import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -56,8 +57,8 @@ export default function Home() {
         <section id="experience" className="band is-night">
           <QueryScene
             more={
-              <a href={profile.resumeUrl} download className="link">
-                Download my résumé
+              <a href={resumeRequest.href} className="link">
+                Request my résumé
               </a>
             }
           >

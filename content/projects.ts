@@ -76,7 +76,6 @@ export const projects: Project[] = [
     stack: ["AI", "Prompt Engineering", "Python", "Figma"],
     image: "/ecompanio-home-page.png",
     imageAlt: "Ecompanio home page",
-    links: { live: "https://ecompanio.com" },
   },
   {
     slug: "dalyat-marina",

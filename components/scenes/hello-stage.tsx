@@ -15,7 +15,7 @@ export function HelloStage() {
           <BriefSentence value={value} onChange={setValue} />
           <div className="buttons">
             <Link
-              href={`/contact?who=${value.who}&what=${value.what}&when=${value.when}`}
+              href={`/contact?who=${value.who}&what=${value.what}&when=${value.when}#message`}
               className="btn is-paper"
             >
               Send this to Aiham

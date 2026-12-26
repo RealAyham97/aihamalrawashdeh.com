@@ -1,5 +1,5 @@
 "use client";
-import { POINTS, type Padel, scorePoint } from "@/lib/padel";
+import { POINTS, type Padel, REST, rally, scorePoint } from "@/lib/padel";
 import { useEffect, useRef, useState } from "react";
 
 const START: Padel = { points: [0, 0], games: [0, 0] };
@@ -20,6 +20,7 @@ export function PadelScene() {
   const [hits, setHits] = useState([0, 0]);
   const [held, setHeld] = useState(false);
   const ball = useRef<SVGCircleElement>(null);
+  const shadow = useRef<SVGEllipseElement>(null);
   const wrist = useRef<HTMLDivElement>(null);
 
   function point(side: 0 | 1) {
@@ -30,16 +31,25 @@ export function PadelScene() {
     navigator.vibrate?.(20);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const x = 120 + Math.random() * 230 - 300;
-    const y = (side ? 350 : 80) - 330;
-    ball.current?.animate(
-      [
-        { transform: "none", r: 9 },
-        { transform: `translate(${x / 2}px, ${y / 2 - 90}px)`, r: 15, easing: "ease-in" },
-        { transform: `translate(${x}px, ${y}px)`, r: 8 },
-      ] as unknown as Keyframe[],
-      { duration: 620, easing: "ease-out", fill: "forwards" },
-    );
+    // To the left, where the watch doesn't cover the court.
+    const { path } = rally(side, -0.3 - Math.random() * 0.4);
+    // Fades out as it leaves the court, then waits at the service line again.
+    const opacity = (i: number) => (i > path.length - 6 ? (path.length - 1 - i) / 6 : 1);
+    const move = (el: SVGElement | null, frame: (i: number) => string) => {
+      for (const old of el?.getAnimations?.() ?? []) old.cancel();
+      el?.animate(
+        path.map((_, i) => ({ transform: frame(i), opacity: opacity(i) })),
+        { duration: path.length * 26 },
+      );
+    };
+    move(ball.current, (i) => {
+      const { x, y, scale } = path[i];
+      return `translate(${x - REST.x}px, ${y - REST.y}px) scale(${scale / REST.scale})`;
+    });
+    move(shadow.current, (i) => {
+      const { x, ground, scale } = path[i];
+      return `translate(${x - REST.x}px, ${ground - REST.y}px) scale(${scale / REST.scale})`;
+    });
     wrist.current?.animate([{}, { transform: "translateY(-50%) rotate(-4deg) scale(1.06)" }, {}], {
       duration: 420,
       easing: "cubic-bezier(.2,1.6,.4,1)",
@@ -93,7 +103,24 @@ export function PadelScene() {
                 <path d="M93 220H507" strokeOpacity="1" strokeDasharray="4 5" />
                 <path d="M131 100H469M62 320H538M300 100V320" />
               </g>
-              <circle ref={ball} r="9" cx="300" cy="330" fill="var(--saffron)" />
+              <ellipse
+                ref={shadow}
+                className="ball"
+                cx={REST.x}
+                cy={REST.y}
+                rx="9"
+                ry="3.5"
+                fill="var(--coal)"
+                fillOpacity=".5"
+              />
+              <circle
+                ref={ball}
+                className="ball"
+                cx={REST.x}
+                cy={REST.y - 8}
+                r="9"
+                fill="var(--saffron)"
+              />
             </svg>
             <div ref={wrist} className={held ? "wrist is-held" : "wrist"}>
               <div className="strap" />

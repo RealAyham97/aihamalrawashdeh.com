@@ -8,7 +8,6 @@ export function EyeStage() {
   return (
     <section id="top" className="stage is-eye" data-stage="eye">
       <div className="pin">
-        <canvas data-eye-flat className="eye-flat" width="1500" height="860" hidden />
         <div className="hero-copy" data-stage-fade>
           {/* One h1 with the headline and who it is, so search engines get both. */}
           <h1>

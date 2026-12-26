@@ -1,7 +1,6 @@
 "use client";
 import { mosaic } from "@/components/mosaic/state";
 import type { Locale } from "@/content/experience";
-import { cn } from "@/lib/cn";
 import { funnel } from "@/lib/funnel";
 import { type ReactNode, useEffect, useState } from "react";
 
@@ -48,8 +47,7 @@ export function FunnelStage({
   children,
   more,
   locale = "en",
-  long,
-}: { children: ReactNode; more?: ReactNode; locale?: Locale; long?: boolean }) {
+}: { children: ReactNode; more?: ReactNode; locale?: Locale }) {
   const t = TEXT[locale];
   const [deal, setDeal] = useState(START);
 
@@ -63,7 +61,7 @@ export function FunnelStage({
   outs.push(costEach === null ? "–" : `$${costEach.toLocaleString("en")}`);
 
   return (
-    <section id="funnel" className={cn("stage is-funnel", long && "is-long")} data-stage="funnel">
+    <section id="funnel" className="stage is-funnel" data-stage="funnel">
       <div className="pin">
         <div className="copy">
           {children}

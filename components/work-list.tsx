@@ -69,6 +69,14 @@ export function WorkList() {
                     </a>
                   )}
                 </div>
+                {p.logo && (
+                  <Image
+                    {...p.logo}
+                    alt={p.logo.alt.en}
+                    sizes="240px"
+                    className="h-auto w-full max-w-60! self-start"
+                  />
+                )}
                 {p.image && (
                   <Image
                     src={p.image}

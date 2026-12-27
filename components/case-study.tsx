@@ -64,6 +64,7 @@ export function CaseStudyPage({ slug, locale }: { slug: string; locale: Locale }
         translated
         back={{ href: TEXT[locale].href, label: TEXT[locale].back }}
         image={project?.image ? { src: project.image, alt: alt ?? text.title } : undefined}
+        logo={project?.logo && { ...project.logo, alt: project.logo.alt[locale] }}
       />
     </>
   );

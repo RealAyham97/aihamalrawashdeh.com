@@ -35,6 +35,7 @@ type Props = {
   back: { href: string; label: string };
   date?: string;
   image?: { src: string; alt: string };
+  logo?: { src: string; width: number; height: number; alt: string };
 };
 
 /** A blog post or case study, in either language. */
@@ -47,6 +48,7 @@ export function ArticlePage({
   back,
   date,
   image,
+  logo,
 }: Props) {
   const other: Locale = locale === "en" ? "ar" : "en";
   return (
@@ -88,6 +90,11 @@ export function ArticlePage({
                 className="mx-auto mb-10 h-auto w-full max-w-4xl rounded-md"
                 sizes="(max-width: 960px) 100vw, 900px"
               />
+            )}
+            {logo && (
+              <div className="t-body-l mx-auto mb-10 max-w-prose">
+                <Image {...logo} sizes="200px" className="h-auto w-full max-w-50!" />
+              </div>
             )}
             <MarkdownBody content={article.body} />
             <div className="buttons t-body-l mx-auto mt-12 max-w-prose">

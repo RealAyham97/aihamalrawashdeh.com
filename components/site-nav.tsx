@@ -69,7 +69,8 @@ export function SiteNav({ locale = "en" }: { locale?: Locale }) {
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const fold = () => setFolded(innerWidth > 820 && scrollY > 80); // a phone always has the button
+    // A phone, upright or on its side, always has the button.
+    const fold = () => setFolded(innerWidth > 820 && innerHeight > 500 && scrollY > 80);
     fold();
     addEventListener("scroll", fold, { passive: true });
     return () => removeEventListener("scroll", fold);

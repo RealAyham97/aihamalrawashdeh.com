@@ -47,7 +47,6 @@ export default function Home() {
       <main>
         <EyeStage />
         <FleetStage
-          long
           more={
             <Link href="/services/dashboards" className="link">
               Power BI dashboards

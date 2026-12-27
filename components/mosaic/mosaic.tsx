@@ -14,7 +14,7 @@ export function Mosaic() {
     const root = ref.current;
     if (!root) return;
     const html = document.documentElement;
-    const phone = matchMedia("(max-width: 820px)");
+    const phone = matchMedia("(max-width: 820px), (max-height: 500px)");
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     let stop: (() => void) | undefined;
     let restart = () => {};

@@ -230,7 +230,7 @@ export function startMosaic(
       W = innerWidth;
       H = innerHeight;
     }
-    R.setPixelRatio(Math.min(devicePixelRatio, W < 700 ? 1.6 : 1.75));
+    R.setPixelRatio(lowered ? 1 : Math.min(devicePixelRatio, W < 700 ? 1.6 : 1.75));
     R.setSize(W, H, false);
     cam.aspect = W / H;
     cam.updateProjectionMatrix();
@@ -792,12 +792,13 @@ export function startMosaic(
     R.render(scene, cam);
 
     // Struggling: drop the resolution once. Still under 20 frames a second: give
-    // up. Low Power Mode on an iPhone holds pages at 30, which is fine.
+    // up. Low Power Mode on an iPhone holds pages at 30, which is fine. The first
+    // step comes sooner: one late frame in four already makes scrolling feel rough.
     if (!still && slow < 50) {
       const late = gap > (lowered ? 50 : 32) && (phone || intro === 1);
-      slow = late ? slow + 1 : Math.max(0, slow - 0.5);
+      slow = late ? slow + 1 : Math.max(0, slow - (lowered ? 0.5 : 0.25));
       if (slow >= 50 && lowered) queueMicrotask(tooSlow);
-      else if (slow >= 50) {
+      else if (slow >= 25 && !lowered) {
         slow = 0;
         lowered = true;
         R.setPixelRatio(1);

@@ -39,9 +39,11 @@ export function KpiTile({ value, prefix = "", suffix = "", label }: Props) {
   return (
     <div ref={ref} className="min-w-0">
       <div className="t-tile num">
-        {prefix}
-        {display}
-        {suffix}
+        <bdi dir="ltr">
+          {prefix}
+          {display}
+          {suffix}
+        </bdi>
       </div>
       <div className="mt-2">{label}</div>
     </div>

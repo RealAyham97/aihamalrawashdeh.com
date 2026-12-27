@@ -1,3 +1,5 @@
+import type { Locale } from "./experience";
+
 /** What a contact message is about. Keys are what the form posts. */
 export const contactReasons = {
   freelance: "Freelance project",
@@ -22,40 +24,52 @@ export const contactReasonsAr: Record<ContactReason, string> = {
  */
 export const resumeRequest = {
   href: "/contact?resume#message",
-  draft: {
-    message: "Hi Aiham, could you send me your résumé? The role is: ",
-    reason: "resume",
+  message: {
+    en: "Hi Aiham, could you send me your résumé? The role is: ",
+    ar: "مرحباً أيهم، هل يمكنك إرسال سيرتك الذاتية؟ الوظيفة هي: ",
   },
 } as const;
 
 /** Choices in the fill-in sentence: "Hi Aiham, I run … and I need … …." */
 export const brief = {
-  who: [
-    "a small business",
-    "a clinic",
-    "a real estate firm",
-    "an online store",
-    "a team that’s hiring",
-  ],
-  what: ["a website", "a dashboard", "an automation", "more customers", "a full-time developer"],
-  when: ["as soon as possible", "next month", "later this year"],
-} as const;
+  en: {
+    who: [
+      "a small business",
+      "a clinic",
+      "a real estate firm",
+      "an online store",
+      "a team that’s hiring",
+    ],
+    what: ["a website", "a dashboard", "an automation", "more customers", "a full-time developer"],
+    when: ["as soon as possible", "next month", "later this year"],
+  },
+  // The same choices in the same order, so a link means the same in both.
+  ar: {
+    who: ["شركة صغيرة", "عيادة", "مكتباً عقارياً", "متجراً إلكترونياً", "فريقاً يبحث عن موظفين"],
+    what: ["موقع إلكتروني", "لوحة معلومات", "أتمتة", "عملاء أكثر", "مطوّر بدوام كامل"],
+    when: ["في أقرب وقت", "الشهر القادم", "لاحقاً هذا العام"],
+  },
+};
 
 /** Index of the choice made in each gap. */
-export type Brief = Record<keyof typeof brief, number>;
+export type Brief = Record<keyof typeof brief.en, number>;
 
-export const briefMessage = (b: Brief) =>
-  `Hi Aiham, I run ${brief.who[b.who]} and I need ${brief.what[b.what]} ${brief.when[b.when]}.`;
+export const briefMessage = (b: Brief, locale: Locale = "en") => {
+  const { who, what, when } = brief[locale];
+  return locale === "ar"
+    ? `مرحباً أيهم، أدير ${who[b.who]} وأحتاج إلى ${what[b.what]} ${when[b.when]}.`
+    : `Hi Aiham, I run ${who[b.who]} and I need ${what[b.what]} ${when[b.when]}.`;
+};
 
 export const briefReason = (b: Brief): ContactReason =>
-  brief.what[b.what] === "a full-time developer" ? "full-time" : "freelance";
+  brief.en.what[b.what] === "a full-time developer" ? "full-time" : "freelance";
 
 /** Reads a brief from a link such as /contact?who=1&what=0&when=2. Null when there is none. */
 export function readBrief(search: string): Brief | null {
   const params = new URLSearchParams(search);
-  const pick = (key: keyof typeof brief) => {
+  const pick = (key: keyof Brief) => {
     const n = Number(params.get(key) ?? 0);
-    return brief[key][n] === undefined ? 0 : n;
+    return brief.en[key][n] === undefined ? 0 : n;
   };
   if (!params.has("what")) return null;
   return { who: pick("who"), what: pick("what"), when: pick("when") };

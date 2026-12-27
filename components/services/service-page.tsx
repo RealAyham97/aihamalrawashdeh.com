@@ -89,7 +89,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: content.h1,
+    name: service.label[locale],
     serviceType: content.serviceType,
     description: content.metaDescription,
     url: absoluteUrl(localePath(locale, path)),
@@ -109,7 +109,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
     })),
   };
 
-  const breadcrumbJsonLd = breadcrumbs(locale, [content.h1, localePath(locale, path)]);
+  const breadcrumbJsonLd = breadcrumbs(locale, [service.label[locale], localePath(locale, path)]);
 
   return (
     <>
@@ -122,6 +122,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           <div>
             <h1 className="t-display-m">{content.h1}</h1>
             <LanguageLink href={localePath(otherLocale, path)} to={otherLocale} />
+            <p className="mt-3">{content.lead}</p>
           </div>
         </Opening>
 

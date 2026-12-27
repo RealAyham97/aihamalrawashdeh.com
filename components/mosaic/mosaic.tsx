@@ -12,7 +12,8 @@ export function Mosaic() {
 
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    // Some service pages have no scene, so there is nothing to load or draw.
+    if (!root || !document.querySelector("[data-stage]")) return;
     const html = document.documentElement;
     const phone = matchMedia("(max-width: 820px), (max-height: 500px)");
     const calm = matchMedia("(prefers-reduced-motion: reduce)");

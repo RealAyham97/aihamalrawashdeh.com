@@ -53,6 +53,15 @@ describe("the mosaic", () => {
     expect(engine.startMosaic).not.toHaveBeenCalled();
   });
 
+  it("leaves a page without a scene alone, and the next page still gets 3D", async () => {
+    html.setAttribute("data-3d", "");
+    render(<Mosaic />);
+    await import("@/components/mosaic/engine");
+    await Promise.resolve();
+    expect(engine.startMosaic).not.toHaveBeenCalled();
+    expect(html.hasAttribute("data-3d")).toBe(true);
+  });
+
   it("holds still when animations are off, and falls back when it runs too slowly", async () => {
     html.setAttribute("data-3d", "");
     const { container } = render(page);

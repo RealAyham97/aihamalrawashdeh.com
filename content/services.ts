@@ -5,6 +5,8 @@ export type ServiceLocaleContent = {
   metaTitle: string;
   metaDescription: string;
   h1: string;
+  /** Name, place, languages and starting price. The first thing search engines and AI tools read. */
+  lead: string;
   intro: string[];
   offeringsTitle: string;
   offerings: string[];
@@ -33,9 +35,10 @@ export const services: Service[] = [
       metaTitle: "Freelance Power BI Developer in Jordan",
       metaDescription:
         "Freelance Power BI dashboards from Amman, Jordan. KPI dashboards, automated reporting, and business intelligence for teams across MENA, remote worldwide.",
-      h1: "Power BI Dashboards & Business Intelligence",
+      h1: "Freelance Power BI Developer in Amman, Jordan",
+      lead: "I'm Aiham AlRawashdeh. I build Power BI dashboards for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new projects, at fixed prices from 250 JOD.",
       intro: [
-        'I\'m a freelance Power BI developer and business intelligence consultant. I turn scattered spreadsheets and disconnected systems into a single dashboard that answers "how is the business doing?" at a glance, with numbers everyone trusts.',
+        'As a business intelligence consultant, I turn scattered spreadsheets and disconnected systems into a single dashboard that answers "how is the business doing?" at a glance, with numbers everyone trusts.',
         "Six years of analytics work across aviation, Big Four consulting, automotive, and media taught me which metrics actually drive decisions. I'm based in Amman, Jordan, and work remotely with clients across Saudi Arabia, the UAE, the wider MENA region, and worldwide.",
       ],
       offeringsTitle: "What you get",
@@ -75,9 +78,10 @@ export const services: Service[] = [
       metaTitle: "مطور Power BI مستقل في الأردن",
       metaDescription:
         "خدمات Power BI مستقلة من عمّان: لوحات معلومات (داشبورد) تفاعلية وتقارير آلية لمتابعة أداء عملك. أعمل عن بُعد مع عملاء في السعودية والإمارات والمنطقة العربية.",
-      h1: "لوحات معلومات Power BI وذكاء الأعمال",
+      h1: "مطور Power BI مستقل في عمّان، الأردن",
+      lead: "أنا أيهم الرواشدة. أبني لوحات معلومات Power BI للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لمشاريع جديدة، بأسعار ثابتة تبدأ من 250 ديناراً.",
       intro: [
-        "أعمل كمحلل بيانات مستقل متخصص في Power BI. أحوّل ملفات الإكسل المتناثرة والأنظمة المنفصلة إلى لوحة معلومات واحدة تجيب عن سؤال «كيف يسير العمل؟» بنظرة واحدة، بأرقام يثق بها الجميع.",
+        "أحوّل ملفات الإكسل المتناثرة والأنظمة المنفصلة إلى لوحة معلومات واحدة تجيب عن سؤال «كيف يسير العمل؟» بنظرة واحدة، بأرقام يثق بها الجميع.",
         "ست سنوات من العمل في تحليل البيانات عبر قطاعات الطيران والاستشارات والسيارات والإعلام علّمتني أي المؤشرات تصنع القرار فعلاً. أعمل من عمّان في الأردن، وأخدم عملائي عن بُعد في السعودية والإمارات وسائر الدول العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
@@ -121,9 +125,10 @@ export const services: Service[] = [
       metaTitle: "Freelance Data Analyst in Jordan",
       metaDescription:
         "Freelance data and business analysis from Amman, Jordan. KPI frameworks, ad-hoc analysis, and clear recommendations that turn your numbers into decisions.",
-      h1: "Data Analysis & Business Analysis",
+      h1: "Freelance Data & Business Analyst in Amman, Jordan",
+      lead: "I'm Aiham AlRawashdeh. I turn sales, marketing, and operations data into clear answers for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new projects, at fixed prices from 200 JOD.",
       intro: [
-        "I'm a freelance data analyst and business analyst. Before I built dashboards or ran campaigns, analysis was the job: finding where a business bleeds value, defining the metrics that expose it, and turning messy numbers into a decision someone can act on.",
+        "Before I built dashboards or ran campaigns, analysis was the job: finding where a business bleeds value, defining the metrics that expose it, and turning messy numbers into a decision someone can act on.",
         "That training came from six years in demanding environments: IT risk and controls at Deloitte, crew operations analytics for Republic Airways, and BI reporting and automation for Gargash Group in Dubai. I work remotely from Amman, Jordan with clients across the MENA region and worldwide.",
       ],
       offeringsTitle: "What you get",
@@ -163,9 +168,10 @@ export const services: Service[] = [
       metaTitle: "محلل بيانات مستقل في الأردن",
       metaDescription:
         "تحليل بيانات وتحليل أعمال من عمّان: تحديد مؤشرات الأداء، وتحليل المبيعات والتسويق والعمليات، وتوصيات واضحة تحوّل أرقامك إلى قرارات. عن بُعد في المنطقة العربية.",
-      h1: "تحليل البيانات وتحليل الأعمال",
+      h1: "محلل بيانات وأعمال مستقل في عمّان، الأردن",
+      lead: "أنا أيهم الرواشدة. أحوّل بيانات المبيعات والتسويق والعمليات إلى إجابات واضحة للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لمشاريع جديدة، بأسعار ثابتة تبدأ من 200 دينار.",
       intro: [
-        "أعمل كمحلل بيانات ومحلل أعمال مستقل. قبل أن أبني لوحات المعلومات أو أدير الحملات، كان التحليل هو مهنتي الأساسية: اكتشاف أين يخسر العمل قيمته، وتحديد المؤشرات التي تكشف ذلك، وتحويل الأرقام المبعثرة إلى قرار يمكن تنفيذه.",
+        "قبل أن أبني لوحات المعلومات أو أدير الحملات، كان التحليل هو مهنتي الأساسية: اكتشاف أين يخسر العمل قيمته، وتحديد المؤشرات التي تكشف ذلك، وتحويل الأرقام المبعثرة إلى قرار يمكن تنفيذه.",
         "اكتسبت هذه الخبرة من ست سنوات في بيئات عمل صارمة: تدقيق أنظمة المعلومات في ديلويت، وتحليلات عمليات الطواقم لشركة طيران أمريكية، وتقارير ذكاء الأعمال والأتمتة لمجموعة سيارات في دبي. أعمل عن بُعد من عمّان مع عملاء في كل المنطقة العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
@@ -209,9 +215,10 @@ export const services: Service[] = [
       metaTitle: "Freelance Web Developer in Jordan",
       metaDescription:
         "Freelance web development from Amman, Jordan: fast, SEO-ready websites and web apps in Next.js and React. Fixed-scope builds for small businesses across MENA.",
-      h1: "Website & Web App Development",
+      h1: "Freelance Web Developer in Amman, Jordan",
+      lead: "I'm Aiham AlRawashdeh. I design and build websites, online stores, and web apps for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new projects, at fixed prices from 300 JOD.",
       intro: [
-        "I'm a freelance web developer building websites and web applications that load fast, rank well, and are easy to maintain. I work with a modern stack (Next.js, React, TypeScript, and Tailwind), and every build ships SEO-ready: clean structure, metadata, sitemaps, and performance budgets from day one.",
+        "I build websites and web applications that load fast, rank well, and are easy to maintain. I work with a modern stack (Next.js, React, TypeScript, and Tailwind), and every build ships SEO-ready: clean structure, metadata, sitemaps, and performance budgets from day one.",
         "The site you're reading is my own work, and my background includes internal web applications for airline crew operations, so I'm comfortable with both marketing sites and tools people rely on daily. Based in Amman, Jordan; working remotely across MENA and worldwide.",
       ],
       offeringsTitle: "What you get",
@@ -252,9 +259,10 @@ export const services: Service[] = [
       metaTitle: "تصميم وبرمجة مواقع في الأردن",
       metaDescription:
         "تصميم وبرمجة مواقع من عمّان: مواقع سريعة وجاهزة لمحركات البحث وتطبيقات ويب مبنية بـ Next.js و React، وبسعر ثابت متفق عليه مسبقاً. عن بُعد في المنطقة العربية.",
-      h1: "تصميم وبرمجة المواقع وتطبيقات الويب",
+      h1: "مصمم ومبرمج مواقع مستقل في عمّان، الأردن",
+      lead: "أنا أيهم الرواشدة. أصمّم وأبرمج المواقع والمتاجر الإلكترونية وتطبيقات الويب للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لمشاريع جديدة، بأسعار ثابتة تبدأ من 300 دينار.",
       intro: [
-        "أعمل كمطور ويب مستقل، أبني مواقع وتطبيقات ويب سريعة التحميل وسهلة الصيانة وجاهزة للظهور في نتائج البحث. أستخدم أحدث التقنيات مثل Next.js و React و TypeScript، وكل موقع أسلّمه يكون مجهزاً لتحسين محركات البحث (SEO) من اليوم الأول: بنية نظيفة وبيانات وصفية وخرائط موقع وأداء عالٍ.",
+        "أبني مواقع وتطبيقات ويب سريعة التحميل وسهلة الصيانة وجاهزة للظهور في نتائج البحث. أستخدم أحدث التقنيات مثل Next.js و React و TypeScript، وكل موقع أسلّمه يكون مجهزاً لتحسين محركات البحث (SEO) من اليوم الأول: بنية نظيفة وبيانات وصفية وخرائط موقع وأداء عالٍ.",
         "الموقع الذي تتصفحه الآن من تصميمي وبرمجتي، وتشمل خبرتي بناء تطبيقات داخلية لعمليات طواقم شركات الطيران، لذا أتقن المواقع التسويقية والأدوات التي يعتمد عليها الناس يومياً. أعمل من عمّان، الأردن، وعن بُعد مع عملاء في كل الدول العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
@@ -299,9 +307,10 @@ export const services: Service[] = [
       metaTitle: "Freelance Digital Marketer in Jordan",
       metaDescription:
         "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, and analytics that tie spend to results. Arabic and English campaigns across MENA.",
-      h1: "SEO, Paid Ads & Marketing Analytics",
+      h1: "Freelance SEO & Digital Marketer in Amman, Jordan",
+      lead: "I'm Aiham AlRawashdeh. I run SEO, paid ads, and social media for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new clients, and SEO starts at 300 JOD a month.",
       intro: [
-        "I'm a freelance digital marketer who runs marketing like an analyst: every campaign, post, and keyword gets wired to analytics, so spend traces to outcomes instead of impressions. Paid acquisition on Google, Meta, and Snapchat; SEO that wins the searches your customers actually type; and reporting a founder can read in five minutes.",
+        "I run marketing like an analyst: every campaign, post, and keyword gets wired to analytics, so spend traces to outcomes instead of impressions. Paid acquisition on Google, Meta, and Snapchat; SEO that wins the searches your customers actually type; and reporting a founder can read in five minutes.",
         "I've run Saudi-market campaigns and Arabic content for Madeed, a preventive health platform, and marketing for brands in Amman, in both Arabic and English. Based in Jordan, working remotely across Saudi Arabia, the UAE, and the wider MENA region.",
       ],
       offeringsTitle: "What you get",
@@ -342,9 +351,10 @@ export const services: Service[] = [
       metaTitle: "مسوّق رقمي مستقل في الأردن | سيو وإعلانات",
       metaDescription:
         "مسوّق رقمي مستقل من عمّان: تحسين محركات البحث (سيو)، وإعلانات ممولة على جوجل وميتا وسناب شات، وتحليلات تربط كل ما تنفقه بالنتائج. عن بُعد في المنطقة العربية.",
-      h1: "التسويق الرقمي: سيو وإعلانات ممولة وتحليلات",
+      h1: "مسوّق رقمي ومختص سيو مستقل في عمّان، الأردن",
+      lead: "أنا أيهم الرواشدة. أدير تحسين محركات البحث (سيو) والإعلانات الممولة ووسائل التواصل للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لعملاء جدد، ويبدأ السيو من 300 دينار شهرياً.",
       intro: [
-        "أعمل كمسوّق رقمي مستقل أدير التسويق بعقلية المحلل: كل حملة ومنشور وكلمة مفتاحية تُربط بالتحليلات، ليصبح الإنفاق مرتبطاً بالنتائج لا بعدد المشاهدات. إعلانات ممولة على جوجل وميتا وسناب شات، وتحسين محركات البحث (SEO) للكلمات التي يكتبها عملاؤك فعلاً، وتقارير يفهمها صاحب العمل في خمس دقائق.",
+        "أدير التسويق بعقلية المحلل: كل حملة ومنشور وكلمة مفتاحية تُربط بالتحليلات، ليصبح الإنفاق مرتبطاً بالنتائج لا بعدد المشاهدات. إعلانات ممولة على جوجل وميتا وسناب شات، وتحسين محركات البحث (SEO) للكلمات التي يكتبها عملاؤك فعلاً، وتقارير يفهمها صاحب العمل في خمس دقائق.",
         "أدرت حملات للسوق السعودي ومحتوى عربياً لمنصة سعودية للصحة الوقائية، والتسويق لعلامات تجارية في عمّان، بالعربية والإنجليزية. أعمل من الأردن وعن بُعد مع عملاء في السعودية والإمارات وكل المنطقة العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",
@@ -389,9 +399,10 @@ export const services: Service[] = [
       metaTitle: "AI & Workflow Automation in Jordan",
       metaDescription:
         "Freelance workflow automation from Amman, Jordan: approvals, reminders, reports, and AI tools built with Power Automate and Python, for teams across MENA.",
-      h1: "AI & Workflow Automation with Power Automate",
+      h1: "Freelance AI & Automation Developer in Amman, Jordan",
+      lead: "I'm Aiham AlRawashdeh. I automate approvals, reminders, and reports with Power Automate and AI for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new projects, at fixed prices from 180 JOD.",
       intro: [
-        "I'm a freelance automation developer. I take the work your team repeats by hand (approvals, reminders, copying data between systems, weekly reports) and build a flow that does it the same way every time.",
+        "I take the work your team repeats by hand (approvals, reminders, copying data between systems, weekly reports) and build a flow that does it the same way every time.",
         "At Gargash Group in Dubai I automated a four-stage approval for employee car rentals and built a central task system in Power Automate. I also co-founded and built Ecompanio, an AI product. I work from Amman, Jordan, and remotely with clients across MENA and worldwide.",
       ],
       offeringsTitle: "What you get",
@@ -431,9 +442,10 @@ export const services: Service[] = [
       metaTitle: "أتمتة الأعمال والذكاء الاصطناعي في الأردن",
       metaDescription:
         "أتمتة سير العمل من عمّان: موافقات وتذكيرات وتقارير وأدوات ذكاء اصطناعي مبنية بـ Power Automate و Python، لفرق العمل في الأردن والخليج والمنطقة العربية.",
-      h1: "أتمتة سير العمل والذكاء الاصطناعي عبر Power Automate",
+      h1: "مطور أتمتة وذكاء اصطناعي مستقل في عمّان، الأردن",
+      lead: "أنا أيهم الرواشدة. أؤتمت الموافقات والتذكيرات والتقارير باستخدام Power Automate والذكاء الاصطناعي للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لمشاريع جديدة، بأسعار ثابتة تبدأ من 180 ديناراً.",
       intro: [
-        "أعمل كمطور أتمتة مستقل. آخذ العمل الذي يكرره فريقك يدوياً، مثل الموافقات والتذكيرات ونقل البيانات بين الأنظمة والتقارير الأسبوعية، وأبني له مساراً ينفذه بالطريقة نفسها في كل مرة.",
+        "آخذ العمل الذي يكرره فريقك يدوياً، مثل الموافقات والتذكيرات ونقل البيانات بين الأنظمة والتقارير الأسبوعية، وأبني له مساراً ينفذه بالطريقة نفسها في كل مرة.",
         "في مجموعة قرقاش في دبي أتمتُّ موافقة من أربع مراحل لاستئجار سيارات الموظفين، وبنيت نظاماً مركزياً للمهام عبر Power Automate. كما شاركت في تأسيس وبناء Ecompanio، وهو منتج بالذكاء الاصطناعي. أعمل من عمّان، وعن بُعد مع عملاء في كل المنطقة العربية.",
       ],
       offeringsTitle: "ماذا ستحصل عليه",

@@ -1,0 +1,29 @@
+# After the live site is deployed, tells Bing and other IndexNow search engines
+# which pages changed in the last two days, going by the dates in app/sitemap.ts.
+# The key is public: it only proves that the sender controls the site.
+name: IndexNow
+on: deployment_status
+permissions: {}
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://www.aihamalrawashdeh.com
+      KEY: aa0e99decdbdbe178740df0dbe55c2d6
+    steps:
+      - run: |
+          sleep 30 # until the site address points at the new version
+          curl -sSf "$SITE/sitemap.xml" -o sitemap.xml
+          python3 - <<'PY' > body.json
+          import datetime, json, os, re
+          since = str(datetime.date.today() - datetime.timedelta(days=2))
+          pages = re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", open("sitemap.xml").read())
+          site, key = os.environ["SITE"], os.environ["KEY"]
+          urls = [url for url, date in pages if date >= since]
+          print(json.dumps({"host": site.split("//")[1], "key": key, "urlList": urls}))
+          PY
+          cat body.json
+          if grep -q '"urlList": \[\]' body.json; then echo "Nothing changed"; exit 0; fi
+          curl -sS --fail-with-body -H "Content-Type: application/json; charset=utf-8" -d @body.json https://api.indexnow.org/indexnow

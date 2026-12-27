@@ -19,6 +19,14 @@ describe("prices", () => {
     expect(priceText(seo, "ar")).toBe("من 300 دينار شهرياً");
   });
 
+  it("opens every service page with the name, the city, and the lowest price", () => {
+    for (const { slug, en, ar } of services) {
+      const { min } = prices[slug].items[0];
+      expect(`${en.h1} ${en.lead}`).toMatch(new RegExp(`Amman.*Aiham AlRawashdeh.* ${min} JOD`));
+      expect(`${ar.h1} ${ar.lead}`).toMatch(new RegExp(`عمّان.*أيهم الرواشدة.* ${min} دينار`));
+    }
+  });
+
   it("matches the prices written in the questions and the cost guide", () => {
     for (const l of ["en", "ar"] as const) {
       const answers = (slug: string) =>

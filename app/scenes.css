@@ -113,7 +113,10 @@ main,
   display: grid;
   gap: 20px;
 }
-/* Service pages put their long h1 in here. */
+/* Service pages put their long h1 and an opening in here. */
+.pin .copy:where(:has(h1)) {
+  width: clamp(320px, 60vw - 290px, 540px); /* clear of the 3D scene beside it */
+}
 .pin .copy h1 {
   font-size: clamp(1.875rem, 2.9vw, 2.625rem);
 }

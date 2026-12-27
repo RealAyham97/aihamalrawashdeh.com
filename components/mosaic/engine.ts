@@ -22,7 +22,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { type Cell, DOLLAR_H, layLetters } from "./letters";
+import { type Cell, DOLLAR_H, greetingAt, layLetters } from "./letters";
 import { mosaic } from "./state";
 import {
   DIM,
@@ -249,7 +249,8 @@ export function startMosaic(
   let blink = 0;
   let greets: Cell[][] = [];
   let dollar: number[][] = [];
-  let wordMix = 0;
+  let greeting = 0; // see greetingAt()
+  let greeted = 0; // seconds since the greetings came into view
 
   const arrange: Record<Kind, (i: number, t: number) => void> = {
     eye(i) {
@@ -307,15 +308,16 @@ export function startMosaic(
     },
     hello(i, t) {
       if (!greets.length) return arrange.eye(i, t); // the font is still loading
-      const [ax, ay, as, ac] = greets[0][i];
-      const [bx, by, bs, bc] = greets[1][i];
+      const at = Math.floor(greeting);
+      const [ax, ay, as, ac] = greets[at % greets.length][i];
+      const [bx, by, bs, bc] = greets[(at + 1) % greets.length][i];
       const j = i * 4;
-      const m = smooth(clamp(wordMix * 1.6 - ((ax + 7) / 14) * 0.6));
+      const m = smooth(clamp((greeting - at) * 1.6 - ((ax + 7) / 14) * 0.6));
       const w = Math.sin(m * Math.PI);
       o.x = mix(ax, bx, m);
       o.y = mix(ay, by, m);
       o.z = 0.06 + w * 1.6;
-      o.rx = jit[j] * 0.16 + m * Math.PI;
+      o.rx = jit[j] * 0.16 + ((at % 2) + m) * Math.PI; // carries on from the last turn
       o.ry = jit[j + 1] * 0.16;
       o.rz = w * jit[j + 2] * 2;
       o.s = mix(as, bs, m) * 0.93;
@@ -597,7 +599,7 @@ export function startMosaic(
     act = s;
     T = s + 1;
     share = mosaic.share;
-    wordMix = Math.round(wordMix);
+    greeting = Math.round(greeting);
     blink = 0;
     blinkT = -1;
     shown.fill(NEW);
@@ -721,8 +723,11 @@ export function startMosaic(
         }
       }
       if (away("hello", T) < 0.4) {
-        const p = clock % 9;
-        wordMix = p < 4 ? 0 : p < 5.1 ? (p - 4) / 1.1 : p < 7.9 ? 1 : 1 - (p - 7.9) / 1.1;
+        greeted += dt;
+        greeting = greetingAt(greeted, greets.length || 1);
+      } else if (away("hello", T) >= 1) {
+        greeted = 0;
+        greeting = 0;
       }
     }
     const nudge = ptr.on && !posed && away("fleet", T) > 0.5;

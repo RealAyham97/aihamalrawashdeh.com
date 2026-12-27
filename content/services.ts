@@ -57,7 +57,7 @@ export const services: Service[] = [
       faqs: [
         {
           q: "How much does a Power BI dashboard cost?",
-          a: "It depends on how many data sources need connecting and how much cleanup they need. A typical single-purpose dashboard takes 2 to 6 weeks. After a free discovery call you get a fixed-scope proposal, so there are no surprises.",
+          a: "A one-page dashboard from one clean source starts at 250 JOD and takes about a week. With several sources it starts at 650 JOD and takes 2 to 6 weeks, depending on how much cleanup the data needs. After a free discovery call you get a fixed-scope proposal, so there are no surprises.",
         },
         {
           q: "Can you work with our existing data in Excel, SQL, or Google Analytics?",
@@ -99,7 +99,7 @@ export const services: Service[] = [
       faqs: [
         {
           q: "كم تكلفة لوحة معلومات Power BI؟",
-          a: "تعتمد التكلفة على عدد مصادر البيانات ومدى حاجتها إلى تنظيف. المشروع النموذجي يستغرق من أسبوعين إلى ستة أسابيع، وبعد مكالمة التعارف المجانية تحصل على عرض سعر ثابت وواضح دون مفاجآت.",
+          a: "تبدأ اللوحة من صفحة واحدة ومصدر واحد مرتّب من 250 ديناراً وتستغرق نحو أسبوع. ومع عدة مصادر تبدأ من 650 ديناراً وتستغرق من أسبوعين إلى ستة أسابيع، بحسب حاجة البيانات إلى التنظيف. وبعد مكالمة التعارف المجانية تحصل على عرض سعر ثابت وواضح دون مفاجآت.",
         },
         {
           q: "هل تعمل مع بياناتنا الحالية في Excel أو SQL أو Google Analytics؟",
@@ -221,6 +221,7 @@ export const services: Service[] = [
         "Performance and technical SEO built in: fast Core Web Vitals, structured data, and clean URLs.",
         "Analytics wired from launch, so you know what visitors do from day one.",
         "Maintenance and iteration after launch, on retainer or per request.",
+        "Photography in Amman if you need it: your products, food, or shop. The photographers I work with each have more than 3 years of experience, with clothing, restaurants, and local shops among their work. Booked through me and quoted separately.",
       ],
       processTitle: "How it works",
       process: [
@@ -233,7 +234,7 @@ export const services: Service[] = [
       faqs: [
         {
           q: "How long does a website take, and what does it cost?",
-          a: "A focused marketing site typically takes 2 to 4 weeks; web apps depend on features. Every project starts with a free scoping call and a fixed-scope quote, so the price is agreed before work begins.",
+          a: "A focused marketing site typically takes 2 to 4 weeks. A static site starts at 300 JOD and an online store at 800 JOD; web apps depend on features. Every project starts with a free scoping call and a fixed-scope quote, so the price is agreed before work begins.",
         },
         {
           q: "Do you handle design as well as development?",
@@ -263,6 +264,7 @@ export const services: Service[] = [
         "أداء عالٍ وتهيئة تقنية لمحركات البحث: سرعة تحميل ممتازة وبيانات منظمة وروابط نظيفة.",
         "ربط التحليلات منذ الإطلاق، لتعرف ماذا يفعل زوارك من اليوم الأول.",
         "صيانة وتطوير مستمر بعد الإطلاق، بعقد شهري أو عند الطلب.",
+        "تصوير في عمّان عند الحاجة: منتجاتك أو أطباقك أو محلك. لدى كل مصوّر أتعاون معه أكثر من 3 سنوات من الخبرة، وتشمل أعمالهم الملابس والمطاعم والمحلات المحلية. الحجز من خلالي وبسعر منفصل.",
       ],
       processTitle: "كيف نعمل معاً",
       process: [
@@ -275,7 +277,7 @@ export const services: Service[] = [
       faqs: [
         {
           q: "كم يستغرق بناء الموقع وكم يكلف؟",
-          a: "الموقع التسويقي المركّز يستغرق عادة من أسبوعين إلى أربعة أسابيع، أما تطبيقات الويب فتعتمد على المزايا المطلوبة. كل مشروع يبدأ بمكالمة مجانية لتحديد النطاق وعرض سعر ثابت يُتفق عليه قبل بدء العمل.",
+          a: "الموقع التسويقي المركّز يستغرق عادة من أسبوعين إلى أربعة أسابيع. يبدأ الموقع التعريفي من 300 دينار والمتجر الإلكتروني من 800 دينار، أما تطبيقات الويب فتعتمد على المزايا المطلوبة. كل مشروع يبدأ بمكالمة مجانية لتحديد النطاق وعرض سعر ثابت يُتفق عليه قبل بدء العمل.",
         },
         {
           q: "هل تقوم بالتصميم إضافة إلى البرمجة؟",
@@ -309,6 +311,7 @@ export const services: Service[] = [
         "Analytics setup with GA4 and dashboards that tie spend and content to revenue.",
         "Social media management: content calendars and community across the platforms that matter to you.",
         "Landing pages and conversion optimization, so traffic you pay for actually converts.",
+        "Photography in Amman for your ads and social media: products, food, or your shop. The photographers I work with each have more than 3 years of experience, with clothing, restaurants, and local shops among their work. Booked through me and quoted separately.",
       ],
       processTitle: "How it works",
       process: [
@@ -351,6 +354,7 @@ export const services: Service[] = [
         "إعداد التحليلات عبر GA4 ولوحات معلومات تربط الإنفاق والمحتوى بالإيرادات.",
         "إدارة حسابات التواصل الاجتماعي: تقويم محتوى وتفاعل على المنصات المهمة لعملك.",
         "صفحات هبوط وتحسين معدل التحويل، ليتحول الزائر الذي دفعت ثمنه إلى عميل.",
+        "تصوير في عمّان لإعلاناتك وحساباتك: منتجات أو أطباق أو محلك. لدى كل مصوّر أتعاون معه أكثر من 3 سنوات من الخبرة، وتشمل أعمالهم الملابس والمطاعم والمحلات المحلية. الحجز من خلالي وبسعر منفصل.",
       ],
       processTitle: "كيف نعمل معاً",
       process: [

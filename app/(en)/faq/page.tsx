@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "What does a typical project look like?",
-    a: "It usually starts with a discovery session to understand the problem, followed by a scoped proposal. From there, it depends on the work. Dashboards and automations typically run 2–6 weeks, marketing campaigns are ongoing.",
+    a: "It usually starts with a discovery session to understand the problem, followed by a scoped proposal. From there, it depends on the work. A small dashboard takes about a week, larger dashboards and automations typically run 2–6 weeks, and marketing campaigns are ongoing.",
   },
 ] as const;
 

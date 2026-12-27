@@ -63,7 +63,7 @@ It stops being cheap when you depend on the site for customers and it is slow, c
 
 Write one page before you ask anyone: what your business does, what a visitor should do on the site, the pages you think you need, the languages, and two sites you like. Send the same page to everyone. The quotes will be far easier to compare.
 
-That is also how I work: a free call to agree the scope, then one fixed price before anything starts. My static sites start at 300 JOD for one language and up to 5 pages, with your text and photos, and online stores start at 800 JOD. See [what's included in web development](/services/web-development), or [tell me about your project](/contact). If you're still choosing who should build it, read [freelancer or agency](/blog/freelancer-or-agency-website).`,
+That is also how I work: a free call to agree the scope, then one fixed price before anything starts. My static sites start at 300 JOD for one language and up to 5 pages, with your text and photos, and online stores start at 800 JOD. Domain and hosting are separate. See [what's included in web development](/services/web-development), or [tell me about your project](/contact). If you're still choosing who should build it, read [freelancer or agency](/blog/freelancer-or-agency-website).`,
   },
   ar: {
     title: "كم تكلفة تصميم موقع إلكتروني في الأردن؟",
@@ -124,6 +124,6 @@ That is also how I work: a free call to agree the scope, then one fixed price be
 
 اكتب صفحة واحدة قبل أن تسأل أحداً: ماذا يقدم عملك، وماذا تريد من الزائر أن يفعل، والصفحات التي تظن أنك تحتاجها، واللغات، وموقعان يعجبانك. أرسل الصفحة نفسها إلى الجميع، وستصبح المقارنة أسهل بكثير.
 
-وهكذا أعمل أيضاً: مكالمة مجانية لتحديد النطاق، ثم سعر ثابت واحد قبل البدء. تبدأ مواقعي التعريفية من 300 دينار بلغة واحدة وحتى 5 صفحات بنصوصك وصورك، وتبدأ المتاجر الإلكترونية من 800 دينار. اطّلع على [ما تشمله خدمة تصميم المواقع](/ar/services/web-development) أو [أخبرني عن مشروعك](/ar/contact). وإذا كنت ما زلت تختار من يبني الموقع، فاقرأ [مستقل أم شركة](/ar/blog/freelancer-or-agency-website).`,
+وهكذا أعمل أيضاً: مكالمة مجانية لتحديد النطاق، ثم سعر ثابت واحد قبل البدء. تبدأ مواقعي التعريفية من 300 دينار بلغة واحدة وحتى 5 صفحات بنصوصك وصورك، وتبدأ المتاجر الإلكترونية من 800 دينار، واسم النطاق والاستضافة غير مشمولين. اطّلع على [ما تشمله خدمة تصميم المواقع](/ar/services/web-development) أو [أخبرني عن مشروعك](/ar/contact). وإذا كنت ما زلت تختار من يبني الموقع، فاقرأ [مستقل أم شركة](/ar/blog/freelancer-or-agency-website).`,
   },
 };

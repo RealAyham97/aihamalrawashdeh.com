@@ -68,8 +68,8 @@ export const prices: Record<string, { items: Price[]; note: Text }> = {
       },
     ],
     note: {
-      en: "A second language or more pages adds to the price. No photos yet? I can arrange a photographer in Amman, quoted separately. Web apps are quoted after a free call.",
-      ar: "إضافة لغة ثانية أو صفحات أكثر ترفع السعر. ليست لديك صور؟ أرتّب لك مصوّراً في عمّان بسعر منفصل. وتطبيقات الويب تُسعّر بعد مكالمة مجانية.",
+      en: "Domain and hosting are separate. A second language or more pages adds to the price. No photos yet? I can arrange a photographer in Amman, quoted separately. Web apps are quoted after a free call.",
+      ar: "اسم النطاق والاستضافة غير مشمولين. وإضافة لغة ثانية أو صفحات أكثر ترفع السعر. ليست لديك صور؟ أرتّب لك مصوّراً في عمّان بسعر منفصل. وتطبيقات الويب تُسعّر بعد مكالمة مجانية.",
     },
   },
   "digital-marketing": {

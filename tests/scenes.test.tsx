@@ -1,3 +1,4 @@
+import { greetingAt } from "@/components/mosaic/letters";
 import { FLEET, N, eye, eyeCode } from "@/components/mosaic/tiles";
 import { BriefSentence } from "@/components/scenes/brief-sentence";
 import { PadelScene } from "@/components/scenes/padel-scene";
@@ -16,6 +17,15 @@ describe("mosaic", () => {
     expect(eye).toHaveLength(N);
     expect(FLEET.reduce((sum, f) => sum + f.count, 0)).toBe(N);
     expect(eye.every((_, i) => eyeCode(i) >= 0)).toBe(true);
+  });
+
+  it("holds each greeting, turns to the next, and starts over after the last", () => {
+    expect(greetingAt(0, 6)).toBe(0);
+    expect(greetingAt(2.5, 6)).toBe(0);
+    expect(greetingAt(2.6 + 0.55, 6)).toBeCloseTo(0.5);
+    expect(greetingAt(3.8, 6)).toBe(1);
+    expect(greetingAt(3.7 * 6 - 0.001, 6)).toBeCloseTo(6, 2);
+    expect(greetingAt(3.7 * 6 + 0.1, 6)).toBe(0);
   });
 });
 

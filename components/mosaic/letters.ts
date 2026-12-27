@@ -50,12 +50,30 @@ export function layDollar(draw: ReturnType<typeof letters>): number[][] {
 export const DOLLAR_H = 8.6;
 export type Cell = [x: number, y: number, size: number, code: number];
 
-/** Hello, then the Arabic one, with the tiles left over as a border above and below. */
+/** The page's own language comes first. Hindi and Chinese draw in the Greetings font. */
+const greetings = () => [
+  ...(document.documentElement.lang === "ar" ? ["أهلاً", "Hello"] : ["Hello", "أهلاً"]),
+  "Bonjour",
+  "Hola",
+  "नमस्ते",
+  "你好",
+];
+const HOLD = 2.6;
+const CHANGE = 1.1;
+/** Which of n greetings shows after some seconds. 1.5 is halfway from the second to the third. */
+export function greetingAt(seconds: number, n: number) {
+  const turn = seconds / (HOLD + CHANGE);
+  const at = Math.floor(turn);
+  const changed = Math.max(0, ((turn - at) * (HOLD + CHANGE) - HOLD) / CHANGE);
+  return (at % n) + changed;
+}
+
+/** Each greeting, with the tiles left over as a border above and below. */
 export function layGreetings(draw: ReturnType<typeof letters>): Cell[][] {
-  return ["Hello", "أهلاً"].map((text) => {
+  return greetings().map((text) => {
     let cells: [number, number][] = [];
-    // The largest size whose letters still leave enough tiles for the border.
-    for (let px = 74; px > 16; px -= 2) {
+    // The largest size whose letters still leave enough tiles for the border. None fits above 46.
+    for (let px = 50; px > 16; px -= 2) {
       cells = draw(text, px);
       if (cells.length <= 1980) break;
     }
@@ -84,8 +102,9 @@ export function layGreetings(draw: ReturnType<typeof letters>): Cell[][] {
 
 /** Waits for the display font, then lays out the dollar sign and the greetings. */
 export async function layLetters() {
-  const family = getComputedStyle(document.body).getPropertyValue("--font-kufam") || "sans-serif";
-  await document.fonts?.load(`900 60px ${family}`, "$Helloأهلاً").catch(() => {});
+  const kufam = getComputedStyle(document.body).getPropertyValue("--font-kufam");
+  const family = [kufam, "Greetings", "sans-serif"].filter(Boolean).join(", ");
+  await document.fonts?.load(`900 60px ${family}`, `$${greetings().join("")}`).catch(() => {});
   const draw = letters(family);
   return { greets: layGreetings(draw), dollar: layDollar(draw) };
 }

@@ -219,6 +219,24 @@ main,
 .is-hello .flat-tiles {
   top: 84px;
   width: min(80vw, 76vh, 760px);
+  object-fit: contain;
+}
+/* The greeting takes the room left above the text, however tall the text is. */
+@media (min-width: 821px) and (min-height: 501px) {
+  html:not([data-3d]) .is-hello .pin {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+  .is-hello .flat-tiles {
+    position: static;
+    flex: 1 1 0;
+    align-self: center;
+    min-height: 0;
+    max-height: 46vh;
+    margin: 84px 0 24px;
+    transform: none;
+  }
 }
 .is-funnel .flat-tiles {
   top: 50%;
@@ -1182,6 +1200,7 @@ html:not([data-3d]) {
   }
   .is-hello .flat-tiles {
     width: min(86vw, var(--screen) * 0.64);
+    max-height: calc(var(--screen) * 0.46 - 100px);
   }
   .is-funnel .flat-tiles {
     top: auto;

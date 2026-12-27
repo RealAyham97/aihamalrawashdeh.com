@@ -341,6 +341,7 @@ export function startMosaic(
 
   // Text sits at the inline start, so in Arabic the tiles go to the left of it.
   const side = stages.map((s) => (getComputedStyle(s).direction === "rtl" ? -1 : 1));
+  const note = document.querySelector<HTMLElement>(".hello-note");
   /** Where a scene sits in the view: scale, x, y, tilt, spin. */
   const place = (k: number): number[] => {
     const at = k - 1;
@@ -370,10 +371,18 @@ export function startMosaic(
           ? [(room * 0.86) / DOLLAR_H, 0, (room - HH) / 2, 0, 0]
           : [Math.min((0.46 * WW) / 9.4, 1.05), WW * 0.2 * dir, 0, 0, 0];
       }
-      default:
-        return phone
-          ? [Math.min((0.94 * WW) / 12.6, 0.46), 0, 2.75, 0, 0]
-          : [Math.min((0.8 * WW) / 12.6, 0.72), 0, 2.5, 0, 0];
+      default: {
+        if (phone) return [Math.min((0.94 * WW) / 12.6, 0.46), 0, 2.75, 0, 0];
+        // The greeting ends 24px above the text, and shrinks when that leaves too little room.
+        const pin = pins[at];
+        const text = H - pin.offsetHeight + (note?.offsetTop ?? H);
+        const low = HH / 2 - ((text - 24) * HH) / H;
+        const high = 5.53;
+        const half = 4.21; // of the tallest greeting with its borders
+        const fit = Math.max(0.1, (high - low) / (2 * half));
+        const s = Math.min((0.8 * WW) / 12.6, 0.72, fit);
+        return [s, 0, Math.max(2.5, low + half * s), 0, 0];
+      }
     }
   };
 

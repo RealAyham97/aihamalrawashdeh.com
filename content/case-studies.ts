@@ -38,7 +38,8 @@ Both views compared fleet data from the company database and SecurePath with the
 
 - About $200K in estimated annual savings
 - 20–25% less idle time
-- 3,500+ vehicles and 250+ properties tracked
+- 3,500+ vehicles tracked: 2,471 on the fleet map, and the heavy vehicles on a separate dashboard
+- 250+ properties tracked
 
 The savings figure is an estimate, not an audited number.
 
@@ -77,7 +78,8 @@ If your team keeps debating which report is right, that is the problem I solve w
 
 - توفير سنوي مقدّر بنحو 200 ألف دولار
 - انخفاض وقت التوقف بنسبة 20 إلى 25%
-- متابعة أكثر من 3,500 مركبة وأكثر من 250 عقاراً
+- متابعة أكثر من 3,500 مركبة: 2,471 على خريطة الأسطول، والمركبات الثقيلة على لوحة منفصلة
+- متابعة أكثر من 250 عقاراً
 
 رقم التوفير تقديري وليس رقماً مدققاً.
 

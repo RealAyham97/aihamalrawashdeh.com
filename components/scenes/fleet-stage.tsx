@@ -8,7 +8,7 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 const TEXT = {
   en: {
     intro:
-      "Every tile is one vehicle on the fleet map I worked on at Gargash Group in Dubai. My two-level Power BI dashboard checked that fleet data against the new Palantir Foundry one, number by number.",
+      "Every tile is one vehicle on the fleet map I worked on at Gargash Group in Dubai. My two-level Power BI dashboard checked that fleet data against the new Palantir Foundry one, number by number. Heavy vehicles were on a separate dashboard, for 3,500+ in all.",
     savings: "Estimated annual savings",
     idle: "Idle time reduction",
     group: "Arrange the tiles",
@@ -17,7 +17,7 @@ const TEXT = {
   },
   ar: {
     intro:
-      "كل قطعة تمثل مركبة على خريطة الأسطول التي عملت عليها في مجموعة قرقاش في دبي. لوحة Power BI التي بنيتها من مستويين طابقت بيانات الأسطول مع لوحة Palantir Foundry الجديدة، رقماً برقم.",
+      "كل قطعة تمثل مركبة على خريطة الأسطول التي عملت عليها في مجموعة قرقاش في دبي. لوحة Power BI التي بنيتها من مستويين طابقت بيانات الأسطول مع لوحة Palantir Foundry الجديدة، رقماً برقم. أما المركبات الثقيلة فكانت على لوحة منفصلة، ليتجاوز المجموع 3,500 مركبة.",
     savings: "التوفير السنوي المقدّر",
     idle: "انخفاض وقت التوقف",
     group: "ترتيب القطع",

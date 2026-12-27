@@ -9,6 +9,7 @@ import { WebsiteScene } from "@/components/scenes/website-scene";
 import { caseStudies } from "@/content/case-studies";
 import type { Locale } from "@/content/experience";
 import { posts } from "@/content/posts";
+import { priceOffers, priceText, prices } from "@/content/prices";
 import { type Service, services } from "@/content/services";
 import { absoluteUrl, breadcrumbs, localePath, personRef } from "@/lib/seo";
 import Link from "next/link";
@@ -17,6 +18,17 @@ import type { ReactNode } from "react";
 const FAQ_LINK: Record<Locale, string> = {
   en: "More common questions",
   ar: "المزيد من الأسئلة الشائعة",
+};
+
+const PRICES: Record<Locale, { title: string; note: string }> = {
+  en: {
+    title: "Prices",
+    note: "Prices are in Jordanian dinars (1 JOD is about 1.41 USD). You get a fixed price before work starts.",
+  },
+  ar: {
+    title: "الأسعار",
+    note: "الأسعار بالدينار الأردني (الدينار نحو 1.41 دولار). وتحصل على سعر ثابت قبل بدء العمل.",
+  },
 };
 
 const RELATED_TITLE: Record<Locale, string> = { en: "Related", ar: "اقرأ أيضاً" };
@@ -55,6 +67,7 @@ function Opening({
  */
 export function ServicePage({ service, locale }: { service: Service; locale: Locale }) {
   const content = service[locale];
+  const { items, note } = prices[service.slug];
   const path = `/services/${service.slug}`;
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
 
@@ -83,6 +96,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
     inLanguage: locale,
     areaServed: ["Jordan", "Saudi Arabia", "United Arab Emirates", "MENA", "Worldwide"],
     provider: personRef,
+    offers: priceOffers(service.slug, locale),
   };
 
   const faqJsonLd = {
@@ -131,6 +145,24 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section id="prices" className="band is-night">
+          <div className="wrap">
+            <h2 className="t-display-m">{PRICES[locale].title}</h2>
+            <dl className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+              {items.map((p) => (
+                <div key={p.name.en}>
+                  <dt>{p.name[locale]}</dt>
+                  <dd className="t-display-s mt-1">{priceText(p, locale)}</dd>
+                  <dd className="mt-3">{p.scope[locale]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-10 max-w-prose">
+              {note[locale]} {PRICES[locale].note}
+            </p>
           </div>
         </section>
 

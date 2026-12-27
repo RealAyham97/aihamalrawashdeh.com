@@ -67,7 +67,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecompanio-ai-saas",
-    title: "Ecompanio.com",
+    title: "Ecompanio",
     status: "shipped",
     summary:
       "AI-powered SaaS that optimised CVs to get past applicant tracking systems, from product idea to live product.",

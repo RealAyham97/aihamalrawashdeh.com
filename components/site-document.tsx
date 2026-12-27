@@ -84,6 +84,7 @@ const personJsonLd = {
   // Other spellings people search for.
   alternateName: [profile.ar.name, "Ayham AlRawashdeh"],
   jobTitle: profile.role,
+  image: `${SITE_URL}/aiham-alrawashdeh.webp`,
   description: HOME_DESCRIPTION,
   address: { "@type": "PostalAddress", addressLocality: "Amman", addressCountry: "JO" },
   knowsAbout: [

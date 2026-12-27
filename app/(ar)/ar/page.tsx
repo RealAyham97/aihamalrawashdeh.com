@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { Mosaic } from "@/components/mosaic/mosaic";
+import { Portrait } from "@/components/portrait";
 import { AutomationScene } from "@/components/scenes/automation-scene";
 import { EyeStage } from "@/components/scenes/eye-stage";
 import { FleetStage } from "@/components/scenes/fleet-stage";
@@ -97,10 +98,13 @@ export default function ArabicHome() {
         </section>
         <section id="about" className="band is-card">
           <div className="wrap split mb-0! items-start!">
-            <h2 className="t-display-m">
-              أبني المواقع ولوحات المعلومات والأتمتة التي تعمل بها الشركات، ثم أستخدمها لمساعدتها
-              على النمو.
-            </h2>
+            <div>
+              <h2 className="t-display-m">
+                أبني المواقع ولوحات المعلومات والأتمتة التي تعمل بها الشركات، ثم أستخدمها لمساعدتها
+                على النمو.
+              </h2>
+              <Portrait locale="ar" />
+            </div>
             <div className="space-y-5">
               <p>
                 بدأت من الجانب الهندسي بعد شهادة علم الحاسوب من الجامعة الأمريكية في مادبا: تحسين بث

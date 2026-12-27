@@ -164,6 +164,14 @@ describe("contact brief", () => {
     expect(list.open).toBe(false);
   });
 
+  it("offers an Arabic visitor the same choices, and writes the message in Arabic", () => {
+    for (const key of ["who", "what", "when"] as const)
+      expect(brief.ar[key]).toHaveLength(brief.en[key].length);
+    expect(briefMessage({ who: 1, what: 1, when: 2 }, "ar")).toBe(
+      "مرحباً أيهم، أدير عيادة وأحتاج إلى لوحة معلومات لاحقاً هذا العام.",
+    );
+  });
+
   it("reads a brief from the link and ignores choices that don't exist", () => {
     expect(readBrief("")).toBeNull();
     expect(readBrief("?who=1&what=1&when=2")).toEqual({ who: 1, what: 1, when: 2 });
@@ -171,6 +179,6 @@ describe("contact brief", () => {
     expect(briefMessage({ who: 1, what: 1, when: 2 })).toBe(
       "Hi Aiham, I run a clinic and I need a dashboard later this year.",
     );
-    expect(briefReason({ who: 0, what: brief.what.length - 1, when: 0 })).toBe("full-time");
+    expect(briefReason({ who: 0, what: brief.en.what.length - 1, when: 0 })).toBe("full-time");
   });
 });

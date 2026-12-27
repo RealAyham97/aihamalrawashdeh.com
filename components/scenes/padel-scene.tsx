@@ -1,21 +1,62 @@
 "use client";
+import type { Locale } from "@/content/experience";
 import { POINTS, type Padel, REST, rally, scorePoint } from "@/lib/padel";
 import { useEffect, useRef, useState } from "react";
 
 const START: Padel = { points: [0, 0], games: [0, 0] };
 const HOLD = 2000; // the same press that undoes a point on the real watch
 
-function call({ points: [us, them] }: Padel, won: boolean, side: number) {
-  if (won) return `Game to ${side ? "them" : "us"}.`;
-  if (us === 3 && them === 3) return "Golden point. Next one takes it.";
-  return us === them ? `${POINTS[us]} all.` : `${POINTS[us]}–${POINTS[them]}.`;
+const TEXT = {
+  en: {
+    title: "Keep score from your wrist.",
+    intro:
+      "PadelScore gives each team a watch. Press its button when you win a point, and the score goes live to every player’s phone and the TV on court. I’m building the scoreboard and the player website in Arabic and English, with player ratings across Jordan. It’s still in development, but you can try it here.",
+    point: ["Point to us", "Point to them"],
+    hint: "Wrong point? Hold the watch for two seconds to undo it.",
+    start: "Love all. Your serve.",
+    game: ["Game to us.", "Game to them."],
+    golden: "Golden point. Next one takes it.",
+    all: (n: string) => `${n} all.`,
+    score: (us: string, them: string) => `${us}–${them}.`,
+    undone: "Last point undone.",
+    nothing: "Nothing to undo yet.",
+    undo: "Undo the last point",
+    teams: ["Us", "Them"],
+    games: "Games",
+    live: "Live on your phone",
+  },
+  ar: {
+    title: "سجّل النتيجة من معصمك.",
+    intro:
+      "يعطي PadelScore كل فريق ساعة. اضغط زرها عندما تكسب نقطة، فتظهر النتيجة مباشرة على هواتف اللاعبين وشاشة الملعب. أبني لوحة النتائج وموقع اللاعبين بالعربية والإنجليزية، مع تصنيف للاعبين في أنحاء الأردن. ما زال قيد التطوير، لكن يمكنك تجربته هنا.",
+    point: ["نقطة لنا", "نقطة لهم"],
+    hint: "نقطة بالخطأ؟ اضغط على الساعة ثانيتين للتراجع عنها.",
+    start: "صفر للفريقين. الإرسال لكم.",
+    game: ["الشوط لنا.", "الشوط لهم."],
+    golden: "نقطة ذهبية. من يكسبها يفوز بالشوط.",
+    all: (n: string) => `${n} لكل فريق.`,
+    score: (us: string, them: string) => `${us} لنا، ${them} لهم.`,
+    undone: "تم التراجع عن آخر نقطة.",
+    nothing: "لا توجد نقطة للتراجع عنها بعد.",
+    undo: "تراجع عن آخر نقطة",
+    teams: ["نحن", "هم"],
+    games: "الأشواط",
+    live: "مباشر على هاتفك",
+  },
+};
+
+function call(t: (typeof TEXT)[Locale], { points: [us, them] }: Padel, won: boolean, side: number) {
+  if (won) return t.game[side];
+  if (us === 3 && them === 3) return t.golden;
+  return us === them ? t.all(POINTS[us]) : t.score(POINTS[us], POINTS[them]);
 }
 
-export function PadelScene() {
+export function PadelScene({ locale = "en" }: { locale?: Locale }) {
+  const t = TEXT[locale];
   // Every score so far, so holding the watch can go back one.
   const [scores, setScores] = useState([START]);
   const match = scores[scores.length - 1];
-  const [said, setSaid] = useState("Love all. Your serve.");
+  const [said, setSaid] = useState(t.start);
   // Bumped per side, so the digit that just scored replays its animation.
   const [hits, setHits] = useState([0, 0]);
   const [held, setHeld] = useState(false);
@@ -26,7 +67,7 @@ export function PadelScene() {
   function point(side: 0 | 1) {
     const next = scorePoint(match, side);
     setScores([...scores, next]);
-    setSaid(call(next, next.won, side));
+    setSaid(call(t, next, next.won, side));
     setHits(hits.map((n, i) => (i === side ? n + 1 : n)));
     navigator.vibrate?.(20);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -58,7 +99,7 @@ export function PadelScene() {
 
   function undo() {
     setHeld(false);
-    setSaid(scores.length > 1 ? "Last point undone." : "Nothing to undo yet.");
+    setSaid(scores.length > 1 ? t.undone : t.nothing);
     setScores((all) => (all.length > 1 ? all.slice(0, -1) : all));
     navigator.vibrate?.([20, 60, 20]);
   }
@@ -74,25 +115,20 @@ export function PadelScene() {
     <section id="product" className="band is-night">
       <div className="two is-flipped wrap">
         <div className="copy">
-          <h2 className="t-display-m">Keep score from your wrist.</h2>
-          <p>
-            PadelScore gives each team a watch. Press its button when you win a point, and the score
-            goes live to every player’s phone and the TV on court. I’m building the scoreboard and
-            the player website in Arabic and English, with player ratings across Jordan. It’s still
-            in development, but you can try it here.
-          </p>
+          <h2 className="t-display-m">{t.title}</h2>
+          <p>{t.intro}</p>
           <div className="buttons">
             <button type="button" className="btn is-paper" onClick={() => point(0)}>
-              Point to us
+              {t.point[0]}
             </button>
             <button type="button" className="btn is-ghost" onClick={() => point(1)}>
-              Point to them
+              {t.point[1]}
             </button>
           </div>
           <p className="t-display-s" aria-live="polite">
             {said}
           </p>
-          <p>Wrong point? Hold the watch for two seconds to undo it.</p>
+          <p>{t.hint}</p>
         </div>
         <div>
           <div className="court">
@@ -126,8 +162,8 @@ export function PadelScene() {
               <div className="strap" />
               <div className="face" aria-hidden="true">
                 <div className="face-row">
-                  <span>Us</span>
-                  <span>Them</span>
+                  <span>{t.teams[0]}</span>
+                  <span>{t.teams[1]}</span>
                 </div>
                 <div className="face-row score t-tile">
                   {match.points.map((p, i) => (
@@ -137,14 +173,14 @@ export function PadelScene() {
                   ))}
                 </div>
                 <div className="games">
-                  Games <b className="t-tile">{match.games.join("–")}</b>
+                  {t.games} <b className="t-tile">{match.games.join("–")}</b>
                 </div>
               </div>
               <div className="strap is-low" />
               <button
                 type="button"
                 className="hold"
-                aria-label="Undo the last point"
+                aria-label={t.undo}
                 onPointerDown={() => setHeld(true)}
                 onPointerUp={release}
                 onPointerLeave={release}
@@ -156,14 +192,14 @@ export function PadelScene() {
             </div>
           </div>
           <div className="live" aria-hidden="true">
-            <span className="live-tag">Live on your phone</span>
-            {["Us", "Them"].map((name, i) => (
+            <span className="live-tag">{t.live}</span>
+            {t.teams.map((name, i) => (
               <span key={name}>
                 {name} <b className="t-tile">{POINTS[match.points[i]]}</b>
               </span>
             ))}
             <span>
-              Games <b className="t-tile">{match.games.join("–")}</b>
+              {t.games} <b className="t-tile">{match.games.join("–")}</b>
             </span>
           </div>
         </div>

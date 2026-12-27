@@ -1,5 +1,6 @@
 "use client";
 import { clamp, drawEye } from "@/components/mosaic/tiles";
+import type { Locale } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { useInViewOnce } from "@/hooks/use-in-view-once";
 import { cn } from "@/lib/cn";
@@ -55,7 +56,8 @@ function watch(canvas: HTMLCanvasElement) {
 }
 
 /** A laptop that opens on this site. Its eye follows the pointer or finger. */
-export function LaptopScene({ children }: { children: ReactNode }) {
+export function LaptopScene({ children, locale = "en" }: { children: ReactNode; locale?: Locale }) {
+  const { pitch } = locale === "ar" ? profile.ar : profile;
   const { ref, inView } = useInViewOnce<HTMLDivElement>("0px 0px -30% 0px");
   const eye = useRef<HTMLCanvasElement>(null);
   useEffect(() => (inView && eye.current ? watch(eye.current) : undefined), [inView]);
@@ -67,12 +69,12 @@ export function LaptopScene({ children }: { children: ReactNode }) {
         ref={ref}
         className={cn("laptop", inView && "is-open")}
         role="img"
-        aria-label={`A laptop opens on this site: ${profile.pitch}`}
+        aria-label={`${locale === "ar" ? "حاسوب محمول يُفتح على هذا الموقع" : "A laptop opens on this site"}: ${pitch}`}
       >
         <div className="lid">
           <div className="screen">
             <canvas ref={eye} width="900" height="420" />
-            <b>{profile.pitch}</b>
+            <b>{pitch}</b>
           </div>
         </div>
         <div className="deck">

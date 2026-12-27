@@ -35,7 +35,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           ))}
         </nav>
         <div className="flex gap-x-8">
-          <a href={resumeRequest.href} className="link font-medium">
+          <a href={localePath(locale, resumeRequest.href)} className="link font-medium">
             {t.resume}
           </a>
           <a

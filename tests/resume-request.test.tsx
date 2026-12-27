@@ -11,7 +11,7 @@ describe("résumé request", () => {
   it("opens the contact form with the request written and its subject chosen", () => {
     window.history.replaceState(null, "", resumeRequest.href);
     render(<ContactDesk />);
-    expect(screen.getByLabelText("Message")).toHaveValue(resumeRequest.draft.message);
+    expect(screen.getByLabelText("Message")).toHaveValue(resumeRequest.message.en);
     expect(screen.getByRole("radio", { name: "Résumé request" })).toBeChecked();
   });
 

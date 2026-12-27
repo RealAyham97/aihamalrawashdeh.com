@@ -22,6 +22,9 @@ export type Project = {
   };
   links?: { github?: string; live?: string };
   featured?: boolean;
+  /** What the Arabic page says instead. Every shipped project has it. */
+  ar?: Pick<Project, "title" | "summary" | "description" | "stack"> &
+    Pick<Partial<Project>, "client" | "metrics" | "imageAlt">;
 };
 
 export const projects: Project[] = [
@@ -44,6 +47,22 @@ export const projects: Project[] = [
     ],
     image: "/gargash-fleet-map.png",
     imageAlt: "Fleet map with vehicles coloured by brand",
+    ar: {
+      title: "لوحة Palantir من الجيل الجديد",
+      client: "مجموعة قرقاش",
+      summary:
+        "لوحة Power BI من مستويين طابقت بيانات أسطول مجموعة قرقاش مع لوحة Palantir Foundry الجديدة.",
+      description:
+        "قارنت بيانات الأسطول من قاعدة بيانات الشركة ونظام SecurePath مع لوحة Palantir Foundry الجديدة للتأكد من تطابق الأرقام. خدم العرض الملخص الإدارة العليا، وخدم العرض المفصّل مطوري Palantir.",
+      stack: ["Power BI", "Palantir Foundry", "SecurePath", "Figma", "Jira"],
+      metrics: [
+        { label: "التوفير السنوي المقدّر", value: "~$200K" },
+        { label: "انخفاض وقت التوقف", value: "20–25%" },
+        { label: "مركبات تحت المتابعة", value: "3,500+" },
+        { label: "عقارات تحت المتابعة", value: "250+" },
+      ],
+      imageAlt: "خريطة أسطول تظهر فيها المركبات بلون كل علامة تجارية",
+    },
   },
   {
     slug: "madeed-acquisition-dashboard",
@@ -62,6 +81,13 @@ export const projects: Project[] = [
       alt: { en: "Madeed logo", ar: "شعار مديد" },
     },
     links: { live: "https://www.madeed.co/en" },
+    ar: {
+      title: "مديد",
+      summary: "لوحة لاكتساب العملاء واستراتيجية محتوى لمنصة سعودية للصحة الوقائية.",
+      description:
+        "بنيت لوحة تتابع اكتساب العملاء بحسب القناة مع إحصاءات يومية، ووضعت استراتيجية محتوى من 37 منشوراً عالي الأداء، كل منها مُقيّم ومرتبط بزوايا العلامة، وأدرت حملات للسوق السعودي ومحتوى عربياً. من يونيو إلى ديسمبر 2026.",
+      stack: ["لوحات البيانات", "استراتيجية المحتوى", "إعلانات ممولة", "محتوى عربي"],
+    },
   },
   {
     slug: "mateen-estates",
@@ -92,6 +118,15 @@ export const projects: Project[] = [
     stack: ["AI", "Prompt Engineering", "Python", "Figma"],
     image: "/ecompanio-home-page.png",
     imageAlt: "Ecompanio home page",
+    ar: {
+      title: "Ecompanio",
+      summary:
+        "خدمة بالذكاء الاصطناعي حسّنت السير الذاتية لتجتاز أنظمة تتبع المتقدمين، من الفكرة إلى منتج يعمل.",
+      description:
+        "شاركت في تأسيس Ecompanio وبنيته وأطلقته من الفكرة إلى منتج يعمل: خدمة بالذكاء الاصطناعي حسّنت السير الذاتية لتجتاز أنظمة تتبع المتقدمين (ATS). من مارس إلى يونيو 2026.",
+      stack: ["ذكاء اصطناعي", "هندسة الأوامر", "Python", "Figma"],
+      imageAlt: "الصفحة الرئيسية لموقع Ecompanio",
+    },
   },
   {
     slug: "dalyat-marina",

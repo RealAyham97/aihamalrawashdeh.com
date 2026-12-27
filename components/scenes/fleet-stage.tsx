@@ -2,7 +2,6 @@
 import { mosaic } from "@/components/mosaic/state";
 import { FLEET, GLASS } from "@/components/mosaic/tiles";
 import type { Locale } from "@/content/experience";
-import { cn } from "@/lib/cn";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 
 const TEXT = {
@@ -31,13 +30,12 @@ const pick = (i: number) => {
   mosaic.wake();
 };
 
-/** The mosaic as a fleet dashboard. `long` gives it scroll to change into and out of. */
+/** The mosaic as a fleet dashboard. */
 export function FleetStage({
   children,
   more,
   locale = "en",
-  long,
-}: { children: ReactNode; more?: ReactNode; locale?: Locale; long?: boolean }) {
+}: { children: ReactNode; more?: ReactNode; locale?: Locale }) {
   const t = TEXT[locale];
   const [share, setShare] = useState(0);
 
@@ -54,7 +52,7 @@ export function FleetStage({
   );
 
   return (
-    <section id="dashboards" className={cn("stage is-fleet", long && "is-long")} data-stage="fleet">
+    <section id="dashboards" className="stage is-fleet" data-stage="fleet">
       <div className="pin">
         <div className="copy">
           {children}

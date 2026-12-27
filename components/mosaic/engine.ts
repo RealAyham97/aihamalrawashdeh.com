@@ -421,6 +421,8 @@ export function startMosaic(
   let slow = 0;
   let gap = 0; // milliseconds since the last frame
   let lowered = false;
+  let scrolled = 0;
+  let pace = 0; // how fast the page is scrolling, in screens a second
 
   /** Screen position (-1 to 1) to a point on the mosaic's own plane. */
   const local = (nx: number, ny: number): [number, number] => {
@@ -558,6 +560,8 @@ export function startMosaic(
       return;
     }
     if (W !== innerWidth || H !== innerHeight) size();
+    pace = pace * Math.exp(-dt * 5) + (Math.abs(scrollY - scrolled) / H) * 5;
+    scrolled = scrollY;
     const to = target();
     const seen = visible();
     // Hidden, so it can't show through hairline gaps between sections.
@@ -567,6 +571,11 @@ export function startMosaic(
       return;
     }
     clock += dt;
+    // A jump, or a glide too fast to watch, lands on a finished scene.
+    if (pace > 4 && Math.abs(to - T) >= 1) {
+      T = to;
+      intro = 1;
+    }
     const rate = follows(Math.floor(T)) ? 8 : 2.5; // keep up with scroll, or build in view
     T = Math.abs(to - T) < 0.0004 ? to : mix(T, to, 1 - Math.exp(-dt * rate));
     intro = Math.min(1, intro + dt / 2.7);

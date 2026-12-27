@@ -1,10 +1,12 @@
 import type { Locale } from "@/content/experience";
 import type { ArticleText } from "@/content/posts";
+import type { Project } from "@/content/projects";
 import { getService } from "@/content/services";
 import { localePath } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { LanguageLink } from "./language-link";
+import { LogoPlate } from "./logo-plate";
 import { MarkdownBody } from "./markdown-body";
 import { MosaicBand } from "./mosaic/band";
 import { SiteFooter } from "./site-footer";
@@ -35,7 +37,7 @@ type Props = {
   back: { href: string; label: string };
   date?: string;
   image?: { src: string; alt: string };
-  logo?: { src: string; width: number; height: number; alt: string };
+  logo?: Project["logo"];
 };
 
 /** A blog post or case study, in either language. */
@@ -92,9 +94,11 @@ export function ArticlePage({
               />
             )}
             {logo && (
-              <div className="t-body-l mx-auto mb-10 max-w-prose">
-                <Image {...logo} sizes="200px" className="h-auto w-full max-w-50!" />
-              </div>
+              <LogoPlate
+                logo={logo}
+                locale={locale}
+                className="mx-auto mb-10 aspect-2/1 max-w-4xl sm:aspect-3/1"
+              />
             )}
             <MarkdownBody content={article.body} />
             <div className="buttons t-body-l mx-auto mt-12 max-w-prose">

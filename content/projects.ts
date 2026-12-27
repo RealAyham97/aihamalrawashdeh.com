@@ -12,8 +12,14 @@ export type Project = {
   image?: string;
   /** What the image shows. Defaults to the title. */
   imageAlt?: string;
-  /** The client's logo, trimmed to its edges. */
-  logo?: { src: string; width: number; height: number; alt: { en: string; ar: string } };
+  /** The client's logo in white, trimmed to its edges, and the brand colour it sits on. */
+  logo?: {
+    src: string;
+    width: number;
+    height: number;
+    background: string;
+    alt: { en: string; ar: string };
+  };
   links?: { github?: string; live?: string };
   featured?: boolean;
 };
@@ -49,9 +55,10 @@ export const projects: Project[] = [
       "Built a dashboard tracking customer acquisition by channel with daily stats, created a content strategy from 37 high-performing posts, each scored and mapped to the brand's angles, and ran Saudi-market campaigns and Arabic content. June to December 2026.",
     stack: ["Dashboards", "Content Strategy", "Paid Ads", "Arabic Content"],
     logo: {
-      src: "/madeed-logo.webp",
+      src: "/madeed-logo-white.webp",
       width: 480,
       height: 177,
+      background: "#072c20",
       alt: { en: "Madeed logo", ar: "شعار مديد" },
     },
     links: { live: "https://www.madeed.co/en" },

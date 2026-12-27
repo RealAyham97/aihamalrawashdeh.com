@@ -1,6 +1,6 @@
+import { AboutBand } from "@/components/about-band";
 import { JsonLd } from "@/components/json-ld";
 import { Mosaic } from "@/components/mosaic/mosaic";
-import { Portrait } from "@/components/portrait";
 import { AutomationScene } from "@/components/scenes/automation-scene";
 import { EyeStage } from "@/components/scenes/eye-stage";
 import { FleetStage } from "@/components/scenes/fleet-stage";
@@ -96,33 +96,7 @@ export default function ArabicHome() {
             </ul>
           </div>
         </section>
-        <section id="about" className="band is-card">
-          <div className="wrap split mb-0! items-start!">
-            <div>
-              <h2 className="t-display-m">
-                أبني المواقع ولوحات المعلومات والأتمتة التي تعمل بها الشركات، ثم أستخدمها لمساعدتها
-                على النمو.
-              </h2>
-              <Portrait locale="ar" />
-            </div>
-            <div className="space-y-5">
-              <p>
-                بدأت من الجانب الهندسي بعد شهادة علم الحاسوب من الجامعة الأمريكية في مادبا: تحسين بث
-                الفيديو في شاهد، وتدقيق ضوابط تقنية المعلومات في ديلويت، وتحليل بيانات الأطقم
-                والجدولة في ريبابليك إيرويز. وفي مجموعة قرقاش في دبي بنيت تقارير ذكاء الأعمال وحلول
-                Power Apps و Power Automate ومسارات بيانات على Palantir Foundry.
-              </p>
-              <p>
-                ومنذ 2025 أبني لمشاريعي الخاصة ولعملائي، من لوحة اكتساب العملاء لمنصة مديد إلى موقع
-                وتقنيات شركة متين العقارية ونظام PadelScore لتسجيل نتائج البادل.
-              </p>
-              <p className="font-semibold">{profile.ar.availability}</p>
-              <Link href="/ar/contact" className="btn">
-                أخبرني عن مشروعك
-              </Link>
-            </div>
-          </div>
-        </section>
+        <AboutBand locale="ar" />
       </main>
       <SiteFooter locale="ar" />
     </>

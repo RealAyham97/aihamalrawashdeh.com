@@ -1,3 +1,4 @@
+import { LogoPlate } from "@/components/logo-plate";
 import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 import Image from "next/image";
@@ -69,14 +70,7 @@ export function WorkList() {
                     </a>
                   )}
                 </div>
-                {p.logo && (
-                  <Image
-                    {...p.logo}
-                    alt={p.logo.alt.en}
-                    sizes="240px"
-                    className="h-auto w-full max-w-60! self-start"
-                  />
-                )}
+                {p.logo && <LogoPlate logo={p.logo} locale="en" className="aspect-video" />}
                 {p.image && (
                   <Image
                     src={p.image}

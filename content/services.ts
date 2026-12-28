@@ -398,7 +398,7 @@ export const services: Service[] = [
     en: {
       metaTitle: "AI & Workflow Automation in Jordan",
       metaDescription:
-        "Freelance workflow automation from Amman, Jordan: approvals, reminders, reports, and AI tools built with Power Automate and Python, for teams across MENA.",
+        "Freelance AI agents and workflow automation from Amman, Jordan: approvals, reports, and assistants that answer from your documents, for teams across MENA.",
       h1: "Freelance AI & Automation Developer in Amman, Jordan",
       lead: "I'm Aiham AlRawashdeh. I automate approvals, reminders, and reports with Power Automate and AI for businesses in Jordan and the Gulf, in Amman or remotely, in Arabic and English. I'm available for new projects, at fixed prices from 180 JOD.",
       intro: [
@@ -411,6 +411,9 @@ export const services: Service[] = [
         "Task and deadline reminders, with each person seeing only what their role needs.",
         "Reports that build and send themselves from the systems you already use.",
         "AI steps where they help, such as sorting messages, summarizing documents, or drafting replies for a person to check.",
+        "AI agents created and trained for different jobs, such as answering customers, sorting leads, or preparing quotes. Each one asks a person before anything important.",
+        "Assistants that answer from your own documents and show where each answer came from (RAG).",
+        "AI tools connected to the systems you use through MCP, with limits on what they can see and change.",
         "Documentation and training, so your team can change a flow without calling me.",
       ],
       processTitle: "How it works",
@@ -434,6 +437,10 @@ export const services: Service[] = [
           q: "Is it safe to use AI with our data?",
           a: "It depends on the data and the tool, so we decide that before building. Sensitive information can stay out of the AI step, and a person approves anything that reaches a customer.",
         },
+        {
+          q: "Do we need an AI agent, or just automation?",
+          a: "If you can write the steps down and they rarely change, automation is cheaper and more predictable. An agent makes sense when the requests arrive in people's own words and the next step depends on what they say. Many projects need a little of both.",
+        },
       ],
       cta: "Start an automation project",
       serviceType: "Workflow automation and AI automation",
@@ -441,7 +448,7 @@ export const services: Service[] = [
     ar: {
       metaTitle: "أتمتة الأعمال والذكاء الاصطناعي في الأردن",
       metaDescription:
-        "أتمتة سير العمل من عمّان: موافقات وتذكيرات وتقارير وأدوات ذكاء اصطناعي مبنية بـ Power Automate و Python، لفرق العمل في الأردن والخليج والمنطقة العربية.",
+        "وكلاء ذكاء اصطناعي وأتمتة لسير العمل من عمّان: موافقات وتقارير ومساعدون يجيبون من مستنداتك، لفرق العمل في الأردن والخليج والمنطقة العربية.",
       h1: "مطور أتمتة وذكاء اصطناعي مستقل في عمّان، الأردن",
       lead: "أنا أيهم الرواشدة. أؤتمت الموافقات والتذكيرات والتقارير باستخدام Power Automate والذكاء الاصطناعي للشركات في الأردن والخليج، في عمّان أو عن بُعد، بالعربية والإنجليزية. متاح لمشاريع جديدة، بأسعار ثابتة تبدأ من 180 ديناراً.",
       intro: [
@@ -454,6 +461,9 @@ export const services: Service[] = [
         "تذكيرات بالمهام والمواعيد، بحيث يرى كل شخص ما يحتاجه دوره فقط.",
         "تقارير تُعدّ نفسها وتُرسل تلقائياً من الأنظمة التي تستخدمها حالياً.",
         "خطوات ذكاء اصطناعي حيث تفيد فعلاً، مثل فرز الرسائل أو تلخيص المستندات أو صياغة ردود يراجعها شخص.",
+        "وكلاء ذكاء اصطناعي أبنيهم وأدرّبهم على مهام مختلفة، مثل الرد على العملاء أو فرز العملاء المحتملين أو تجهيز عروض الأسعار. ويرجع كل وكيل إلى شخص قبل أي خطوة مهمة.",
+        "مساعدون يجيبون من مستنداتك ويوضحون مصدر كل إجابة (RAG).",
+        "أدوات ذكاء اصطناعي متصلة بأنظمتك الحالية عبر MCP، مع حدود لما يمكنها رؤيته وتغييره.",
         "توثيق وتدريب، ليتمكن فريقك من تعديل المسار دون الرجوع إليّ.",
       ],
       processTitle: "كيف نعمل معاً",
@@ -476,6 +486,10 @@ export const services: Service[] = [
         {
           q: "هل استخدام الذكاء الاصطناعي مع بياناتنا آمن؟",
           a: "يعتمد ذلك على البيانات والأداة، ولهذا نحسمه قبل البناء. يمكن إبقاء المعلومات الحساسة خارج خطوة الذكاء الاصطناعي، ويوافق شخص على كل ما يصل إلى العميل.",
+        },
+        {
+          q: "هل نحتاج إلى وكيل ذكاء اصطناعي أم تكفي الأتمتة؟",
+          a: "إذا كان بإمكانك كتابة الخطوات وكانت نادراً ما تتغير، فالأتمتة أرخص ونتائجها أسهل توقعاً. أما الوكيل فيفيد عندما تصل الطلبات بكلام الناس العادي وتعتمد الخطوة التالية على ما يقولونه. وتحتاج مشاريع كثيرة إلى القليل من الاثنين.",
         },
       ],
       cta: "ابدأ مشروع أتمتة",

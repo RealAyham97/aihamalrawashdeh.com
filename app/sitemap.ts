@@ -14,11 +14,12 @@ const LOCALES = ["en", "ar"] as const;
 const ENGLISH_ONLY = { "/it": "2026-12-27", "/marketing": "2026-12-26" };
 /** English paths of the pages that exist in both languages. */
 const BOTH = {
-  "/": "2026-12-27",
-  "/blog": "2026-12-26",
+  "/": "2026-12-28",
+  "/blog": "2026-12-28",
   "/faq": "2026-12-27",
-  "/contact": "2026-12-27",
+  "/contact": "2026-12-28",
   ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, "2026-12-27"])),
+  "/services/automation": "2026-12-28",
   ...Object.fromEntries(caseStudies.map((c) => [`/work/${c.slug}`, "2026-12-27"])),
 };
 

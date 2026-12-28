@@ -1,3 +1,4 @@
+import { agentsRagMcp } from "@/content/articles/ai-agents-rag-mcp";
 import { arabicSeo } from "@/content/articles/arabic-seo-guide";
 import { freelancerOrAgency } from "@/content/articles/freelancer-or-agency-website";
 import { powerBiOrExcel } from "@/content/articles/power-bi-or-excel";
@@ -31,6 +32,7 @@ export const posts: Post[] = [
   powerBiOrExcel,
   arabicSeo,
   whatToAutomate,
+  agentsRagMcp,
   {
     slug: "mena-digital-marketing-trends-2026",
     date: "2026-06-24",

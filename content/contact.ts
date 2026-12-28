@@ -40,13 +40,27 @@ export const brief = {
       "an online store",
       "a team that’s hiring",
     ],
-    what: ["a website", "a dashboard", "an automation", "more customers", "a full-time developer"],
+    what: [
+      "a website",
+      "a dashboard",
+      "an automation",
+      "an AI agent",
+      "more customers",
+      "a full-time developer",
+    ],
     when: ["as soon as possible", "next month", "later this year"],
   },
   // The same choices in the same order, so a link means the same in both.
   ar: {
     who: ["شركة صغيرة", "عيادة", "مكتباً عقارياً", "متجراً إلكترونياً", "فريقاً يبحث عن موظفين"],
-    what: ["موقع إلكتروني", "لوحة معلومات", "أتمتة", "عملاء أكثر", "مطوّر بدوام كامل"],
+    what: [
+      "موقع إلكتروني",
+      "لوحة معلومات",
+      "أتمتة",
+      "وكيل ذكاء اصطناعي",
+      "عملاء أكثر",
+      "مطوّر بدوام كامل",
+    ],
     when: ["في أقرب وقت", "الشهر القادم", "لاحقاً هذا العام"],
   },
 };
